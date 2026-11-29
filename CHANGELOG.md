@@ -41,6 +41,7 @@ versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
   over de titel van de deelplek (bijvoorbeeld "Zadenbib Bibliotheek Laarne").
   Op een smal scherm is het popup nooit breder dan de kaart; een lange titel
   loopt dan door op een tweede regel.
+
 ## [0.90.3.1] - 2026-11-29
 
 ### Fixed
