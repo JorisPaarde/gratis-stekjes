@@ -433,3 +433,61 @@ test('mobiel menu heeft Plek aanmelden onder Doe mee, boven de app-link', functi
     $html = $this->get('/')->assertOk()->getContent();
     expect($html)->toMatch('/id="hoofdmenu"[\s\S]*Doe mee[\s\S]*Plek aanmelden[\s\S]*Gratis planten als app/');
 });
+
+test('Oost & Co in Schiedam heeft exacte gevelcoördinaten en blijft een aanmelding', function () {
+    Deelplek::query()->create([
+        'slug' => 'oost-co-schiedam',
+        'naam' => 'Oost & Co',
+        'type' => 'ruilkast',
+        'plaats' => 'Schiedam',
+        'provincie' => '',
+        'country' => 'NL',
+        'adres' => 'Lorentzlaan 3, 3112 KE Schiedam',
+        'lat' => 51.917578,
+        'lng' => 4.415965,
+        'bron_url' => 'https://www.oostpactdoor.nl',
+        'geraadpleegd' => '2026-11-28',
+        'visible' => true,
+        'source' => Deelplek::SOURCE_AANMELDING,
+        'status' => Deelplek::STATUS_APPROVED,
+        'beschrijving' => 'Ruil je planten, stekjes, zaden met je buren. Samen maken we de wijk groener!',
+        'open_keuze' => Deelplek::OPEN_ALTIJD,
+    ]);
+
+    $this->seed(DeelplekkenSeeder::class);
+
+    $plek = Deelplek::query()->where('slug', 'oost-co-schiedam')->first();
+    expect($plek)->not->toBeNull()
+        ->and($plek->source)->toBe(Deelplek::SOURCE_AANMELDING)
+        ->and($plek->adres)->toBe('Lorentzlaan 3, 3112 KE Schiedam')
+        ->and((float) $plek->lat)->toBe(51.917578)
+        ->and((float) $plek->lng)->toBe(4.415965)
+        ->and($plek->open_keuze)->toBe(Deelplek::OPEN_ALTIJD)
+        ->and($plek->publicLat())->toBe(51.917578)
+        ->and($plek->publicLng())->toBe(4.415965)
+        ->and($plek->publicLat())->not->toBe(Geo::roundCoord(51.917578));
+
+    $items = collect($this->getJson(route('api.deelplekken', ['plaats' => 'Schiedam']))
+        ->assertOk()
+        ->json('items'))
+        ->where('soort', 'deelplek')
+        ->values();
+    $api = $items->firstWhere('slug', 'oost-co-schiedam');
+    expect($api)->not->toBeNull()
+        ->and($api['lat'])->toBe(51.917578)
+        ->and($api['lng'])->toBe(4.415965)
+        ->and($api['adres'])->toBe('Lorentzlaan 3, 3112 KE Schiedam');
+
+    $zeist = collect($this->getJson(route('api.deelplekken'))->json('items'))
+        ->firstWhere('naam', 'Plantenasiel Zeist — De Boswerf');
+    expect($zeist['lat'])->toBe(Geo::roundCoord(52.084342))
+        ->and($zeist['lng'])->toBe(Geo::roundCoord(5.261313));
+
+    $html = $this->get(route('deelplekken', ['plaats' => 'Schiedam']))
+        ->assertOk()
+        ->assertSee('Oost &amp; Co', false)
+        ->assertSee('Lorentzlaan 3, 3112 KE Schiedam', false)
+        ->getContent();
+    expect($html)->toContain('51.917578')
+        ->and($html)->toContain('4.415965');
+});
