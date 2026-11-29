@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.3.1] - 2026-11-29
+
+### Fixed
+
+- De pin van de plantenbieb van Oost & Co in Schiedam staat nu op de gevel
+  aan Lorentzlaan 3, 3112 KE Schiedam. De kaart gebruikt hier de exacte
+  coördinaten (51.917578, 4.415965), omdat de gewone afronding de pin
+  ongeveer 47 meter te noordelijk zette.
+  Bron: https://www.oostpactdoor.nl/de-plantenbieb-van-morten
+
 ## [0.90.3] - 2026-11-28
 
 ### Added
