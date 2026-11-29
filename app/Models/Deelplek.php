@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Casts\SafeEncrypted;
 use App\Models\Concerns\HasSafeEncryptedAttributes;
+use App\Support\Geo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -162,4 +163,29 @@ class Deelplek extends Model
             default => null,
         };
     }
+
+    /**
+     * Publieke kaartcoördinaat. Standaard afgerond (privacy: geen exact adres).
+     * Uitzondering: Oost & Co in Schiedam heeft een gepubliceerd geveladres;
+     * afronding op 3 decimalen zette de pin ~47 m te noordelijk.
+     */
+    public function publicLat(): float
+    {
+        $lat = round((float) $this->lat, 6);
+
+        return $this->usesExactPublicCoords() ? $lat : Geo::roundCoord($lat);
+    }
+
+    public function publicLng(): float
+    {
+        $lng = round((float) $this->lng, 6);
+
+        return $this->usesExactPublicCoords() ? $lng : Geo::roundCoord($lng);
+    }
+
+    private function usesExactPublicCoords(): bool
+    {
+        return (string) $this->slug === 'oost-co-schiedam';
+    }
+
 }
