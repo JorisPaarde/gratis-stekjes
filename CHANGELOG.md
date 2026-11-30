@@ -3,6 +3,20 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.6] - 2026-11-30
+
+### Changed
+
+- Een echte cron-run voor onbevestigde accounts logt nu ook de voorraad
+  (onbevestigd_actief, op_dag_7, op_dag_14, op_dag_20_of_ouder en de
+  overige aantallen), ná het versturen en opruimen. Alleen aantallen,
+  geen persoonsgegevens.
+
+### Fixed
+
+- "Cron queue & expiry" telt een HTTP 200 zonder geldige JSON (bijvoorbeeld
+  de Imunify-wachtpagina "One moment, please…") niet meer als geslaagd.
+
 ## [0.90.5] - 2026-11-28
 
 ### Changed

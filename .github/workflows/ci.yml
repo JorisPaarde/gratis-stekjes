@@ -77,6 +77,11 @@ jobs:
           bash -n scripts/deploy-hook-upload.sh
           bash scripts/test-deploy-hook-retry.sh
 
+      - name: Cron-antwoord self-test (HTTP 200 zonder JSON telt als mislukt)
+        run: |
+          bash -n scripts/test-cron-check-response.sh
+          bash scripts/test-cron-check-response.sh
+
       - name: Validate data JSON
         run: |
           python3 -c "import json; json.load(open('data/niet-aanbieden.json')); print('niet-aanbieden ok')"
