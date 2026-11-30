@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Vereniging;
 use App\Services\SamenvoegenGroeiBloeiNop;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 function groeiBloeiVereniging(int $id, string $plaats, string $slug): Vereniging
 {
@@ -172,4 +173,21 @@ test('deploy samenvoegen-vereniging-nop-emmeloord endpoint dry-run en apply', fu
         ->and(DB::table('vereniging_user')->where('vereniging_id', SamenvoegenGroeiBloeiNop::DOEL_ID)->where('user_id', SamenvoegenGroeiBloeiNop::LID_ID)->exists())->toBeTrue();
 
     $this->postJson('/deploy/samenvoegen-vereniging-nop-emmeloord')->assertForbidden();
+});
+
+test('alle POST /deploy-routes staan in de CSRF-uitzonderingen', function () {
+    $bron = file_get_contents(base_path('bootstrap/app.php'));
+    expect($bron)->toContain("'deploy/samenvoegen-vereniging-nop-emmeloord'");
+
+    $deployPost = collect(Route::getRoutes())
+        ->filter(fn ($route) => in_array('POST', $route->methods(), true)
+            && str_starts_with($route->uri(), 'deploy/'))
+        ->map(fn ($route) => $route->uri())
+        ->unique()
+        ->values();
+
+    expect($deployPost)->not->toBeEmpty();
+    foreach ($deployPost as $uri) {
+        expect($bron)->toContain("'".$uri."'");
+    }
 });
