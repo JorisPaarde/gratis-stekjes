@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.9] - 2026-11-30
+
+### Changed
+
+- Op /in-de-media hebben de kaarten van Moestuinvriend en Stichting
+  Steenbreek een fotopreview met bronvermelding, in plaats van het
+  groene typografische vlak. Kaartteksten ongewijzigd.
+
 ## [0.90.8] - 2026-11-30
 
 ### Fixed

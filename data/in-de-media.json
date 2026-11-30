@@ -10,7 +10,11 @@
       "over_medium": "Moestuinvriend is een site met moestuintips van zaaien tot oogsten, geschreven door hobbytuinier Rick van Boxtel uit Kaatsheuvel.",
       "over_medium_bron": "https://moestuinvriend.nl/over-mij/",
       "artikel_over": "onder meer Gratis planten",
-      "url": "https://moestuinvriend.nl/gratis-zaden-en-plantjes/"
+      "url": "https://moestuinvriend.nl/gratis-zaden-en-plantjes/",
+      "image": "/assets/images/in-de-media/moestuinvriend-2026-11-27.jpg",
+      "image_webp": "/assets/images/in-de-media/moestuinvriend-2026-11-27.webp",
+      "image_alt": "Jonge groenteplantjes in een kweekbak",
+      "image_credit": "Mateusz Feliksik / Pexels"
     },
     {
       "medium": "Stichting Steenbreek",
@@ -18,7 +22,11 @@
       "kop": "Gratis planten: buren verbinden en samen de wereld groener maken",
       "over_medium": "Stichting Steenbreek ondersteunt gemeenten, partners en inwoners bij het vergroenen van tuinen en straten, voor minder steen en méér groen.",
       "over_medium_bron": "https://steenbreek.nl/wie-we-zijn/",
-      "url": "https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/"
+      "url": "https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/",
+      "image": "/assets/images/in-de-media/steenbreek-2026-11-24.jpg",
+      "image_webp": "/assets/images/in-de-media/steenbreek-2026-11-24.webp",
+      "image_alt": "Planten en bloemen voor de gevels in een straat",
+      "image_credit": "Lara Farber / Pexels"
     },
     {
       "medium": "Positief nieuws",
