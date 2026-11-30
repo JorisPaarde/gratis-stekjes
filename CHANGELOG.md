@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.13] - 2026-11-30
+
+### Fixed
+
+- Soort-meta: latijn komt in dezelfde haakjes als een bestaande
+  `seo_naam` (bijv. «Salie (salvia, Salvia officinalis)»), geen
+  «(salvia) (Salvia officinalis)».
+- Hortensia-intro: «Softwood» → «Zacht stek in de late lente».
+- `/aanbod`-intro: «Versturen doen we niet» → «Opsturen gebeurt niet».
+
 ## [0.90.12] - 2026-11-30
 
 ### Changed
