@@ -3,6 +3,15 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.11] - 2026-11-30
+
+### Fixed
+
+- De deploy-route voor `gp:samenvoegen-vereniging-nop-emmeloord` stond niet
+  in de CSRF-uitzonderingen, waardoor de dry-run/apply-workflow op productie
+  HTTP 419 gaf en niet draaide. De route is nu uitgezonderd, net als de
+  andere `/deploy/*`-routes.
+
 ## [0.90.10] - 2026-11-30
 
 ### Added

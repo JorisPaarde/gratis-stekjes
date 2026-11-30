@@ -61,6 +61,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'deploy/run',
             'deploy/stats-lezer',
             'deploy/normaliseer-locaties',
+            'deploy/samenvoegen-vereniging-nop-emmeloord',
             'deploy/steden-aanbod',
             'deploy/postcode-herinnering-lijst',
             'deploy/activatie-herinnering',
