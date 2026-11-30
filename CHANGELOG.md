@@ -3,6 +3,15 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.8] - 2026-11-30
+
+### Fixed
+
+- Op /in-de-media hebben de fotopreview en het groene typografische vlak
+  op tablet en desktop dezelfde hoogte, zodat datum, medium en titel in
+  één rij op één lijn staan. De foto vult dat vlak; de bronregel ligt
+  over de onderkant van de foto.
+
 ## [0.90.7] - 2026-11-30
 
 ### Added
