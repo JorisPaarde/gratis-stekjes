@@ -18,6 +18,7 @@
 <section class="section wrap prose plantenasiel-page">
   <h1 class="page-title">{{ $org['naam'] }}</h1>
   <p class="muted">{{ $org['plaats'] }} · Plantenasiel</p>
+  <p class="section-intro">Hazewindsteeg 2 (Broedplaats Hazewind), Leiden. Vrijdag 14.00–17.00 uur; elke eerste zaterdag van de maand 13.00–16.00 uur.</p>
 
   @if($introTitel !== '')
     <h2>{{ $introTitel }}</h2>

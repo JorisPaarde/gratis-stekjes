@@ -24,8 +24,13 @@
           // Query-type is zaadbibliotheek (interne sleutel); ankertekst mag «zadenbibliotheek» zijn.
           '@zadenbibliotheken' => ['deelplekken', ['type' => 'zaadbibliotheek']],
       ];
-      $html = preg_replace_callback('/\[\[(@?[a-z0-9-]+)\|([^\]]+)\]\]/', function ($m) use ($linkRoutes) {
-          if (str_starts_with($m[1], '@')) {
+      $html = preg_replace_callback('/\[\[(@?(?:soort\/)?[a-z0-9-]+)\|([^\]]+)\]\]/', function ($m) use ($linkRoutes) {
+          if (str_starts_with($m[1], '@soort/')) {
+              $slug = substr($m[1], strlen('@soort/'));
+              $url = preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) === 1
+                  ? route('stektips.show', ['slug' => $slug])
+                  : null;
+          } elseif (str_starts_with($m[1], '@')) {
               if (! isset($linkRoutes[$m[1]])) {
                   $url = null;
               } else {

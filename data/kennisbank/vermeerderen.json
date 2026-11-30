@@ -23,6 +23,14 @@
     ],
     "illustratie": "scheuren",
     "gerelateerde_soorten": [
+        "hortensia",
+        "monstera",
+        "laurier",
+        "salie",
+        "klimop",
+        "scindapsus",
+        "anthurium",
+        "zwarte-vlier",
         "munt",
         "hosta",
         "aardbei",
@@ -135,7 +143,7 @@
         },
         {
             "type": "p",
-            "tekst": "Per plant staat precies wat werkt bij de [[@stektips|tips per plant]]: zoek je plant op en je ziet de beste manier en het beste moment."
+            "tekst": "Per plant staat precies wat werkt bij de [[@stektips|tips per plant]]: zoek je plant op en je ziet de beste manier en het beste moment. Veelgezocht: [[@soort/hortensia|hortensia stekken]], [[@soort/monstera|monstera stekken]], [[@soort/laurier|laurier stekken]], [[@soort/salie|salie stekken]], [[@soort/klimop|klimop stekken]], [[@soort/scindapsus|scindapsus stekken]], [[@soort/anthurium|anthurium stekken]], [[@soort/zwarte-vlier|zwarte vlier stekken]] en [[@soort/zwarte-vlier|vlier stekken]]."
         },
         {
             "type": "h2",

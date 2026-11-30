@@ -1,9 +1,14 @@
 {
     "slug": "stekpoeder",
-    "titel": "Stekpoeder: wanneer het helpt — en duurzamere opties",
-    "samenvatting": "Synthetisch IBA-stekpoeder versnelt beworteling bij lastige soorten. Voor veel makkelijke stekken is het overbodig; probeer eerst timing, goede stekgrond en wilgenwater.",
+    "titel": "Stekpoeder: gebruiken, zelf maken en alternatieven",
+    "h1": "Stekpoeder: gebruiken, zelf maken en alternatieven",
+    "seo_title": "Stekpoeder gebruiken en zelf maken — wanneer niet nodig",
+    "samenvatting": "Wat stekpoeder doet, hoe je het gebruikt, hoe je een natuurlijk alternatief maakt (wilgenwater) en wanneer timing en stekgrond genoeg zijn.",
+    "meta_description": "Wat stekpoeder doet, hoe je het gebruikt, hoe je een natuurlijk alternatief maakt (wilgenwater) en wanneer timing en stekgrond genoeg zijn.",
     "zoekwoorden": [
         "stekpoeder",
+        "stekpoeder gebruiken",
+        "stekpoeder maken",
         "wortelhormoon",
         "IBA stekken",
         "stekpoeder alternatief",
@@ -40,15 +45,31 @@
         },
         {
             "type": "h2",
+            "tekst": "Stekpoeder gebruiken"
+        },
+        {
+            "type": "p",
+            "tekst": "Gebruik stekpoeder spaarzaam en alleen op verse snijvlakken. Dip het onderste uiteinde licht in het poeder, tik overtollig poeder af en zet de stek meteen in luchtige stekgrond. Te veel poeder helpt niet beter. Bij makkelijke soorten (wilg, munt, veel kamerplanten en bessen) is stekpoeder vaak overbodig: goede timing en stekgrond doen het werk."
+        },
+        {
+            "type": "h2",
+            "tekst": "Stekpoeder zelf maken"
+        },
+        {
+            "type": "p",
+            "tekst": "Een huisgemaakt alternatief is wilgenwater: week jonge wilgentwijgen in water en gebruik dat vocht bij het stekken. Wilgen bevatten natuurlijke stoffen die beworteling kunnen stimuleren. Exacte dosering verschilt per plant; zie [[wilgenwater|wilgenwater]] voor de werkwijze. Zelf poeder mengen met chemicaliën thuis is niet nodig en niet aan te raden."
+        },
+        {
+            "type": "h2",
             "tekst": "Beperkingen en biologische context"
         },
         {
             "type": "p",
-            "tekst": "In de biologische teelt zijn synthetische stekpoeders niet toegestaan. WUR-onderzoek zocht naar biologische formuleringen (onder meer natuurlijk IAA via bacteriën). Resultaten varieerden per gewas: soms dicht bij IBA, soms duidelijk minder. Conclusie voor thuis: stekpoeder is geen magie en geen must voor makkelijke soorten (wilg, munt, veel kamerplanten, veel bessen)."
+            "tekst": "In de biologische teelt zijn synthetische stekpoeders niet toegestaan. WUR-onderzoek zocht naar biologische formuleringen (onder meer natuurlijk IAA via bacteriën). Resultaten varieerden per gewas: soms dicht bij IBA, soms duidelijk minder. Conclusie voor thuis: stekpoeder is geen magie en geen must voor makkelijke soorten."
         },
         {
             "type": "h2",
-            "tekst": "Duurzamer eerst"
+            "tekst": "Wanneer het niet nodig is"
         },
         {
             "type": "ol",
@@ -80,7 +101,5 @@
     "pillar": "natuurlijk-bewortelen",
     "seo": {
         "hub": "natuurlijk-bewortelen"
-    },
-    "seo_title": "Stekpoeder: wanneer het helpt en duurzame opties",
-    "meta_description": "Stekpoeder (IBA) helpt bij lastige soorten. Bij makkelijke stekken eerst timing, stekgrond en wilgenwater proberen."
+    }
 }

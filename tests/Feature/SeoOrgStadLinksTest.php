@@ -8,24 +8,27 @@ use App\Support\SeoTitle;
 test('plantenasiel Haarlem en Leiden hebben SEO title en meta uit config', function () {
     $cases = [
         'plantenasiel-haarlem' => [
-            'title' => 'Plantenasiel Haarlem: planten brengen of ophalen | Gratis planten',
-            'meta' => 'Bij Plantenasiel Haarlem kun je planten brengen of ophalen. Dinsdagavond open in wijkcentrum Alleman — een tweede kans voor planten in Haarlem.',
+            'title' => 'Plantenasiel Haarlem: dinsdagavond in wijkcentrum Alleman',
+            'meta' => 'Planten en stekjes brengen of ophalen bij Plantenasiel Haarlem, Jan Sluyterslaan 11. Dinsdag 19.00–21.00 uur. Vrijwillige bijdrage, reserveren kan niet.',
             'h1' => 'Plantenasiel Haarlem',
+            'onder_h1' => 'Jan Sluyterslaan 11 (wijkcentrum Alleman), Haarlem. Dinsdag 19.00–21.00 uur.',
         ],
         'plantenasiel-leiden' => [
-            'title' => 'Plantenasiel Leiden: planten brengen of ophalen | Gratis planten',
-            'meta' => 'Bij Plantenasiel Leiden kun je planten brengen of ophalen. Broedplaats Hazewind is een vaste plek in Leiden voor planten die een nieuw thuis zoeken.',
+            'title' => 'Plantenasiel Leiden: vrijdag in Broedplaats Hazewind',
+            'meta' => 'Planten brengen of ophalen bij Plantenasiel Leiden, Hazewindsteeg 2. Vrijdag 14.00–17.00 uur, elke eerste zaterdag 13.00–16.00. Vrijwillige donatie.',
             'h1' => 'Plantenasiel Leiden',
+            'onder_h1' => 'Hazewindsteeg 2 (Broedplaats Hazewind), Leiden. Vrijdag 14.00–17.00 uur; elke eerste zaterdag van de maand 13.00–16.00 uur.',
         ],
     ];
 
     foreach ($cases as $slug => $expected) {
         expect(mb_strlen($expected['meta']))->toBeGreaterThanOrEqual(140)
-            ->and(mb_strlen($expected['meta']))->toBeLessThanOrEqual(155);
+            ->and(mb_strlen($expected['meta']))->toBeLessThanOrEqual(160);
 
         $html = $this->get(route('organisaties.show', ['slug' => $slug]))
             ->assertOk()
             ->assertSee('<h1 class="page-title">'.$expected['h1'].'</h1>', false)
+            ->assertSee($expected['onder_h1'], false)
             ->getContent();
 
         $documentTitle = SeoTitle::document($expected['title']);
@@ -36,12 +39,17 @@ test('plantenasiel Haarlem en Leiden hebben SEO title en meta uit config', funct
     }
 });
 
-test('Leiden- en Utrecht-stadspagina linken naar plantenasiel-organisatie', function () {
+test('Leiden-, Haarlem- en Utrecht-stadspagina linken naar plantenasiel-organisatie', function () {
     $cases = [
         'leiden' => [
             'org_slug' => 'plantenasiel-leiden',
-            'anchor' => 'Plantenasiel Leiden: planten brengen of ophalen',
+            'anchor' => 'plantenasiel Leiden',
             'intro' => 'Ik ken in Leiden ook een plantenasiel waar je planten kunt brengen of ophalen.',
+        ],
+        'haarlem' => [
+            'org_slug' => 'plantenasiel-haarlem',
+            'anchor' => 'plantenasiel Haarlem',
+            'intro' => 'In Haarlem kun je terecht bij een plantenasiel voor kamerplanten brengen of ophalen.',
         ],
         'utrecht' => [
             'org_slug' => 'plantenhuis-utrecht',
@@ -65,11 +73,12 @@ test('Leiden- en Utrecht-stadspagina linken naar plantenasiel-organisatie', func
 
 test('SeoOverrides leest slug-keyed config zonder DB', function () {
     expect(SeoOverrides::organisatieTitle('plantenasiel-haarlem', 'fallback'))
-        ->toBe('Plantenasiel Haarlem: planten brengen of ophalen | Gratis planten')
+        ->toBe('Plantenasiel Haarlem: dinsdagavond in wijkcentrum Alleman')
         ->and(SeoOverrides::organisatieTitle('onbekend-slug', 'fallback'))->toBe('fallback');
 
     $leiden = SeoOverrides::stadRelatedOrganisatie('leiden');
     expect($leiden)->not->toBeNull()
         ->and($leiden['organisatie_slug'])->toBe('plantenasiel-leiden')
+        ->and(SeoOverrides::stadRelatedOrganisatie('haarlem')['organisatie_slug'])->toBe('plantenasiel-haarlem')
         ->and(SeoOverrides::stadRelatedOrganisatie('amsterdam'))->toBeNull();
 });

@@ -40,8 +40,8 @@ test('kernroutes hebben unieke title-tags volgens keyword-onderzoek', function (
         ],
         [
             'get' => route('aanbod'),
-            'expect' => 'Aanbod: gratis planten en stekjes ophalen · Gratis planten',
-            'h1' => 'Gratis planten en stekjes ophalen',
+            'expect' => 'Gratis zaden en planten ophalen in de buurt · Gratis planten',
+            'h1' => 'Gratis zaden, planten en stekjes ophalen',
         ],
         [
             'get' => route('aanbod', ['plant' => 'Monstera']),
@@ -114,7 +114,7 @@ test('kernroutes hebben unieke title-tags volgens keyword-onderzoek', function (
         ],
         [
             'get' => route('stektips.artikel', ['slug' => 'stekpoeder']),
-            'expect' => 'Stekpoeder: wanneer het helpt en duurzame opties',
+            'expect' => 'Stekpoeder gebruiken en zelf maken — wanneer niet nodig',
         ],
         [
             'get' => route('stektips.artikel', ['slug' => 'permacultuur-gilde-voedselbos']),

@@ -15,20 +15,25 @@ return [
 
     'organisaties' => [
         'plantenasiel-haarlem' => [
-            'seo_title' => 'Plantenasiel Haarlem: planten brengen of ophalen | Gratis planten',
-            'seo_description' => 'Bij Plantenasiel Haarlem kun je planten brengen of ophalen. Dinsdagavond open in wijkcentrum Alleman — een tweede kans voor planten in Haarlem.',
+            'seo_title' => 'Plantenasiel Haarlem: dinsdagavond in wijkcentrum Alleman',
+            'seo_description' => 'Planten en stekjes brengen of ophalen bij Plantenasiel Haarlem, Jan Sluyterslaan 11. Dinsdag 19.00–21.00 uur. Vrijwillige bijdrage, reserveren kan niet.',
         ],
         'plantenasiel-leiden' => [
-            'seo_title' => 'Plantenasiel Leiden: planten brengen of ophalen | Gratis planten',
-            'seo_description' => 'Bij Plantenasiel Leiden kun je planten brengen of ophalen. Broedplaats Hazewind is een vaste plek in Leiden voor planten die een nieuw thuis zoeken.',
+            'seo_title' => 'Plantenasiel Leiden: vrijdag in Broedplaats Hazewind',
+            'seo_description' => 'Planten brengen of ophalen bij Plantenasiel Leiden, Hazewindsteeg 2. Vrijdag 14.00–17.00 uur, elke eerste zaterdag 13.00–16.00. Vrijwillige donatie.',
         ],
     ],
 
     'stad_related_organisatie' => [
         'leiden' => [
             'organisatie_slug' => 'plantenasiel-leiden',
-            'anchor' => 'Plantenasiel Leiden: planten brengen of ophalen',
+            'anchor' => 'plantenasiel Leiden',
             'intro' => 'Ik ken in Leiden ook een plantenasiel waar je planten kunt brengen of ophalen.',
+        ],
+        'haarlem' => [
+            'organisatie_slug' => 'plantenasiel-haarlem',
+            'anchor' => 'plantenasiel Haarlem',
+            'intro' => 'In Haarlem kun je terecht bij een plantenasiel voor kamerplanten brengen of ophalen.',
         ],
         'utrecht' => [
             'organisatie_slug' => 'plantenhuis-utrecht',
