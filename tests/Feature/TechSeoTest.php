@@ -27,6 +27,10 @@ test('filter-URL’s canonicaliseren naar de pagina zonder query', function () {
     $deelplekken = $this->get('/deelplekken?plaats=Amsterdam&type=plantenasiel')->assertOk()->getContent();
     expect($deelplekken)->toContain('rel="canonical" href="'.route('deelplekken').'"')
         ->and($deelplekken)->not->toContain('plaats=Amsterdam');
+
+    $stektips = $this->get('/stektips?categorie=stekken')->assertOk()->getContent();
+    expect($stektips)->toContain('rel="canonical" href="'.route('stektips.index').'"')
+        ->and($stektips)->not->toContain('canonical" href="'.route('stektips.index', ['categorie' => 'stekken']).'"');
 });
 
 test('account inloggen en registreren hebben noindex', function () {

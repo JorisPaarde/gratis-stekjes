@@ -62,13 +62,13 @@ class ZoekenController extends Controller
             : 'stekjes';
         $title = $plant !== ''
             ? 'Gratis '.$plant.'-'.$deelwoord
-            : 'Aanbod: gratis planten en stekjes ophalen';
+            : 'Gratis zaden en planten ophalen in de buurt';
         $heading = $plant !== ''
             ? 'Gratis '.$plant.'-'.$deelwoord
-            : 'Gratis planten en stekjes ophalen';
+            : 'Gratis zaden, planten en stekjes ophalen';
         $metaDescription = $plant !== ''
             ? 'Gratis '.$plant.'-'.$deelwoord.' in Nederland en België. Zoek op postcode of plaats en haal ze op met een praatje.'
-            : 'Gratis planten en stekjes ophalen: zoek op postcode of plaats, bekijk de kaart en haal ze zelf op. De enige tegenprestatie is een praatje.';
+            : 'Haal gratis zaden, planten en stekjes op bij mensen in de buurt of bij een zadenbibliotheek. Zoek op plaats of postcode — niet opsturen, zelf ophalen.';
 
         return view('pages.aanbod', [
             'title' => $title,

@@ -185,7 +185,13 @@
       "waarschuwing": "",
       "ervaringen": "",
       "bronnen": "RHS — How to take cuttings from houseplants — https://www.rhs.org.uk/plants/types/houseplants/how-to-take-cuttings-from-houseplants; RHS — Propagation techniques — https://www.rhs.org.uk/propagation/techniques",
-      "kort": "Scheuren of stek met wortelstuk"
+      "kort": "Scheuren of stek met wortelstuk",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Anthurium vermeerder je vooral door te scheuren of een stek met wortelstuk te nemen, bij voorkeur bij het verpotten in de lente. Een stuk met wortel én blad in luchtige, open potgrond slaat het best aan. Zo krijg je sterke planten om door te geven."
+        }
+      ]
     },
     {
       "slug": "appelbes",
@@ -1606,6 +1612,10 @@
       "kort": "Halfverhoute zomerstek in stekgrond",
       "inhoud": [
         {
+          "type": "p",
+          "tekst": "Hortensia (Hydrangea) stek je het betrouwbaarst in de zomer vanaf een halfverhoute scheut zonder bloem. Zacht stek in de late lente kan ook, maar halfhout in stekgrond of water wortelt meestal zekerder. Daarna kun je jonge planten gratis delen."
+        },
+        {
           "type": "h2",
           "tekst": "Hortensia stekken in water"
         },
@@ -1619,7 +1629,7 @@
         },
         {
           "type": "p",
-          "tekst": "Beste venster: juni tot augustus, als de scheuten van dit jaar half verhout zijn — nog buigzaam, niet slap-zacht en zonder bloemknop. Softwood in late lente kan ook, maar halfhout in de zomer is betrouwbaarder. Houd stekken schaduwrijk en vochtig tot ze vastzitten."
+          "tekst": "Beste venster: juni tot augustus, als de scheuten van dit jaar half verhout zijn — nog buigzaam, niet slap-zacht en zonder bloemknop. Zacht stek in de late lente kan ook, maar halfhout in de zomer is betrouwbaarder. Houd stekken schaduwrijk en vochtig tot ze vastzitten."
         }
       ]
     },
@@ -2147,7 +2157,13 @@
       "waarschuwing": "Giftig voor huisdieren bij inname; sap kan huid irriteren.",
       "ervaringen": "",
       "bronnen": "RHS — Semi-ripe cuttings — https://www.rhs.org.uk/propagation/semi-ripe-cuttings; RHS — Layering — https://www.rhs.org.uk/propagation/layering",
-      "kort": "Kopstek of afleggen: heel makkelijk"
+      "kort": "Kopstek of afleggen: heel makkelijk",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Klimop (Hedera helix) wortelt uitzonderlijk makkelijk. Een kopstek met knoop in water of stekgrond werkt bijna altijd, en een liggende rank afleggen kan het hele jaar. Let op: de plant is giftig bij inname en het sap kan de huid irriteren."
+        }
+      ]
     },
     {
       "slug": "ruig-klokje",
@@ -2316,6 +2332,10 @@
       "bronnen": "RHS — Bay (Laurus nobilis) — https://www.rhs.org.uk/herbs/bay/grow-your-own; RHS — Semi-ripe cuttings — https://www.rhs.org.uk/propagation/semi-ripe-cuttings",
       "kort": "Halfhoutstek met hieltje; beworteling duurt maanden",
       "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld: halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak maanden. Neem stekken in de nazomer en houd ze licht vochtig zonder natte voeten."
+        },
         {
           "type": "h2",
           "tekst": "Laurier stekken in water"
@@ -2738,7 +2758,13 @@
       "waarschuwing": "",
       "ervaringen": "",
       "bronnen": "RHS — How to take cuttings from houseplants — https://www.rhs.org.uk/plants/types/houseplants/how-to-take-cuttings-from-houseplants",
-      "kort": "Stengelstek met knoop in water of aarde"
+      "kort": "Stengelstek met knoop in water of aarde",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Monstera (Monstera deliciosa) vermeerder je met een stengelstek die minstens één knoop heeft — liefst met blad of een luchtwortel. In water of luchtige potgrond wortelt die knoop meestal goed in lente en zomer. Zo maak je van één rank meerdere planten om weg te geven."
+        }
+      ]
     },
     {
       "slug": "munt",
@@ -3371,7 +3397,14 @@
         "lavendel",
         "munt"
       ],
-      "waarschuwing": ""
+      "waarschuwing": "",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Salie (salvia, Salvia officinalis) stek je in het voorjaar vanaf jonge, niet-bloeiende scheuten. Zachte of halfrijpe stekken van zo’n vijf tot tien centimeter wortelen in stekgrond onder een afdekzak of kweekbak. Zo houd je dezelfde geur en smaak als de moederplant."
+        }
+      ],
+      "seo_naam": "Salie (salvia)"
     },
     {
       "slug": "sansevieria",
@@ -3423,7 +3456,13 @@
       "waarschuwing": "",
       "ervaringen": "",
       "bronnen": "RHS — How to take cuttings from houseplants — https://www.rhs.org.uk/plants/types/houseplants/how-to-take-cuttings-from-houseplants",
-      "kort": "Stengelstek met knoop, net als pothos"
+      "kort": "Stengelstek met knoop, net als pothos",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Scindapsus (Scindapsus pictus) stek je net als pothos: een stengelstek met minstens één knoop, in water of luchtige potgrond. Lente en zomer geven de snelste wortels. Zo deel je het gevlekte blad zonder een nieuwe plant te kopen."
+        }
+      ]
     },
     {
       "slug": "sedum",
@@ -4129,7 +4168,14 @@
       "verwanten": [
         "wilg"
       ],
-      "waarschuwing": ""
+      "waarschuwing": "",
+      "inhoud": [
+        {
+          "type": "p",
+          "tekst": "Zwarte vlier stekken — ook bekend als vlier stekken of vlierbes stekken — doe je met winterstek van eenjarig hout (Sambucus nigra). Van november tot februari steek je slapende takken diep in de grond. Stekpoeder is niet nodig; in het najaar erna kun je stekjes gratis delen."
+        }
+      ],
+      "meta_description": "Zwarte vlier (vlierbes, Sambucus nigra) stekken: winterstek van eenjarig hout, stap voor stap. Daarna kun je stekjes gratis delen."
     }
   ]
 }

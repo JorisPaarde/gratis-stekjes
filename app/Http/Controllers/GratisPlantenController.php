@@ -17,9 +17,9 @@ class GratisPlantenController extends Controller
 {
     public function index(StadCatalogus $catalogus): View
     {
-        $site = config('site.name');
+        $site = (string) config('site.name');
         $title = 'Gratis planten ophalen in jouw stad';
-        $metaDescription = 'Gratis planten ophalen en afhalen per stad in Nederland en België. Kies jouw stad en vind of deel stekjes via '.$site.'.';
+        $metaDescription = 'Gratis planten en stekjes ophalen of afhalen per stad in Nederland en België. Ook tweedehands tuinplanten: kies je plaats en haal ze zelf op.';
 
         return view('pages.gratis-planten-index', [
             'title' => $title,
