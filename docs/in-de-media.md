@@ -22,6 +22,9 @@ De tekst op een kaart is **geen** samenvatting van ons artikel. Vast patroon:
    (geen verzonnen feiten). Bron-URL in `over_medium_bron`.
 2. Automatisch: «Op {datum} plaatste {medium} een artikel over Gratis planten
    met de kop «{kop}».» (`App\Services\InDeMedia::kaartTekst()`).
+   Optioneel veld `artikel_over` vervangt alleen «Gratis planten» in die zin
+   (bijvoorbeeld «onder meer Gratis planten») wanneer het artikel over meer
+   gaat dan alleen Gratis planten.
 3. CTA: «Lees het artikel».
 
 ## Vermelding toevoegen
@@ -50,6 +53,7 @@ De tekst op een kaart is **geen** samenvatting van ons artikel. Vast patroon:
    - `kop` — titel op de kaart (verplicht)
    - `over_medium` — verplicht; 1–2 zinnen over het medium (eigen woorden, feiten van hun site)
    - `over_medium_bron` — aanbevolen; URL van de over-pagina waar `over_medium` op steunt
+   - `artikel_over` — optioneel; alleen het zinsdeel na «een artikel over». Leeg = sitenaam («Gratis planten»)
    - `url` — volledige `http(s)`-link (verplicht; hele kaart klikbaar, nieuw tabblad, `rel="noopener noreferrer"`)
    - `image` / `image_webp` — optioneel; lokaal pad onder `/assets/…` (jpg verplicht als je een beeld wilt; webp optioneel). Bij voorkeur de `og:image` van het artikel, lokaal opgeslagen (geen hotlink). Ontbreekt het bestand of het veld, dan toont de kaart een typografisch accent met de mediumnaam.
    - `image_alt` — alt-tekst (aanbevolen bij beeld; valt terug op de kop)

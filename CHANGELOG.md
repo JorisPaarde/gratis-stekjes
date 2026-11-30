@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.7] - 2026-11-30
+
+### Added
+
+- Op /in-de-media twee nieuwe vermeldingen, nieuwste eerst: Moestuinvriend
+  (27 november 2026, «Gratis zaden en plantjes in je buurt») en Stichting
+  Steenbreek (24 november 2026, «Gratis planten: buren verbinden en samen
+  de wereld groener maken»). Kaarten zonder eigen beeld tonen de bestaande
+  typografische preview met de naam van het medium.
+
 ## [0.90.6] - 2026-11-30
 
 ### Changed
