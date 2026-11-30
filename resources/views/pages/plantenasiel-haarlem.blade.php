@@ -17,6 +17,7 @@
 <section class="section wrap prose plantenasiel-page">
   <h1 class="page-title">{{ $org['naam'] }}</h1>
   <p class="muted">{{ $org['plaats'] }} · Plantenasiel</p>
+  <p class="section-intro">Jan Sluyterslaan 11 (wijkcentrum Alleman), Haarlem. Dinsdag 19.00–21.00 uur.</p>
 
   <h2>Een tweede thuis voor kamerplanten</h2>
   @foreach($intro as $alinea)

@@ -154,7 +154,7 @@
     <ul class="stektips-related">
       @foreach($gerelateerdeSoorten as $soort)
         <li>
-          <a href="{{ route('stektips.show', ['slug' => $soort['slug']]) }}">{{ $soort['naam'] }}</a>
+          <a href="{{ route('stektips.show', ['slug' => $soort['slug']]) }}">{{ app(\App\Services\Stektips::class)->linkAnker($soort) }}</a>
         </li>
       @endforeach
     </ul>

@@ -97,7 +97,7 @@ class StektipsController extends Controller
             $slug = (string) $soort['slug'];
             $entries[] = [
                 'type' => 'soort',
-                'titel' => (string) $soort['naam'],
+                'titel' => $stektips->linkAnker($soort),
                 'url' => route('stektips.show', ['slug' => $slug]),
                 'meta' => trim(
                     ((string) ($soort['wanneer'] ?? '')).
@@ -140,7 +140,7 @@ class StektipsController extends Controller
                     continue;
                 }
                 $beginners[] = [
-                    'naam' => (string) $s['naam'],
+                    'naam' => $stektips->linkAnker($s),
                     'url' => route('stektips.show', ['slug' => $slug]),
                     'wanneer' => (string) ($s['wanneer'] ?? ''),
                     'afbeelding' => $img,
@@ -169,7 +169,8 @@ class StektipsController extends Controller
         return view('pages.stektips-index', [
             'title' => $title,
             'metaDescription' => $metaDescription,
-            'canonical' => route('stektips.index', $queryForCanonical),
+            // Filter-URL’s (?categorie=, ?seizoen=, …) canonicaliseren naar de kale hub.
+            'canonical' => route('stektips.index'),
             'entries' => $entries,
             'pillars' => $pillars,
             'artikelenCount' => count($artikelen),
@@ -342,7 +343,7 @@ class StektipsController extends Controller
                         continue;
                     }
                     $items[] = [
-                        'naam' => (string) ($soort['naam'] ?? $soortSlug),
+                        'naam' => $stektips->linkAnker($soort),
                         'url' => route('stektips.show', ['slug' => $soortSlug]),
                         'foto' => $afbeeldingen->forSlug($soortSlug, (string) ($soort['naam'] ?? '')),
                         'kort' => (string) ($soort['kort'] ?? ''),
@@ -388,13 +389,18 @@ class StektipsController extends Controller
         $aanbodZelfstandigNaam = $stektips->aanbodZelfstandigNaam($soort);
         $title = $seoNaam.' '.$seoWerkwoord.' en gratis '.$aanbodZelfstandigNaam;
         $heading = $seoNaam.' '.$seoWerkwoord.': zo doe je het';
-        // Latijn alleen in meta als het geheel ≤ 160 tekens blijft.
-        $metaWithLatijn = $seoNaam.$metaLatijn.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
-        $metaWithoutLatijn = $seoNaam.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
-        $metaDescription = mb_strlen($metaWithLatijn, 'UTF-8') <= 160 ? $metaWithLatijn : $metaWithoutLatijn;
-        // Meta description max 160; bij overlange kort-tekst inkorten zonder latijn.
-        if (mb_strlen($metaDescription, 'UTF-8') > 160) {
-            $metaDescription = mb_substr($metaWithoutLatijn, 0, 157, 'UTF-8').'…';
+        $metaOverride = trim((string) ($soort['meta_description'] ?? ''));
+        if ($metaOverride !== '') {
+            $metaDescription = $metaOverride;
+        } else {
+            // Latijn alleen in meta als het geheel ≤ 160 tekens blijft.
+            $metaWithLatijn = $seoNaam.$metaLatijn.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
+            $metaWithoutLatijn = $seoNaam.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
+            $metaDescription = mb_strlen($metaWithLatijn, 'UTF-8') <= 160 ? $metaWithLatijn : $metaWithoutLatijn;
+            // Meta description max 160; bij overlange kort-tekst inkorten zonder latijn.
+            if (mb_strlen($metaDescription, 'UTF-8') > 160) {
+                $metaDescription = mb_substr($metaWithoutLatijn, 0, 157, 'UTF-8').'…';
+            }
         }
 
         return view('pages.stektips-show', [

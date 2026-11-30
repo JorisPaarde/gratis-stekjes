@@ -3,6 +3,28 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.12] - 2026-11-30
+
+### Changed
+
+- `/stektips?categorie=…` (en andere filters) canonicaliseert naar `/stektips`,
+  zodat filter-URL’s niet apart in de index blijven staan.
+- Interne links vanaf `/stektips` en `/vermeerderen` naar soortpagina’s met
+  anker «{soort} stekken» (salie: «Salie (salvia) stekken»; zwarte vlier ook
+  «vlier stekken»). Hub linkt ook naar stekpoeder en bladstek.
+- Soortpagina’s hortensia, monstera, laurier, salie, klimop, scindapsus,
+  anthurium en zwarte vlier: korte soortspecifieke intro; zwarte vlier-meta
+  noemt vlier/vlierbes/Sambucus nigra.
+- `/aanbod`: title, H1 en meta noemen gratis zaden; intro linkt naar
+  zadenbibliotheken en benadrukt zelf ophalen (geen versturen).
+- Plantenasiel Leiden en Haarlem: title/meta met adres en openingstijden
+  (uit bestaande brontekst); tijden direct onder de H1. Interne links vanaf
+  `/deelplekken` en de stadspagina’s Leiden/Haarlem.
+- Home houdt merkzoekwoorden; zichtbare link «Gratis planten ophalen in jouw
+  stad» naar `/gratis-planten`. Die landingspagina krijgt ophalen/afhalen-meta.
+- Stekpoeder: title/H1/meta en H2’s «gebruiken» en «zelf maken» vóór
+  alternatieven. Bladstek-meta noemt «bladstek» en de werkwijze.
+
 ## [0.90.11] - 2026-11-30
 
 ### Fixed

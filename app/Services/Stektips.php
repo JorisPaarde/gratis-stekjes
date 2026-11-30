@@ -67,6 +67,26 @@ final class Stektips
     }
 
     /**
+     * Ankertekst voor interne links naar een soortpagina, bijv. «Hortensia stekken»
+     * of «Salie (salvia) stekken» (seo_naam + seo_werkwoord).
+     *
+     * @param  array<string, mixed>  $soort
+     */
+    public function linkAnker(array $soort): string
+    {
+        $naam = trim((string) ($soort['seo_naam'] ?? ''));
+        if ($naam === '') {
+            $naam = trim((string) ($soort['naam'] ?? ''));
+        }
+        $werkwoord = trim((string) ($soort['seo_werkwoord'] ?? ''));
+        if ($werkwoord === '') {
+            $werkwoord = 'stekken';
+        }
+
+        return trim($naam.' '.$werkwoord);
+    }
+
+    /**
      * Zelfstandig naamwoord in aanbod-CTA's en SEO-titels, uit de bestaande
      * vermeerderingsmethodes van de soort (geen extra categorieën):
      * stekken mogelijk → «stekjes»; alleen zaad → «zaad»; anders → «plantjes».

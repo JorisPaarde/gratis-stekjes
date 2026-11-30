@@ -201,7 +201,7 @@ test('footer en homepage linken naar stadsoverzicht', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee(route('gratis-planten.index'), false)
-        ->assertSee('Gratis planten in jouw stad', false);
+        ->assertSee('Gratis planten ophalen in jouw stad', false);
 });
 
 test('stadspagina toont deelplekken uit JSON en linkt naar /deelplekken', function () {

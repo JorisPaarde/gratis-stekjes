@@ -36,6 +36,36 @@ function spaarzameInterneLinks(): array
             'doel' => route('aanbod'),
         ],
         [
+            'pagina' => route('stektips.index'),
+            'anker' => 'stekpoeder',
+            'doel' => route('stektips.artikel', ['slug' => 'stekpoeder']),
+        ],
+        [
+            'pagina' => route('stektips.index'),
+            'anker' => 'bladstek',
+            'doel' => route('stektips.artikel', ['slug' => 'bladstek']),
+        ],
+        [
+            'pagina' => route('deelplekken'),
+            'anker' => 'plantenasiel Leiden',
+            'doel' => route('organisaties.show', ['slug' => 'plantenasiel-leiden']),
+        ],
+        [
+            'pagina' => route('deelplekken'),
+            'anker' => 'plantenasiel Haarlem',
+            'doel' => route('organisaties.show', ['slug' => 'plantenasiel-haarlem']),
+        ],
+        [
+            'pagina' => route('home'),
+            'anker' => 'Gratis planten ophalen in jouw stad',
+            'doel' => route('gratis-planten.index'),
+        ],
+        [
+            'pagina' => route('aanbod'),
+            'anker' => 'zadenbibliotheken',
+            'doel' => route('deelplekken', ['type' => 'zaadbibliotheek']),
+        ],
+        [
             'pagina' => route('vermeerderen'),
             'anker' => 'Kijk wat er gratis in de buurt wordt aangeboden',
             'doel' => route('aanbod'),

@@ -25,6 +25,10 @@
     "kort": "Halfhoutstek met hieltje; beworteling duurt maanden",
     "inhoud": [
         {
+            "type": "p",
+            "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld: halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak maanden. Neem stekken in de nazomer en houd ze licht vochtig zonder natte voeten."
+        },
+        {
             "type": "h2",
             "tekst": "Laurier stekken in water"
         },
