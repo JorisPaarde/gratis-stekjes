@@ -134,7 +134,13 @@ test('vlag uit: dry-run telt wel, --uitvoeren stuurt en verwijdert niets', funct
         ->and($output)->toContain('zonder_aanbod_of_berichten=3');
 
     expect(Artisan::call('gp:onbevestigd-verwijderen', ['--uitvoeren' => true]))->toBe(0);
-    expect(Artisan::output())->toContain('sent_dag7=0')->toContain('sent=0')->toContain('purged=0');
+    $uitvoer = Artisan::output();
+    expect($uitvoer)->toContain('sent_dag7=0')->toContain('sent=0')->toContain('purged=0')
+        ->and($uitvoer)->toContain('dry_run=nee')
+        ->and($uitvoer)->toContain('onbevestigd_actief=3')
+        ->and($uitvoer)->toContain('op_dag_7=1')
+        ->and($uitvoer)->toContain('op_dag_20_of_ouder=2')
+        ->and($uitvoer)->toContain('eligible_verwijdering=1');
 
     Notification::assertNothingSent();
     expect($dag7->fresh()->verification_reminder_day7_sent_at)->toBeNull()
@@ -244,6 +250,39 @@ test('na de termijn wordt een account zonder aanbod of berichten verwijderd, een
     expect(User::query()->whereKey($rijpId)->exists())->toBeFalse()
         ->and($wacht->fresh())->not->toBeNull()
         ->and($tochBevestigd->fresh())->not->toBeNull();
+});
+
+test('echte run vult na versturen en opruimen de voorraadvelden', function () {
+    Notification::fake();
+    $this->app->instance(ImageProcessor::class, new ImageProcessor(ImageProcessor::DRIVER_GD));
+
+    $dag7 = onbevestigdSinds(8, ['email' => 'voorraad-dag7@example.test']);
+    $rijp = onbevestigdSinds(30, ['email' => 'voorraad-rijp@example.test']);
+    $rijp->forceFill(['unverified_deletion_notice_sent_at' => now()->subDays(8)])->save();
+    $wacht = onbevestigdSinds(21, ['email' => 'voorraad-wacht@example.test']);
+    $wacht->forceFill(['unverified_deletion_notice_sent_at' => now()->subDays(2)])->save();
+
+    $stats = app(UnverifiedAccountDeletionService::class)->run(false);
+
+    expect($stats['dry_run'])->toBeFalse()
+        ->and($stats['enabled'])->toBeTrue()
+        ->and($stats['sent_dag7'])->toBe(1)
+        ->and($stats['sent_dag14'])->toBe(0)
+        ->and($stats['sent'])->toBe(0)
+        ->and($stats['purged'])->toBe(1)
+        ->and($stats['onbevestigd_actief'])->toBe(2)
+        ->and($stats['zonder_aanbod_of_berichten'])->toBe(2)
+        ->and($stats['op_dag_7'])->toBe(1)
+        ->and($stats['op_dag_20_of_ouder'])->toBe(1)
+        ->and($stats['eligible_herinnering_dag7'])->toBe(0)
+        ->and($stats['eligible_verwijdermail'])->toBe(0)
+        ->and($stats['eligible_verwijdering'])->toBe(0)
+        ->and($stats['notice_in_termijn'])->toBe(1);
+
+    Notification::assertSentTo($dag7, VerifyEmailReminderDay7Dutch::class);
+    expect($dag7->fresh()->verification_reminder_day7_sent_at)->not->toBeNull()
+        ->and($wacht->fresh())->not->toBeNull()
+        ->and(User::query()->where('email', 'voorraad-rijp@example.test')->exists())->toBeFalse();
 });
 
 test('mailteksten van dag 7, dag 14 en de verwijdermail hebben een bevestigingsknop', function () {

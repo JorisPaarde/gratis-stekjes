@@ -52,13 +52,13 @@ final class UnverifiedAccountDeletionService
         $stats['enabled'] = (bool) config('stekjes.unverified_deletion.enabled');
 
         if (! $stats['enabled']) {
-            return $stats;
+            return $this->withVoorraad($stats);
         }
 
         if (app()->environment('staging') && $this->normalizedAllowlist() === []) {
             Log::warning('unverified_deletion staging zonder REMINDER_TEST_RECIPIENTS; niets verstuurd of verwijderd');
 
-            return $stats;
+            return $this->withVoorraad($stats);
         }
 
         $dag7 = $this->sendReminders('day7', $limit);
@@ -71,7 +71,30 @@ final class UnverifiedAccountDeletionService
         $stats['failed'] = $dag7['failed'] + $dag14['failed'] + $notice['failed'];
         $stats['purged'] = $this->purgeExpired($limit);
 
-        return $stats;
+        return $this->withVoorraad($stats);
+    }
+
+    /**
+     * Voorraadvelden ná versturen/opruimen (of bij een vroege return).
+     * sent, purged, dry_run en enabled blijven die van deze run.
+     *
+     * @param  array<string, mixed>  $stats
+     * @return array<string, mixed>
+     */
+    private function withVoorraad(array $stats): array
+    {
+        $voorraad = $this->counts();
+        unset(
+            $voorraad['dry_run'],
+            $voorraad['sent_dag7'],
+            $voorraad['sent_dag14'],
+            $voorraad['sent'],
+            $voorraad['skipped'],
+            $voorraad['failed'],
+            $voorraad['purged'],
+        );
+
+        return array_merge($stats, $voorraad);
     }
 
     /**
