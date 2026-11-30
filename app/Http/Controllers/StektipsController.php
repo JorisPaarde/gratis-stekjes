@@ -379,7 +379,6 @@ class StektipsController extends Controller
         }
         $latijn = (string) ($soort['latijn'] ?? '');
         $kort = (string) ($soort['kort'] ?? '');
-        $metaLatijn = ($latijn !== '' && $latijn !== 'Volgt binnenkort') ? " ({$latijn})" : '';
         $metaKort = $kort !== '' ? $kort.'. ' : '';
         $url = route('stektips.show', ['slug' => $slug]);
         $hub = $kennisbank->soortHub($slug);
@@ -393,8 +392,9 @@ class StektipsController extends Controller
         if ($metaOverride !== '') {
             $metaDescription = $metaOverride;
         } else {
-            // Latijn alleen in meta als het geheel ≤ 160 tekens blijft.
-            $metaWithLatijn = $seoNaam.$metaLatijn.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
+            // Latijn in meta; geen tweede haakjespaar als seo_naam er al heeft.
+            $onderwerpMetLatijn = $this->metaOnderwerpMetLatijn($seoNaam, $latijn);
+            $metaWithLatijn = $onderwerpMetLatijn.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
             $metaWithoutLatijn = $seoNaam.' '.$seoWerkwoord.': zo doe je het. '.$metaKort.'Daarna gratis '.$aanbodZelfstandigNaam.' delen via '.config('site.name').'.';
             $metaDescription = mb_strlen($metaWithLatijn, 'UTF-8') <= 160 ? $metaWithLatijn : $metaWithoutLatijn;
             // Meta description max 160; bij overlange kort-tekst inkorten zonder latijn.
@@ -423,6 +423,32 @@ class StektipsController extends Controller
                 ['naam' => $naam, 'url' => $url],
             ],
         ]);
+    }
+
+    /**
+     * Onderwerp voor meta: latijn toevoegen zonder dubbele haakjes.
+     * «Salie (salvia)» + Salvia officinalis → «Salie (salvia, Salvia officinalis)».
+     */
+    private function metaOnderwerpMetLatijn(string $seoNaam, string $latijn): string
+    {
+        $latijn = trim($latijn);
+        if ($latijn === '' || $latijn === 'Volgt binnenkort') {
+            return $seoNaam;
+        }
+        if (mb_stripos($seoNaam, $latijn, 0, 'UTF-8') !== false) {
+            return $seoNaam;
+        }
+        if (preg_match('/^(.*)\(([^()]*)\)\s*$/u', $seoNaam, $m) === 1) {
+            $inside = trim($m[2]);
+            // $m[1] behoudt spaties vóór «(» (bijv. «Salie »); geen rtrim.
+            if ($inside === '') {
+                return $m[1].'('.$latijn.')';
+            }
+
+            return $m[1].'('.$inside.', '.$latijn.')';
+        }
+
+        return $seoNaam.' ('.$latijn.')';
     }
 
     /**
