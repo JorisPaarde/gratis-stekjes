@@ -3,6 +3,20 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.10] - 2026-11-30
+
+### Added
+
+- Eenmalig, idempotent commando `gp:samenvoegen-vereniging-nop-emmeloord` (via
+  workflow «Samenvoegen Groei & Bloei NOP/Emmeloord», dry-run of apply) voegt
+  de dubbele vereniging Groei & Bloei Noordoostpolder/Urk samen: koppelingen
+  van id 7 (plaats Noordoostpolder) gaan naar id 6 (plaats Emmeloord), zonder
+  dubbele rijen; daarna verdwijnt id 7. Aanbod hangt aan het lid en volgt
+  automatisch. Geen mail aan leden. Uitvoer en logs bevatten alleen ids en
+  aantallen.
+- 301 van `/organisaties/groei-bloei-noordoostpolderurk-noordoostpolder` naar
+  `/organisaties/groei-bloei-noordoostpolderurk-emmeloord`.
+
 ## [0.90.9] - 2026-11-30
 
 ### Changed

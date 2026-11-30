@@ -55,6 +55,7 @@ use App\Http\Controllers\DeployLedenupdateMailController;
 use App\Http\Controllers\DeployNormaliseerLocatiesController;
 use App\Http\Controllers\DeployOnbevestigdVerwijderenController;
 use App\Http\Controllers\DeployPostcodeHerinneringController;
+use App\Http\Controllers\DeploySamenvoegenVerenigingNopEmmeloordController;
 use App\Http\Controllers\DeployStatsLezerController;
 use App\Http\Controllers\DeployStedenAanbodController;
 use App\Http\Controllers\ErvaringController;
@@ -95,6 +96,7 @@ Route::post('/voor-organisaties/aanmelden', [VoorOrganisatiesController::class, 
     ->name('voor-organisaties.aanmelden.store');
 Route::permanentRedirect('/organisaties', '/initiatieven#organisaties')->name('organisaties.index');
 Route::redirect('/organisaties/plant-voor-plant', '/initiatieven#organisaties', 301);
+Route::redirect('/organisaties/groei-bloei-noordoostpolderurk-noordoostpolder', '/organisaties/groei-bloei-noordoostpolderurk-emmeloord', 301);
 Route::get('/organisaties/{slug}/poster', [OrganisatieController::class, 'poster'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('organisaties.poster');
@@ -185,6 +187,9 @@ Route::post('/deploy/stats-lezer', DeployStatsLezerController::class)
 Route::post('/deploy/normaliseer-locaties', DeployNormaliseerLocatiesController::class)
     ->middleware('throttle:10,1')
     ->name('deploy.normaliseer-locaties');
+Route::post('/deploy/samenvoegen-vereniging-nop-emmeloord', DeploySamenvoegenVerenigingNopEmmeloordController::class)
+    ->middleware('throttle:10,1')
+    ->name('deploy.samenvoegen-vereniging-nop-emmeloord');
 Route::post('/deploy/steden-aanbod', DeployStedenAanbodController::class)
     ->middleware('throttle:10,1')
     ->name('deploy.steden-aanbod');
