@@ -17,7 +17,18 @@ test('in-de-media pagina laadt met intro, kaart, redactie en doe-mee', function 
         ->assertSee('Op 9 november 2026 plaatste Positief nieuws een artikel over Gratis planten met de kop «Een plant over? Maak er een buur blij mee».', false)
         ->assertDontSee('via Gratisplanten.nl planten, stekjes of zaden bij buren', false)
         ->assertSee('https://positief-nieuws.nl/artikelen/2026-11-09/gratis-planten-verbindt-buren/', false)
+        ->assertSee('Moestuinvriend', false)
+        ->assertSee('Gratis zaden en plantjes in je buurt', false)
+        ->assertSee('27 november 2026', false)
+        ->assertSee('Moestuinvriend is een site met moestuintips van zaaien tot oogsten, geschreven door hobbytuinier Rick van Boxtel uit Kaatsheuvel. Op 27 november 2026 plaatste Moestuinvriend een artikel over onder meer Gratis planten met de kop «Gratis zaden en plantjes in je buurt».', false)
+        ->assertSee('https://moestuinvriend.nl/gratis-zaden-en-plantjes/', false)
+        ->assertSee('Stichting Steenbreek', false)
+        ->assertSee('Gratis planten: buren verbinden en samen de wereld groener maken', false)
+        ->assertSee('24 november 2026', false)
+        ->assertSee('Stichting Steenbreek ondersteunt gemeenten, partners en inwoners bij het vergroenen van tuinen en straten, voor minder steen en méér groen. Op 24 november 2026 plaatste Stichting Steenbreek een artikel over Gratis planten met de kop «Gratis planten: buren verbinden en samen de wereld groener maken».', false)
+        ->assertSee('https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/', false)
         ->assertSee('class="media-kaart', false)
+        ->assertSee('media-kaart--zonder-beeld', false)
         ->assertSee('/assets/images/in-de-media/positief-nieuws-2026-11-09.jpg', false)
         ->assertSee('Beeld: Positief nieuws', false)
         ->assertSee('Lees het artikel', false)
@@ -73,4 +84,18 @@ test('in-de-media staat in menu, footer (onder Over) en sitemap', function () {
 
     $xml = $this->get(route('sitemap'))->assertOk()->getContent();
     expect($xml)->toContain(route('in-de-media'));
+});
+
+test('in-de-media toont vermeldingen nieuwste eerst', function () {
+    $html = $this->get(route('in-de-media'))->assertOk()->getContent();
+
+    $moestuinvriend = strpos($html, 'https://moestuinvriend.nl/gratis-zaden-en-plantjes/');
+    $steenbreek = strpos($html, 'https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/');
+    $positief = strpos($html, 'https://positief-nieuws.nl/artikelen/2026-11-09/gratis-planten-verbindt-buren/');
+
+    expect($moestuinvriend)->toBeInt()
+        ->and($steenbreek)->toBeInt()
+        ->and($positief)->toBeInt()
+        ->and($moestuinvriend)->toBeLessThan($steenbreek)
+        ->and($steenbreek)->toBeLessThan($positief);
 });

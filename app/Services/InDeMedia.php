@@ -12,6 +12,8 @@ use RuntimeException;
  *
  * Kaarttekst = vaste vorm: wie het medium is (`over_medium`) + dat zij op
  * `datum` een artikel over Gratis planten plaatsten met de `kop`.
+ * Optioneel `artikel_over` past alleen het stukje na «over» (bijv. «onder meer
+ * Gratis planten»); ontbreekt het, dan is dat de sitenaam.
  * Zie CONTEXT.md en docs/in-de-media.md.
  *
  * @phpstan-type Vermelding array{
@@ -65,11 +67,15 @@ final class InDeMedia
     /**
      * Vaste kaarttekst: medium-intro + publicatiezin met datum en kop.
      */
-    public function kaartTekst(string $medium, string $overMedium, string $datumLabel, string $kop): string
+    public function kaartTekst(string $medium, string $overMedium, string $datumLabel, string $kop, ?string $artikelOver = null): string
     {
         $site = (string) config('site.name', 'Gratis planten');
+        $onderwerp = trim((string) $artikelOver);
+        if ($onderwerp === '') {
+            $onderwerp = $site;
+        }
         $kopZin = rtrim(trim($kop), ". \t\n\r\0\x0B");
-        $publicatie = "Op {$datumLabel} plaatste {$medium} een artikel over {$site} met de kop «{$kopZin}».";
+        $publicatie = "Op {$datumLabel} plaatste {$medium} een artikel over {$onderwerp} met de kop «{$kopZin}».";
 
         $over = trim($overMedium);
         if ($over === '') {
@@ -121,6 +127,8 @@ final class InDeMedia
         ];
         $label = ((int) $carbon->format('j')).' '.$maanden[(int) $carbon->format('n')].' '.$carbon->format('Y');
 
+        $artikelOver = trim((string) ($row['artikel_over'] ?? ''));
+
         $image = $this->normalizeAssetPath($row['image'] ?? null);
         $imageWebp = $this->normalizeAssetPath($row['image_webp'] ?? null);
         if ($image !== null && ! is_file(public_path(ltrim($image, '/')))) {
@@ -146,7 +154,7 @@ final class InDeMedia
             'kop' => $kop,
             'over_medium' => $overMedium,
             'over_medium_bron' => $overMediumBron,
-            'kaart_tekst' => $this->kaartTekst($medium, $overMedium, $label, $kop),
+            'kaart_tekst' => $this->kaartTekst($medium, $overMedium, $label, $kop, $artikelOver !== '' ? $artikelOver : null),
             'url' => $url,
             'datum_label' => $label,
             'image' => $image,
