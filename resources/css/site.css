@@ -1303,6 +1303,27 @@ a.badge-pionier:focus-visible { outline: 3px solid var(--forest); outline-offset
     max-width: 58rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Zelfde beeldvlakhoogte in een rij: foto en typografisch accent delen
+     de preview-verhouding; credit ligt over de foto, zodat metaregel en
+     titel op één lijn staan. */
+  .in-de-media-page .media-kaarten:has(> :nth-child(2)) .media-kaart-beeld,
+  .in-de-media-page .media-kaarten:has(> :nth-child(2)) .media-kaart-accent {
+    aspect-ratio: 960 / 644;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .in-de-media-page .media-kaarten:has(> :nth-child(2)) .media-kaart-beeld img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  .in-de-media-page .media-kaarten:has(> :nth-child(2)) .media-kaart-credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
 }
 .in-de-media-page .media-kaart {
   display: flex;
