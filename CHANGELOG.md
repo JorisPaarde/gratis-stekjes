@@ -10,6 +10,8 @@ versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 - Op /in-de-media een nieuwe vermelding: Elke Dag Groener (2 december
   2026, «Gratis planten scoren? Zo maak je jouw huis en tuin groener
   zonder geld uit te geven»), met lokale og-preview en bronvermelding.
+  Kaarttekst via optioneel veld `tekst` (inhoud artikel, zonder de kop
+  te herhalen).
 
 ## [0.90.13] - 2026-11-30
 

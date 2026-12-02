@@ -27,6 +27,10 @@ De tekst op een kaart is **geen** samenvatting van ons artikel. Vast patroon:
    gaat dan alleen Gratis planten.
 3. CTA: «Lees het artikel».
 
+Optioneel veld `tekst`: eigen 1–2 zinnen over wat het artikel zegt over
+Gratis planten. Vervangt de vaste vorm hierboven volledig. Herhaal de `kop`
+niet (die staat al als titel op de kaart).
+
 ## Vermelding toevoegen
 
 1. Open `data/in-de-media.json`.
@@ -54,6 +58,7 @@ De tekst op een kaart is **geen** samenvatting van ons artikel. Vast patroon:
    - `over_medium` — verplicht; 1–2 zinnen over het medium (eigen woorden, feiten van hun site)
    - `over_medium_bron` — aanbevolen; URL van de over-pagina waar `over_medium` op steunt
    - `artikel_over` — optioneel; alleen het zinsdeel na «een artikel over». Leeg = sitenaam («Gratis planten»)
+   - `tekst` — optioneel; eigen kaarttekst (1–2 zinnen). Vervangt `over_medium` + publicatiezin. Geen herhaling van `kop`
    - `url` — volledige `http(s)`-link (verplicht; hele kaart klikbaar, nieuw tabblad, `rel="noopener noreferrer"`)
    - `image` / `image_webp` — optioneel; lokaal pad onder `/assets/…` (jpg verplicht als je een beeld wilt; webp optioneel). Bij voorkeur de `og:image` van het artikel, lokaal opgeslagen (geen hotlink). Ontbreekt het bestand of het veld, dan toont de kaart een typografisch accent met de mediumnaam.
    - `image_alt` — alt-tekst (aanbevolen bij beeld; valt terug op de kop)
