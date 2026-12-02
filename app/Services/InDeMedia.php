@@ -14,6 +14,8 @@ use RuntimeException;
  * `datum` een artikel over Gratis planten plaatsten met de `kop`.
  * Optioneel `artikel_over` past alleen het stukje na «over» (bijv. «onder meer
  * Gratis planten»); ontbreekt het, dan is dat de sitenaam.
+ * Optioneel `tekst` vervangt die vaste vorm volledig (eigen 1–2 zinnen,
+ * zonder de kop te herhalen).
  * Zie CONTEXT.md en docs/in-de-media.md.
  *
  * @phpstan-type Vermelding array{
@@ -128,6 +130,7 @@ final class InDeMedia
         $label = ((int) $carbon->format('j')).' '.$maanden[(int) $carbon->format('n')].' '.$carbon->format('Y');
 
         $artikelOver = trim((string) ($row['artikel_over'] ?? ''));
+        $eigenTekst = trim((string) ($row['tekst'] ?? ''));
 
         $image = $this->normalizeAssetPath($row['image'] ?? null);
         $imageWebp = $this->normalizeAssetPath($row['image_webp'] ?? null);
@@ -148,13 +151,17 @@ final class InDeMedia
             $imageCredit = $medium;
         }
 
+        $kaartTekst = $eigenTekst !== ''
+            ? rtrim($eigenTekst, ". \t\n\r\0\x0B").'.'
+            : $this->kaartTekst($medium, $overMedium, $label, $kop, $artikelOver !== '' ? $artikelOver : null);
+
         return [
             'medium' => $medium,
             'datum' => $datum,
             'kop' => $kop,
             'over_medium' => $overMedium,
             'over_medium_bron' => $overMediumBron,
-            'kaart_tekst' => $this->kaartTekst($medium, $overMedium, $label, $kop, $artikelOver !== '' ? $artikelOver : null),
+            'kaart_tekst' => $kaartTekst,
             'url' => $url,
             'datum_label' => $label,
             'image' => $image,
