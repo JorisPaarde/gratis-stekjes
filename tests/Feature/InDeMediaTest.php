@@ -10,6 +10,11 @@ test('in-de-media pagina laadt met intro, kaart, redactie en doe-mee', function 
     $response
         ->assertSee('Gratis planten in de media', false)
         ->assertSee('Soms verschijnt Gratis planten in het nieuws', false)
+        ->assertSee('Elke Dag Groener', false)
+        ->assertSee('Gratis planten scoren? Zo maak je jouw huis en tuin groener zonder geld uit te geven', false)
+        ->assertSee('2 december 2026', false)
+        ->assertSee('Elke Dag Groener is de blog van Ageda Venema met inspiratie voor een duurzame leefstijl. Op 2 december 2026 plaatste Elke Dag Groener een artikel over Gratis planten met de kop «Gratis planten scoren? Zo maak je jouw huis en tuin groener zonder geld uit te geven».', false)
+        ->assertSee('https://elkedaggroener.nl/gratis-planten-scoren-zo-maak-je-jouw-huis-en-tuin-groener-zonder-geld-uit-te-geven/', false)
         ->assertSee('Positief nieuws', false)
         ->assertSee('Een plant over? Maak er een buur blij mee.', false)
         ->assertSee('9 november 2026', false)
@@ -29,6 +34,8 @@ test('in-de-media pagina laadt met intro, kaart, redactie en doe-mee', function 
         ->assertSee('https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/', false)
         ->assertSee('class="media-kaart', false)
         ->assertDontSee('media-kaart--zonder-beeld', false)
+        ->assertSee('/assets/images/in-de-media/elke-dag-groener-2026-12-02.jpg', false)
+        ->assertSee('Beeld: Elke Dag Groener', false)
         ->assertSee('/assets/images/in-de-media/positief-nieuws-2026-11-09.jpg', false)
         ->assertSee('Beeld: Positief nieuws', false)
         ->assertSee('/assets/images/in-de-media/moestuinvriend-2026-11-27.jpg', false)
@@ -93,13 +100,16 @@ test('in-de-media staat in menu, footer (onder Over) en sitemap', function () {
 test('in-de-media toont vermeldingen nieuwste eerst', function () {
     $html = $this->get(route('in-de-media'))->assertOk()->getContent();
 
+    $elkeDagGroener = strpos($html, 'https://elkedaggroener.nl/gratis-planten-scoren-zo-maak-je-jouw-huis-en-tuin-groener-zonder-geld-uit-te-geven/');
     $moestuinvriend = strpos($html, 'https://moestuinvriend.nl/gratis-zaden-en-plantjes/');
     $steenbreek = strpos($html, 'https://steenbreek.nl/gratis-planten-buren-verbinden-en-samen-de-wereld-groener-maken/');
     $positief = strpos($html, 'https://positief-nieuws.nl/artikelen/2026-11-09/gratis-planten-verbindt-buren/');
 
-    expect($moestuinvriend)->toBeInt()
+    expect($elkeDagGroener)->toBeInt()
+        ->and($moestuinvriend)->toBeInt()
         ->and($steenbreek)->toBeInt()
         ->and($positief)->toBeInt()
+        ->and($elkeDagGroener)->toBeLessThan($moestuinvriend)
         ->and($moestuinvriend)->toBeLessThan($steenbreek)
         ->and($steenbreek)->toBeLessThan($positief);
 });
