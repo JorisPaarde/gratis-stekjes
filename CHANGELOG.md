@@ -3,6 +3,18 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.16] - 2026-12-03
+
+### Fixed
+
+- Broodkruimels op `/gratis-tuinplanten` en `/gratis-zaden` stonden als
+  genummerde lijst, omdat die stijl alleen in het stektips-stylesheet
+  zat. De stijl staat nu in de gedeelde site-stylesheet, zodat alle
+  pagina's met die broodkruimels eruitzien als op de stektips-pagina's.
+- De knoppenrij (`.home-actions`) op diezelfde pagina's (en op `/aanbod`)
+  gebruikt nu ook de gedeelde stijl, in plaats van alleen het
+  home-stylesheet.
+
 ## [0.90.15] - 2026-12-03
 
 ### Added

@@ -64,6 +64,35 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-cta:focus-visibl
 .skip-link:focus { left: .5rem; top: .5rem; }
 .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
 
+/* Broodkruimels: gebruikt op stektips én op /gratis-tuinplanten en /gratis-zaden. */
+.stektips-breadcrumbs {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.stektips-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stektips-breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.5rem;
+  color: var(--ink-soft, #3d4a3f);
+}
+
+.stektips-breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Knoppenrij: ook op pagina's die home.css niet laden (tuinplanten, zaden, aanbod). */
+.home-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.25rem 0 0; }
+
 /* —— Header —— */
 .site-header {
   position: sticky; top: 0; z-index: 40;
