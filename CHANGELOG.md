@@ -3,6 +3,45 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.16] - 2026-12-03
+
+### Fixed
+
+- Broodkruimels op `/gratis-tuinplanten` en `/gratis-zaden` stonden als
+  genummerde lijst, omdat die stijl alleen in het stektips-stylesheet
+  zat. De stijl staat nu in de gedeelde site-stylesheet, zodat alle
+  pagina's met die broodkruimels eruitzien als op de stektips-pagina's.
+- De knoppenrij (`.home-actions`) op diezelfde pagina's (en op `/aanbod`)
+  gebruikt nu ook de gedeelde stijl, in plaats van alleen het
+  home-stylesheet.
+
+## [0.90.15] - 2026-12-03
+
+### Added
+
+- `/gratis-tuinplanten`: landingspagina over gratis tuinplanten, vaste
+  planten en struiken (leden, plantenasiel Zeist, Struikroven, scheuren),
+  met links vanaf home, footer en `/gratis-planten`.
+- `/gratis-zaden`: landingspagina over ophalen bij zadenbibliotheken en
+  leden; aantal plekken dynamisch uit deelplekken-data; geen bestellen
+  of opsturen.
+- Plantenasiel Utrecht (`/organisaties/plantenhuis-utrecht`): rijke pagina
+  met openingstijden en bereikbaarheid uit plantenasiel.nl; title/meta
+  noemen «Plantenasiel Utrecht».
+- Amersfoort-stadspagina: FAQ dat er (bij ons weten) geen plantenasiel is,
+  met afstand tot Zeist uit coördinaten en link naar Plantenasiel Zeist;
+  Houten en Utrecht genoemd omdat die in de data staan.
+
+### Changed
+
+- Plantenasiel Leiden: uitgebreider in de lijn van Haarlem (bezoek,
+  brengen/ophalen, plant aanbieden), alleen met info uit Goed Leiden /
+  bestaande data.
+- Stektips anthurium en laurier: title/H1/meta beginnen met de zoekterm;
+  vollere stappen, benodigdheden en veelgemaakte fouten. Bladstek-artikel
+  idem; interne links vanaf `/stektips` met anker «anthurium stekken» /
+  «laurier stekken».
+
 ## [0.90.14] - 2026-12-02
 
 ### Added

@@ -1,48 +1,93 @@
 {
-    "slug": "laurier",
-    "naam": "Laurier",
-    "latijn": "Laurus nobilis",
-    "categorie": "kruid",
-    "waarom": "Keukenlaurier (Laurus nobilis) vermeerder je het best met halfhoutstek; beworteling duurt vaak maanden",
-    "methode": "Halfhoutstek (kopstek met hieltje) in stekgrond",
-    "wanneer": "Aug–sep (halfhout); soms lente",
-    "welk_hout": "Halfverhoute scheut van dit jaar, bij voorkeur met een hieltje van ouder hout",
-    "lengte_snit": "±10–15 cm; onderste bladeren weg; snede onder een knoop",
-    "water_grond": "Zandige stekgrond; licht vochtig, niet kletsnat; hoge luchtvochtigheid helpt",
-    "licht": "Zon tot halfschaduw",
-    "water": "Matig; goede drainage",
-    "hulpmiddel": "Optioneel stekpoeder of wilgenwater; kasje of plastic kap",
-    "kans": "Lastig tot gemiddeld — traag (vaak 2–6 maanden)",
-    "klaar": "Als er stevige wortels en nieuwe groei zijn (vaak pas het volgende seizoen)",
-    "verwanten": [
-        "rozemarijn",
-        "salie",
-        "lavendel"
-    ],
-    "waarschuwing": "Niet verwarren met laurierkers (Prunus laurocerasus): andere soort, giftig blad.",
-    "ervaringen": "",
-    "bronnen": "RHS — Bay (Laurus nobilis) — https://www.rhs.org.uk/herbs/bay/grow-your-own; RHS — Semi-ripe cuttings — https://www.rhs.org.uk/propagation/semi-ripe-cuttings",
-    "kort": "Halfhoutstek met hieltje; beworteling duurt maanden",
-    "inhoud": [
-        {
-            "type": "p",
-            "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld: halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak maanden. Neem stekken in de nazomer en houd ze licht vochtig zonder natte voeten."
-        },
-        {
-            "type": "h2",
-            "tekst": "Laurier stekken in water"
-        },
-        {
-            "type": "p",
-            "tekst": "Waterstek wordt vaak geprobeerd, maar laurier bewortelt betrouwbaarder in zandige stekgrond met hoge luchtvochtigheid. In water zie je soms callus, maar overzetten naar grond mislukt vaak. Kies liever halfhoutstek in aarde."
-        },
-        {
-            "type": "h2",
-            "tekst": "Wanneer laurier stekken"
-        },
-        {
-            "type": "p",
-            "tekst": "Het beste moment is augustus–september, als de scheuten half verhout zijn. Houd stekken vorstvrij en geduldig: twee tot zes maanden beworteling is normaal volgens gangbaar tuinadvies."
-        }
-    ]
+  "slug": "laurier",
+  "naam": "Laurier",
+  "latijn": "Laurus nobilis",
+  "categorie": "kruid",
+  "waarom": "Keukenlaurier (Laurus nobilis) vermeerder je het best met halfhoutstek; beworteling duurt vaak maanden",
+  "methode": "Halfhoutstek (kopstek met hieltje) in stekgrond",
+  "wanneer": "Aug–sep (halfhout); soms lente",
+  "welk_hout": "Halfverhoute scheut van dit jaar, bij voorkeur met een hieltje van ouder hout",
+  "lengte_snit": "±10–15 cm; onderste bladeren weg; snede onder een knoop",
+  "water_grond": "Zandige stekgrond; licht vochtig, niet kletsnat; hoge luchtvochtigheid helpt",
+  "licht": "Zon tot halfschaduw",
+  "water": "Matig; goede drainage",
+  "hulpmiddel": "Optioneel stekpoeder of wilgenwater; kasje of plastic kap",
+  "kans": "Lastig tot gemiddeld — traag (vaak 2–6 maanden)",
+  "klaar": "Als er stevige wortels en nieuwe groei zijn (vaak pas het volgende seizoen)",
+  "verwanten": [
+    "rozemarijn",
+    "salie",
+    "lavendel"
+  ],
+  "waarschuwing": "Niet verwarren met laurierkers (Prunus laurocerasus): andere soort, giftig blad.",
+  "ervaringen": "",
+  "bronnen": "RHS — Bay (Laurus nobilis) — https://www.rhs.org.uk/herbs/bay/grow-your-own; RHS — Semi-ripe cuttings — https://www.rhs.org.uk/propagation/semi-ripe-cuttings",
+  "kort": "Halfhoutstek met hieltje; beworteling duurt maanden",
+  "inhoud": [
+    {
+      "type": "p",
+      "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld. Halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak twee tot zes maanden."
+    },
+    {
+      "type": "h2",
+      "tekst": "Wat je nodig hebt"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Halfverhoute scheuten van dit jaar (niet te zacht, niet volledig houtig)",
+        "Zandige stekgrond of een mix van stekgrond en scherp zand",
+        "Optioneel stekpoeder of wilgenwater",
+        "Een kasje, plastic zak of afdekplaat voor hoge luchtvochtigheid",
+        "Scherpe, schone snoeischaar"
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Stappen"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Knip een scheut van ongeveer 10–15 cm, het liefst met een stukje ouder hout (hieltje) mee.",
+        "Verwijder de onderste bladeren; laat boven een paar bladeren zitten (eventueel halveer grote bladeren).",
+        "Snede onder een knoop. Optioneel: dip het snijvlak in stekpoeder of wilgenwater.",
+        "Steek in vochtige, zandige stekgrond. Druk aan zodat de stek vaststaat.",
+        "Dek af voor hoge luchtvochtigheid, zet helder maar uit de felle zon, en houd licht vochtig — niet kletsnat.",
+        "Wacht op stevige wortels en nieuwe groei voordat je oppot of uitplant."
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Wanneer laurier stekken"
+    },
+    {
+      "type": "p",
+      "tekst": "Het beste moment is augustus–september, als de scheuten half verhout zijn. Soms lukt het ook in de lente met halfrijp hout. Houd stekken vorstvrij."
+    },
+    {
+      "type": "h2",
+      "tekst": "Laurier stekken in water"
+    },
+    {
+      "type": "p",
+      "tekst": "Waterstek wordt vaak geprobeerd, maar laurier bewortelt betrouwbaarder in zandige stekgrond. In water zie je soms callus, maar overzetten naar grond mislukt vaak. Kies liever halfhoutstek in aarde."
+    },
+    {
+      "type": "h2",
+      "tekst": "Veelgemaakte fouten"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Te zacht (kruidachtig) of juist te oud hout kiezen.",
+        "Stekgrond te nat laten staan: stekken rotten weg.",
+        "Te vroeg oppotten of uitplanten, vóór er echt wortels zijn.",
+        "Verwarring met laurierkers (Prunus laurocerasus): andere soort, giftig blad."
+      ]
+    }
+  ],
+  "seo_title": "Laurier stekken: halfhoutstek met hieltje",
+  "h1": "Laurier stekken: zo doe je het",
+  "meta_description": "Laurier stekken (Laurus nobilis): halfhoutstek met hieltje in zandige stekgrond. Wanneer, stappen, wat je nodig hebt en fouten om te vermijden."
 }

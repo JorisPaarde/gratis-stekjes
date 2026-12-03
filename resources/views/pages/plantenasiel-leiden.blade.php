@@ -41,6 +41,9 @@
     @endforeach
   @endif
 
+  <h2>Een plant aanbieden</h2>
+  <p>Heb je een plant die niet meer in huis past? Breng die tijdens de openingstijden naar Broedplaats Hazewind. Op de site van Goed Leiden staat dat oude planten daar met zorg worden opgevangen. Twijfel je of je plant past? Kijk op hun website of stuur een bericht via Facebook of Instagram.</p>
+
   <p>
     <a href="{{ $org['website'] }}" rel="noopener noreferrer" target="_blank">Website</a>
     @foreach($extraLinks as $link)

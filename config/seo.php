@@ -22,6 +22,10 @@ return [
             'seo_title' => 'Plantenasiel Leiden: vrijdag in Broedplaats Hazewind',
             'seo_description' => 'Planten brengen of ophalen bij Plantenasiel Leiden, Hazewindsteeg 2. Vrijdag 14.00–17.00 uur, elke eerste zaterdag 13.00–16.00. Vrijwillige donatie.',
         ],
+        'plantenhuis-utrecht' => [
+            'seo_title' => 'Plantenasiel Utrecht: Het Plantenhuis in Bibliotheek Neude',
+            'seo_description' => 'Plantenasiel Utrecht (Het Plantenhuis) op Neude 11. Donderdag en vrijdag 11.00–15.00 uur. Kamerplanten brengen of ophalen in de bibliotheek.',
+        ],
     ],
 
     'stad_related_organisatie' => [

@@ -177,30 +177,7 @@
   border-left: 3px solid var(--leaf, #1f4d2b);
 }
 
-.stektips-breadcrumbs {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-}
-
-.stektips-breadcrumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.stektips-breadcrumbs li:not(:last-child)::after {
-  content: "/";
-  margin-left: 0.5rem;
-  color: var(--ink-soft, #3d4a3f);
-}
-
-.stektips-breadcrumbs a {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
+/* .stektips-breadcrumbs staat in site.css: de class wordt ook buiten stektips-pagina's gebruikt. */
 
 .stektips-meta-list {
   list-style: none;

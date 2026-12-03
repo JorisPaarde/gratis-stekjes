@@ -189,9 +189,63 @@
       "inhoud": [
         {
           "type": "p",
-          "tekst": "Anthurium vermeerder je vooral door te scheuren of een stek met wortelstuk te nemen, bij voorkeur bij het verpotten in de lente. Een stuk met wortel én blad in luchtige, open potgrond slaat het best aan. Zo krijg je sterke planten om door te geven."
+          "tekst": "Anthurium vermeerder je vooral door te scheuren of een stek met wortelstuk te nemen. Een los blad of stengel zonder wortel slaat zelden aan. Doe het bij voorkeur bij het verpotten in de lente, als de plant toch al uit de pot komt."
+        },
+        {
+          "type": "h2",
+          "tekst": "Wat je nodig hebt"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Een gezonde anthurium met meerdere scheuten of een stevige wortelkluit",
+            "Luchtige, open potgrond (bijvoorbeeld aroid-mix of potgrond met extra bark/perliet)",
+            "Schone potten met drainagegaten",
+            "Een schoon mes of snoeischaar"
+          ]
+        },
+        {
+          "type": "h2",
+          "tekst": "Stappen"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Haal de plant voorzichtig uit de pot en schud overtollige aarde los.",
+            "Zoek natuurlijke scheidingen: stukken met eigen wortels én minstens één blad of groeipunt.",
+            "Deel of snijd daar, zonder dunne wortels onnodig te scheuren.",
+            "Zet elk deel in verse, luchtige grond. Druk licht aan en geef spaarzaam water.",
+            "Zet op een heldere plek zonder felle zon. Nieuwe groei is het teken dat het is aangeslagen."
+          ]
+        },
+        {
+          "type": "h2",
+          "tekst": "Wanneer"
+        },
+        {
+          "type": "p",
+          "tekst": "Lente is het beste moment: de plant groeit weer aan en herstelt sneller. In de winter liever niet, tenzij een plant echt uit elkaar valt in de pot."
+        },
+        {
+          "type": "h2",
+          "tekst": "Veelgemaakte fouten"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Alleen een blad of stengel zonder wortel stekken — dat werkt bij anthurium meestal niet.",
+            "Te natte grond na het delen: wortels rotten snel in dichte, kletsnatte potgrond.",
+            "Direct felle zon: blad verbrandt; helder licht zonder middagzon is genoeg."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Als een deel is aangeslagen, kun je het gratis doorgeven via het aanbod in de buurt."
         }
-      ]
+      ],
+      "seo_title": "Anthurium stekken: scheuren of stek met wortel",
+      "h1": "Anthurium stekken: zo doe je het",
+      "meta_description": "Anthurium stekken: scheuren of stek met wortelstuk bij het verpotten. Wat je nodig hebt, wanneer, stappen en veelgemaakte fouten."
     },
     {
       "slug": "appelbes",
@@ -2334,15 +2388,36 @@
       "inhoud": [
         {
           "type": "p",
-          "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld: halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak maanden. Neem stekken in de nazomer en houd ze licht vochtig zonder natte voeten."
+          "tekst": "Laurier (Laurus nobilis) stekken vraagt geduld. Halfhoutstek met een hieltje in zandige stekgrond is betrouwbaarder dan waterstek. Beworteling duurt vaak twee tot zes maanden."
         },
         {
           "type": "h2",
-          "tekst": "Laurier stekken in water"
+          "tekst": "Wat je nodig hebt"
         },
         {
-          "type": "p",
-          "tekst": "Waterstek wordt vaak geprobeerd, maar laurier bewortelt betrouwbaarder in zandige stekgrond met hoge luchtvochtigheid. In water zie je soms callus, maar overzetten naar grond mislukt vaak. Kies liever halfhoutstek in aarde."
+          "type": "ul",
+          "items": [
+            "Halfverhoute scheuten van dit jaar (niet te zacht, niet volledig houtig)",
+            "Zandige stekgrond of een mix van stekgrond en scherp zand",
+            "Optioneel stekpoeder of wilgenwater",
+            "Een kasje, plastic zak of afdekplaat voor hoge luchtvochtigheid",
+            "Scherpe, schone snoeischaar"
+          ]
+        },
+        {
+          "type": "h2",
+          "tekst": "Stappen"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Knip een scheut van ongeveer 10–15 cm, het liefst met een stukje ouder hout (hieltje) mee.",
+            "Verwijder de onderste bladeren; laat boven een paar bladeren zitten (eventueel halveer grote bladeren).",
+            "Snede onder een knoop. Optioneel: dip het snijvlak in stekpoeder of wilgenwater.",
+            "Steek in vochtige, zandige stekgrond. Druk aan zodat de stek vaststaat.",
+            "Dek af voor hoge luchtvochtigheid, zet helder maar uit de felle zon, en houd licht vochtig — niet kletsnat.",
+            "Wacht op stevige wortels en nieuwe groei voordat je oppot of uitplant."
+          ]
         },
         {
           "type": "h2",
@@ -2350,9 +2425,33 @@
         },
         {
           "type": "p",
-          "tekst": "Het beste moment is augustus–september, als de scheuten half verhout zijn. Houd stekken vorstvrij en geduldig: twee tot zes maanden beworteling is normaal volgens gangbaar tuinadvies."
+          "tekst": "Het beste moment is augustus–september, als de scheuten half verhout zijn. Soms lukt het ook in de lente met halfrijp hout. Houd stekken vorstvrij."
+        },
+        {
+          "type": "h2",
+          "tekst": "Laurier stekken in water"
+        },
+        {
+          "type": "p",
+          "tekst": "Waterstek wordt vaak geprobeerd, maar laurier bewortelt betrouwbaarder in zandige stekgrond. In water zie je soms callus, maar overzetten naar grond mislukt vaak. Kies liever halfhoutstek in aarde."
+        },
+        {
+          "type": "h2",
+          "tekst": "Veelgemaakte fouten"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Te zacht (kruidachtig) of juist te oud hout kiezen.",
+            "Stekgrond te nat laten staan: stekken rotten weg.",
+            "Te vroeg oppotten of uitplanten, vóór er echt wortels zijn.",
+            "Verwarring met laurierkers (Prunus laurocerasus): andere soort, giftig blad."
+          ]
         }
-      ]
+      ],
+      "seo_title": "Laurier stekken: halfhoutstek met hieltje",
+      "h1": "Laurier stekken: zo doe je het",
+      "meta_description": "Laurier stekken (Laurus nobilis): halfhoutstek met hieltje in zandige stekgrond. Wanneer, stappen, wat je nodig hebt en fouten om te vermijden."
     },
     {
       "slug": "laurierkers",

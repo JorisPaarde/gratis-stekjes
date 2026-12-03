@@ -152,6 +152,9 @@
         <details class="gp-faq-item">
           <summary>{{ $item['vraag'] }}</summary>
           <p>{{ $item['antwoord'] }}</p>
+          @if(!empty($item['link']['pad']) && !empty($item['link']['label']))
+            <p><a href="{{ url($item['link']['pad']) }}">{{ $item['link']['label'] }}</a></p>
+          @endif
         </details>
       @endforeach
     </div>

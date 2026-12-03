@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Services\Deelplekken;
 use App\Services\InDeMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -79,6 +80,65 @@ class ContentPageController extends Controller
     public function doeMee(): RedirectResponse
     {
         return redirect()->route('account.registreren');
+    }
+
+    public function gratisTuinplanten(): View
+    {
+        $title = 'Gratis tuinplanten, vaste planten en struiken';
+        $meta = 'Gratis tuinplanten en tweedehands planten vinden via buren, plantenasiels (zoals Zeist) en Struikroven. Zelf ophalen, niet bestellen.';
+        $canonical = route('gratis-tuinplanten');
+
+        return view('pages.gratis-tuinplanten', [
+            'title' => $title,
+            'metaDescription' => $meta,
+            'canonical' => $canonical,
+            'schema' => $this->webPageSchema($title, $meta, $canonical),
+        ]);
+    }
+
+    public function gratisZaden(Deelplekken $deelplekken): View
+    {
+        $aantal = 0;
+        foreach ($deelplekken->loadJson()['plekken'] as $plek) {
+            if (($plek['type'] ?? '') === 'zaadbibliotheek') {
+                $aantal++;
+            }
+        }
+
+        $title = 'Gratis zaden ophalen bij zadenbibliotheken';
+        $meta = 'Gratis zaden ophalen bij zadenbibliotheken of buren. Niets bestellen of opsturen: je haalt zelf op. Nu '.$aantal.' plekken op de kaart.';
+        if (mb_strlen($meta, 'UTF-8') > 160) {
+            $meta = 'Gratis zaden ophalen bij zadenbibliotheken of buren. Niets bestellen of opsturen: je haalt zelf op via de deelplekkenkaart.';
+        }
+        $canonical = route('gratis-zaden');
+
+        return view('pages.gratis-zaden', [
+            'title' => $title,
+            'metaDescription' => $meta,
+            'canonical' => $canonical,
+            'zadenbibliotheekAantal' => $aantal,
+            'schema' => $this->webPageSchema($title, $meta, $canonical),
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function webPageSchema(string $title, string $description, string $url): array
+    {
+        $site = (string) config('site.name');
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebPage',
+            'name' => $title,
+            'url' => $url,
+            'description' => $description,
+            'inLanguage' => 'nl-NL',
+            'isPartOf' => [
+                '@type' => 'WebSite',
+                'name' => $site,
+                'url' => url('/'),
+            ],
+        ];
     }
 
     /**

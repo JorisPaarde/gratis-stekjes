@@ -13,7 +13,7 @@
 @section('content')
 <section class="section wrap gratis-planten-index">
   <h1 class="page-title">{{ $title }}</h1>
-  <p class="section-intro">Kies je stad en zie wat buren gratis delen. Je haalt planten, stekjes en zaden op, met een praatje als enige prijs. In België vind je ook een <strong>zadenbib</strong>.</p>
+  <p class="section-intro">Kies je stad en zie wat buren gratis delen. Je haalt planten, stekjes en zaden op, met een praatje als enige prijs. Op zoek naar <a href="{{ route('gratis-tuinplanten') }}">gratis tuinplanten</a> of <a href="{{ route('gratis-zaden') }}">gratis zaden</a>? Daar staat hoe je die vindt. In België vind je ook een <strong>zadenbib</strong>.</p>
 
   <div class="gp-zoek" data-gp-zoek>
     <label for="gp-zoek-input">Zoek je plaats</label>

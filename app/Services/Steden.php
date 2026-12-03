@@ -195,7 +195,7 @@ final class Steden
             return $this->faqForBelgie($naam, $straal, $site, $slug);
         }
 
-        return [
+        $faq = [
             [
                 'vraag' => "Wat betekent ‘gratis planten in {$naam}’?",
                 'antwoord' => "Op {$site} delen mensen in en rond {$naam} stekjes en planten zonder verkoop. Je haalt ze zelf op; de enige tegenprestatie is een praatje.",
@@ -213,6 +213,63 @@ final class Steden
                 'antwoord' => 'Als ik openbare deelplekken (zoals plantenasiel, plantenbieb of ruilkast) in of bij deze stad ken, toon ik die hier. Anders kun je landelijk zoeken op de aanbodkaart of de deelplekkenpagina.',
             ],
         ];
+
+        if ($slug === 'amersfoort') {
+            array_splice($faq, 1, 0, [$this->faqAmersfoortPlantenasiel($stad)]);
+        }
+
+        return $faq;
+    }
+
+    /**
+     * @param  array{lat: float, lng: float}  $stad
+     * @return array{vraag: string, antwoord: string, link?: array{label: string, pad: string}}
+     */
+    private function faqAmersfoortPlantenasiel(array $stad): array
+    {
+        $afstand = $this->afstandKmNaarDeelplek($stad, 'zeist-boswerf');
+        $afstandTekst = $afstand !== null
+            ? "ongeveer {$afstand} km verder"
+            : 'niet ver weg';
+
+        return [
+            'vraag' => 'Is er een plantenasiel in Amersfoort?',
+            'antwoord' => 'Bij mijn weten niet. Het dichtstbijzijnde plantenasiel staat in Zeist, '.$afstandTekst.'. In Houten en Utrecht staan ook plantenasiels.',
+            'link' => [
+                'label' => 'Plantenasiel Zeist',
+                'pad' => '/organisaties/plantenasiel-zeist',
+            ],
+        ];
+    }
+
+    /**
+     * @param  array{lat: float, lng: float}  $stad
+     */
+    private function afstandKmNaarDeelplek(array $stad, string $deelplekId): ?int
+    {
+        try {
+            $plekken = (new Deelplekken)->loadJson()['plekken'];
+        } catch (RuntimeException) {
+            return null;
+        }
+
+        foreach ($plekken as $plek) {
+            if (! is_array($plek) || (string) ($plek['id'] ?? '') !== $deelplekId) {
+                continue;
+            }
+            if (! is_numeric($plek['lat'] ?? null) || ! is_numeric($plek['lng'] ?? null)) {
+                return null;
+            }
+
+            return (int) round(Geo::haversineKm(
+                (float) $stad['lat'],
+                (float) $stad['lng'],
+                (float) $plek['lat'],
+                (float) $plek['lng'],
+            ));
+        }
+
+        return null;
     }
 
     /**

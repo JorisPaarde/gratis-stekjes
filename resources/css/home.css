@@ -96,7 +96,7 @@
   font-weight: 400;
 }
 .page-home .home-section { scroll-margin-top: 4.5rem; }
-.home-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.25rem 0 0; }
+/* .home-actions staat in site.css, zodat het ook werkt zonder home.css. */
 
 .home-pic { margin: 0; overflow: hidden; border-radius: var(--radius); }
 .home-pic img { width: 100%; height: auto; display: block; }
