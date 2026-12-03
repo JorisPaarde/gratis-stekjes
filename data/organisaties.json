@@ -408,10 +408,21 @@
       "plaats": "Utrecht",
       "website": "https://www.plantenasiel.nl/",
       "bron_url": "https://www.plantenasiel.nl/",
-      "kort": "Plantenasiel in Bibliotheek Neude (Neude 11, Utrecht). Gericht op kamerplanten die een nieuw thuis zoeken; openingstijden staan op hun site.",
+      "kort": "Plantenasiel Utrecht (Het Plantenhuis) in Bibliotheek Neude (Neude 11). Gericht op kamerplanten die een nieuw thuis zoeken. Open donderdag en vrijdag van 11.00 tot 15.00 uur.",
       "deelplek_slugs": [
         "utrecht-plantenhuis"
-      ]
+      ],
+      "meta_description": "Plantenasiel Utrecht (Het Plantenhuis) op Neude 11 in Bibliotheek Neude. Donderdag en vrijdag 11.00–15.00 uur. Kamerplanten brengen of ophalen.",
+      "initiatief": {
+        "pagina_titel": "Plantenasiel Utrecht — Het Plantenhuis",
+        "intro_titel": "Kamerplanten en groenminnende mensen bij elkaar",
+        "intro_tekst": "Het Plantenhuis is het plantenasiel van Utrecht. Het brengt thuisloze kamerplanten en mensen die van groen houden weer bij elkaar — een stadsoase in de bibliotheek aan de Neude.",
+        "praktisch_tekst": "Bibliotheek Neude\nNeude 11, 3512 AE Utrecht\n\nDonderdag en vrijdag van 11.00 tot 15.00 uur.\n\nAls je binnenkomt: twee keer naar rechts op de begane grond.",
+        "ruilen_tekst": "Het asiel richt zich op kamerplanten die een nieuw thuis zoeken. Openingstijden en actuele info staan op hun site; check die vóór je langskomt.",
+        "korte_naam": "Plantenasiel Utrecht",
+        "site_url": "https://www.plantenasiel.nl/",
+        "site_link_tekst": "Meer over Plantenasiel Utrecht"
+      }
     },
     {
       "slug": "plantaardig-middelburg",
@@ -449,13 +460,14 @@
       "initiatief": {
         "pagina_titel": "Plantenasiel Leiden",
         "intro_titel": "Thuisloze kamerplanten en plantenliefhebbers",
-        "intro_tekst": "Het plantenasiel Leiden is een plek waar thuisloze kamerplanten en plantenliefhebbers bij elkaar worden gebracht.",
+        "intro_tekst": "Het plantenasiel Leiden is een plek waar thuisloze kamerplanten en plantenliefhebbers bij elkaar worden gebracht. Plekje over in de vensterbank? Of wil je juist van een plant af? Dan kun je hier terecht.\n\nJe brengt oude planten heen, waar ze met zorg worden opgevangen. Je kunt er ook een nieuwe plant ophalen voor een vrijwillige donatie.",
         "praktisch_tekst": "Broedplaats Hazewind\nHazewindsteeg 2, Leiden\n\nElke vrijdagmiddag open tussen 14.00 en 17.00 uur.\nElke eerste zaterdag van de maand open tussen 13.00 en 16.00 uur.",
         "ruilen_tekst": "Je kunt oude planten heen brengen, waar ze worden opgevangen.\n\nJe kunt er ook een nieuwe plant halen voor een vrijwillige donatie.",
         "korte_naam": "Plantenasiel Leiden",
         "site_url": "https://www.gagoed.nl/plantenasiel-leiden/",
         "site_link_tekst": "Meer over Plantenasiel Leiden"
-      }
+      },
+      "meta_description": "Plantenasiel Leiden in Broedplaats Hazewind: kamerplanten brengen of ophalen voor een vrijwillige donatie. Vrijdag en eerste zaterdag van de maand."
     },
     {
       "slug": "plantenasiel-houten",

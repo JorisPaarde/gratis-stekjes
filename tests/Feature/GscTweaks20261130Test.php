@@ -94,7 +94,9 @@ test('stekpoeder en bladstek hebben aangescherpte title, H1 en meta', function (
 
     $bladstek = $this->get(route('stektips.artikel', ['slug' => 'bladstek']))
         ->assertOk()
+        ->assertSee('Bladstek: zo stek je uit één blad', false)
         ->getContent();
 
-    expect($bladstek)->toContain('Bladstek: zo stek je kamerplanten en vetplanten uit één blad');
+    expect($bladstek)->toContain('Bladstek: zo stek je kamerplanten uit één blad')
+        ->and($bladstek)->toContain('Veelgemaakte fouten');
 });

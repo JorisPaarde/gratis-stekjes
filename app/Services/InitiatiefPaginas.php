@@ -43,6 +43,8 @@ final class InitiatiefPaginas
             'vermeerderen',
             'stektips',
             'gratis-planten',
+            'gratis-tuinplanten',
+            'gratis-zaden',
             'aanbod',
             'aanbieden',
             'api',

@@ -19,11 +19,19 @@ test('elke soortpagina laadt met 200 en SEO-titel', function () {
         $seoWerkwoord = trim((string) ($soort['seo_werkwoord'] ?? '')) ?: 'stekken';
 
         $deelwoord = $stektips->aanbodZelfstandigNaam($soort);
-        $expectedTitle = SeoTitle::document($seoNaam.' '.$seoWerkwoord.' en gratis '.$deelwoord);
+        $titleOverride = trim((string) ($soort['seo_title'] ?? ''));
+        $headingOverride = trim((string) ($soort['h1'] ?? ''));
+        $expectedPageTitle = $titleOverride !== ''
+            ? $titleOverride
+            : $seoNaam.' '.$seoWerkwoord.' en gratis '.$deelwoord;
+        $expectedHeading = $headingOverride !== ''
+            ? $headingOverride
+            : $seoNaam.' '.$seoWerkwoord.': zo doe je het';
+        $expectedTitle = SeoTitle::document($expectedPageTitle);
 
         $this->get(route('stektips.show', ['slug' => $slug]))
             ->assertOk()
-            ->assertSee($seoNaam.' '.$seoWerkwoord.': zo doe je het', false)
+            ->assertSee($expectedHeading, false)
             ->assertSee('<title>'.$expectedTitle.'</title>', false)
             ->assertSee('Gratis '.$naam.'-'.$deelwoord.' in je buurt', false)
             ->assertSee((string) $soort['latijn'], false);

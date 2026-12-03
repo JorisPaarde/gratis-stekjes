@@ -238,6 +238,11 @@ class PageController extends Controller
             ['loc' => route('voor-organisaties.aanmelden'), 'lastmod' => $this->lastmodFromFiles([resource_path('views/pages/voor-organisaties-aanmelden.blade.php')])],
             ['loc' => route('invasieve-soorten'), 'lastmod' => $this->lastmodFromFiles([base_path('data/niet-aanbieden.json')])],
             ['loc' => route('gratis-planten.index'), 'lastmod' => $this->lastmodFromFiles([base_path('data/steden.json')])],
+            ['loc' => route('gratis-tuinplanten'), 'lastmod' => $this->lastmodFromFiles([resource_path('views/pages/gratis-tuinplanten.blade.php')])],
+            ['loc' => route('gratis-zaden'), 'lastmod' => $this->lastmodFromFiles([
+                resource_path('views/pages/gratis-zaden.blade.php'),
+                base_path('data/deelplekken.json'),
+            ])],
             ['loc' => route('volkstuinen'), 'lastmod' => $this->lastmodFromFiles([resource_path('views/pages/audience/volkstuinen.blade.php')])],
             ['loc' => route('tuinverenigingen'), 'lastmod' => $this->lastmodFromFiles([resource_path('views/pages/audience/tuinverenigingen.blade.php')])],
             ['loc' => route('help-mee'), 'lastmod' => $this->lastmodFromFiles([resource_path('views/pages/audience/help-mee.blade.php')])],

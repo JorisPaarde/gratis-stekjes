@@ -50,7 +50,7 @@
 {{-- 2. Drie korte stappen, met een foto per stap --}}
 <section class="section wrap home-section" id="hoe-werkt-het" aria-labelledby="hoe-titel">
   <h2 id="hoe-titel">Zo werkt het</h2>
-  <p class="section-intro">Alles is gratis en je haalt het zelf op. Er wordt niets verkocht. <a href="{{ route('gratis-planten.index') }}">Gratis planten ophalen in jouw stad</a>.</p>
+      <p class="section-intro">Alles is gratis en je haalt het zelf op. Er wordt niets verkocht. <a href="{{ route('gratis-planten.index') }}">Gratis planten ophalen in jouw stad</a>, of specifiek <a href="{{ route('gratis-tuinplanten') }}">gratis tuinplanten</a> en <a href="{{ route('gratis-zaden') }}">gratis zaden</a>.</p>
   <ol class="home-stappen">
     <li class="home-stap">
       <x-home-picture id="zaden" :show-credit="false" sizes="(max-width: 800px) 100vw, 33vw" />

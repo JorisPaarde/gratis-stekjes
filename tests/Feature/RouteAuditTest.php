@@ -47,6 +47,8 @@ function auditPublicGetRoutes(): array
         '/verbinding',
         '/stektips',
         '/gratis-planten',
+        '/gratis-tuinplanten',
+        '/gratis-zaden',
         '/aanbod',
         '/ervaringen',
         '/api/zoeken?q=Haarlem',

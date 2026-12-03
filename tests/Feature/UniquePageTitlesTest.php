@@ -161,9 +161,16 @@ test('soortpagina’s en steden hebben onderling unieke titles', function () {
         $seoNaam = trim((string) ($soort['seo_naam'] ?? '')) ?: (string) $soort['naam'];
         $seoWerkwoord = trim((string) ($soort['seo_werkwoord'] ?? '')) ?: 'stekken';
         $deelwoord = app(Stektips::class)->aanbodZelfstandigNaam($soort);
-        $expectedPage = $seoNaam.' '.$seoWerkwoord.' en gratis '.$deelwoord;
+        $titleOverride = trim((string) ($soort['seo_title'] ?? ''));
+        $headingOverride = trim((string) ($soort['h1'] ?? ''));
+        $expectedPage = $titleOverride !== ''
+            ? $titleOverride
+            : $seoNaam.' '.$seoWerkwoord.' en gratis '.$deelwoord;
+        $expectedHeading = $headingOverride !== ''
+            ? $headingOverride
+            : $seoNaam.' '.$seoWerkwoord.': zo doe je het';
         expect($title)->toBe(SeoTitle::document($expectedPage))
-            ->and($html)->toContain('>'.$seoNaam.' '.$seoWerkwoord.': zo doe je het</h1>')
+            ->and($html)->toContain('>'.$expectedHeading.'</h1>')
             ->and($titles)->not->toContain($title);
         $titles[] = $title;
     }
