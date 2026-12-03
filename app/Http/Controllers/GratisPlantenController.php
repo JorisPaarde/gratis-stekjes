@@ -103,14 +103,21 @@ class GratisPlantenController extends Controller
             ];
         }
 
-        $faqEntities = array_map(static fn (array $item) => [
-            '@type' => 'Question',
-            'name' => $item['vraag'],
-            'acceptedAnswer' => [
-                '@type' => 'Answer',
-                'text' => $item['antwoord'],
-            ],
-        ], $faq);
+        $faqEntities = array_map(static function (array $item): array {
+            $text = (string) $item['antwoord'];
+            if (! empty($item['link']['label'])) {
+                $text = rtrim($text).' '.$item['link']['label'].'.';
+            }
+
+            return [
+                '@type' => 'Question',
+                'name' => $item['vraag'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $text,
+                ],
+            ];
+        }, $faq);
 
         return view('pages.gratis-planten-stad', [
             'title' => $title,

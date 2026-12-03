@@ -386,8 +386,14 @@ class StektipsController extends Controller
         $aanbodUrl = route('aanbod', ['plant' => $aanbodPlant]);
 
         $aanbodZelfstandigNaam = $stektips->aanbodZelfstandigNaam($soort);
-        $title = $seoNaam.' '.$seoWerkwoord.' en gratis '.$aanbodZelfstandigNaam;
-        $heading = $seoNaam.' '.$seoWerkwoord.': zo doe je het';
+        $titleOverride = trim((string) ($soort['seo_title'] ?? ''));
+        $title = $titleOverride !== ''
+            ? $titleOverride
+            : $seoNaam.' '.$seoWerkwoord.' en gratis '.$aanbodZelfstandigNaam;
+        $headingOverride = trim((string) ($soort['h1'] ?? ''));
+        $heading = $headingOverride !== ''
+            ? $headingOverride
+            : $seoNaam.' '.$seoWerkwoord.': zo doe je het';
         $metaOverride = trim((string) ($soort['meta_description'] ?? ''));
         if ($metaOverride !== '') {
             $metaDescription = $metaOverride;

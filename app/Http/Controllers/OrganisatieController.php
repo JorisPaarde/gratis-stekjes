@@ -119,6 +119,19 @@ class OrganisatieController extends Controller
             ]);
         }
 
+        if ($slug === 'plantenhuis-utrecht') {
+            return view('pages.plantenasiel-utrecht', [
+                'title' => $title,
+                'metaDescription' => $meta,
+                'canonical' => route('organisaties.show', ['slug' => $slug]),
+                'org' => $org,
+                'deelplekken' => $deelplekkenRows,
+                'extraLinks' => $extraLinks,
+                'typeLabels' => $deelplekken->typeLabels(),
+                'initiatief' => $init,
+            ]);
+        }
+
         if ($slug === 'steenbreek') {
             return view('pages.steenbreek', [
                 'title' => $title,

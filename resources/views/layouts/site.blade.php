@@ -153,6 +153,8 @@
             <li><a href="{{ route('aanbod') }}">Aanbod en kaart</a></li>
             <li><a href="{{ route('deelplekken') }}">Deelplekken</a></li>
             <li><a href="{{ route('gratis-planten.index') }}">Gratis planten ophalen in jouw stad</a></li>
+            <li><a href="{{ route('gratis-tuinplanten') }}">Gratis tuinplanten</a></li>
+            <li><a href="{{ route('gratis-zaden') }}">Gratis zaden</a></li>
             <li><a href="{{ route('agenda') }}">Agenda</a></li>
             <li><a href="{{ route('partners') }}">Initiatieven</a></li>
           </ul>

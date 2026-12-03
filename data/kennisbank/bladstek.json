@@ -1,8 +1,8 @@
 {
     "slug": "bladstek",
-    "titel": "Bladstek: nieuwe planten uit één blad",
-    "samenvatting": "Bladstek: zo stek je kamerplanten en vetplanten uit één blad. Heel blad of een bladdeel in luchtige stekgrond, niet te nat — stap voor stap.",
-    "meta_description": "Bladstek: zo stek je kamerplanten en vetplanten uit één blad. Heel blad of een bladdeel in luchtige stekgrond, niet te nat — stap voor stap.",
+    "titel": "Bladstek: zo stek je uit één blad",
+    "samenvatting": "Bladstek: zo stek je kamerplanten en vetplanten uit één blad. Heel blad of een bladdeel in luchtige stekgrond — stap voor stap.",
+    "meta_description": "Bladstek: zo stek je kamerplanten en vetplanten uit één blad. Wat je nodig hebt, wanneer, stappen en fouten die stekken laten rotten.",
     "zoekwoorden": [
         "bladstek",
         "blad stekken",
@@ -38,25 +38,60 @@
     "inhoud": [
         {
             "type": "p",
-            "tekst": "Bij bladstek gebruik je een heel blad of een bladdeel. De RHS noemt dit vooral voor tere kamerplanten en succulenten: onder meer begonia, kaaps viooltje / streptocarpus, peperomia, sansevieria, echeveria, kalanchoë en jadeplant (Crassula)."
+            "tekst": "Bij bladstek gebruik je een heel blad of een bladdeel. Dat werkt vooral bij tere kamerplanten en succulenten: onder meer begonia, kaaps viooltje, peperomia, sansevieria, echeveria, kalanchoë en jadeplant."
         },
         {
             "type": "h2",
-            "tekst": "Praktisch"
+            "tekst": "Wat je nodig hebt"
         },
         {
             "type": "ul",
             "items": [
-                "Kies gezond, volgroeid blad zonder schade of plaag.",
+                "Gezond, volgroeid blad zonder schade of plaag",
+                "Luchtige stekgrond of peat-free zaaimix, eventueel met scherp zand",
+                "Schone schaar of mes",
+                "Kleine potjes of een tray; optioneel een doorzichtige afdekplaat of zak voor luchtvochtigheid"
+            ]
+        },
+        {
+            "type": "h2",
+            "tekst": "Wanneer"
+        },
+        {
+            "type": "p",
+            "tekst": "Lente en zomer, als planten actief groeien. In de winter is het trager en mislukt het vaker door te weinig licht en te koude grond."
+        },
+        {
+            "type": "h2",
+            "tekst": "Stappen"
+        },
+        {
+            "type": "ul",
+            "items": [
+                "Kies gezond blad. Bij twijfel: liever één goed blad dan drie zwakke.",
                 "Heel blad met steel: basis net in de stekgrond (kaaps viooltje, peperomia).",
                 "Bladdeel: snijd bij sansevieria horizontale stukjes (± 5 cm) met de onderkant naar beneden; bij begonia kun je nerven inkerven of vierkantjes met nerf vastzetten.",
                 "Succulenten: snijvlak eerst een dag laten indrogen (callus) voor je plant.",
-                "Medium: peat-free zaai-/stekgrond of mix met scherp zand; licht vochtig, hoge luchtvochtigheid, ± 20 °C, geen felle zon."
+                "Medium licht vochtig houden, ± 20 °C, geen felle zon. Lucht regelmatig.",
+                "Plantjes pas oppotten als ze groot genoeg zijn om zelfstandig te groeien."
+            ]
+        },
+        {
+            "type": "h2",
+            "tekst": "Veelgemaakte fouten"
+        },
+        {
+            "type": "ul",
+            "items": [
+                "Te nat: bladstekken rotten sneller dan stengelstekken.",
+                "Bij sansevieria de stek ondersteboven zetten — dan komen er geen wortels.",
+                "Succulenten meteen in natte grond zonder callus.",
+                "Te vroeg verspenen, vóór er echt nieuwe plantjes en wortels zijn."
             ]
         },
         {
             "type": "p",
-            "tekst": "Te nat = rotten. Lucht regelmatig en verwijder bedorven blad. Plantjes pas oppotten als ze groot genoeg zijn om zelfstandig te groeien — ideaal om gratis door te geven."
+            "tekst": "Te nat = rotten. Verwijder bedorven blad. Jonge plantjes zijn ideaal om gratis door te geven."
         }
     ],
     "bronnen": [
@@ -68,5 +103,7 @@
     "duurzamer_alternatief": null,
     "howto": true,
     "pillar": "stekken",
-    "illustratie": "bladstek"
+    "illustratie": "bladstek",
+    "seo_title": "Bladstek: zo stek je kamerplanten uit één blad",
+    "h1": "Bladstek: zo stek je uit één blad"
 }

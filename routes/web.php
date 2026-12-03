@@ -132,6 +132,8 @@ Route::get('/poster', [MeedoenController::class, 'poster'])->name('poster');
 Route::get('/stekjeslabels', [MeedoenController::class, 'labels'])->name('stekjeslabels');
 Route::get('/natuur', [AudienceLandingController::class, 'natuur'])->name('natuur');
 Route::get('/verbinding', [AudienceLandingController::class, 'verbinding'])->name('verbinding');
+Route::get('/gratis-tuinplanten', [ContentPageController::class, 'gratisTuinplanten'])->name('gratis-tuinplanten');
+Route::get('/gratis-zaden', [ContentPageController::class, 'gratisZaden'])->name('gratis-zaden');
 Route::get('/invasieve-soorten', InvasieveSoortenController::class)->name('invasieve-soorten');
 Route::get('/vermeerderen', [StektipsController::class, 'vermeerderen'])->name('vermeerderen');
 Route::get('/stektips', [StektipsController::class, 'index'])->name('stektips.index');
