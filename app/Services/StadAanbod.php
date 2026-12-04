@@ -85,6 +85,62 @@ final class StadAanbod
     }
 
     /**
+     * Plantenasiels die echt in deze stad staan (plaatsnaam gelijk aan de stad).
+     * Een asiel in een buurgemeente binnen de straal telt niet mee, anders
+     * verzinnen we een asiel «in» de stad.
+     *
+     * @param  array<string, mixed>  $deelplekken  uitkomst van {@see deelplekkenWithin()}
+     * @return list<array<string, mixed>>
+     */
+    public function plantenasielsInStad(array $stad, array $deelplekken): array
+    {
+        $stadNaamNorm = mb_strtolower((string) ($stad['naam'] ?? ''), 'UTF-8');
+
+        return array_values(array_filter(
+            $deelplekken,
+            static function (array $p) use ($stadNaamNorm): bool {
+                if (($p['type'] ?? '') !== 'plantenasiel') {
+                    return false;
+                }
+                $plaats = mb_strtolower(trim((string) ($p['plaats'] ?? '')), 'UTF-8');
+
+                return $plaats !== '' && $plaats === $stadNaamNorm;
+            }
+        ));
+    }
+
+    /**
+     * Dichtstbijzijnde bekende plantenasiel buiten de stad zelf, met
+     * hemelsbrede afstand tot het centrum van de stad. Dezelfde bronnen als
+     * de deelplekkenlijst (JSON + goedgekeurde aanmeldingen). Null als er
+     * binnen $maxKm geen bekend asiel is.
+     *
+     * @param  array{lat: float, lng: float, straal_km: float, naam?: string}  $stad
+     * @return array<string, mixed>|null
+     */
+    public function dichtstbijzijndePlantenasiel(array $stad, float $maxKm = 80.0): ?array
+    {
+        $ruim = $stad;
+        $ruim['straal_km'] = $maxKm;
+        $stadNaamNorm = mb_strtolower((string) ($stad['naam'] ?? ''), 'UTF-8');
+
+        foreach ($this->deelplekkenWithin($ruim) as $plek) {
+            if (($plek['type'] ?? '') !== 'plantenasiel') {
+                continue;
+            }
+            $plaats = mb_strtolower(trim((string) ($plek['plaats'] ?? '')), 'UTF-8');
+            if ($plaats === $stadNaamNorm) {
+                continue;
+            }
+
+            // Lijst is op afstand gesorteerd: de eerste treffer is de dichtstbijzijnde.
+            return $plek;
+        }
+
+        return null;
+    }
+
+    /**
      * Deelplekken binnen straal: JSON (geseede plekken) plus goedgekeurde
      * aanmeldingen uit de database. Pending/afgewezen blijven buiten beeld.
      *
@@ -167,6 +223,7 @@ final class StadAanbod
             $bronUrl = (string) $row->bron_url;
             $out[] = [
                 'id' => (int) $row->id,
+                'slug' => (string) ($row->slug ?? ''),
                 'naam' => $naam,
                 'type' => $type,
                 'type_label' => $labels[$type] ?? $type,
@@ -285,6 +342,7 @@ final class StadAanbod
             $bronUrl = (string) $row->bron_url;
             $out[] = [
                 'id' => (int) $row->id,
+                'slug' => (string) ($row->slug ?? ''),
                 'naam' => $naam,
                 'type' => $type,
                 'type_label' => $labels[$type] ?? $type,
@@ -352,6 +410,7 @@ final class StadAanbod
             $bronUrl = (string) ($row['bron_url'] ?? '');
             $out[] = [
                 'id' => isset($row['id']) && is_numeric($row['id']) ? (int) $row['id'] : null,
+                'slug' => (string) ($row['id'] ?? ''),
                 'naam' => $naam,
                 'type' => $type,
                 'type_label' => $labels[$type] ?? $type,

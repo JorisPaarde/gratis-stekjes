@@ -18,6 +18,13 @@
   <div class="gp-zoek" data-gp-zoek>
     <label for="gp-zoek-input">Zoek je plaats</label>
     <input id="gp-zoek-input" type="search" autocomplete="off" placeholder="Bijvoorbeeld Haarlem of Gent" data-gp-zoek-input>
+    @if(count($veelGezocht) > 0)
+      <p class="gp-veel-gezocht"><strong>Veel gezocht:</strong>
+        @foreach($veelGezocht as $v)
+          <a href="{{ route('gratis-planten.show', ['stad' => $v['slug']]) }}">{{ $v['naam'] }}</a>
+        @endforeach
+      </p>
+    @endif
     <p class="gp-sprong">Ga naar
       @foreach(array_keys($byLand) as $land)
         <a href="#land-{{ \Illuminate\Support\Str::slug($land) }}">{{ $land }}</a>@if(! $loop->last) · @endif
@@ -32,8 +39,11 @@
     <section class="gp-land" aria-labelledby="land-{{ \Illuminate\Support\Str::slug($land) }}">
       <h2 id="land-{{ \Illuminate\Support\Str::slug($land) }}">{{ $land }}</h2>
       @foreach($byProvincie as $provincie => $steden)
-        <section class="gp-provincie" aria-labelledby="prov-{{ \Illuminate\Support\Str::slug($land.'-'.$provincie) }}">
-          <h3 id="prov-{{ \Illuminate\Support\Str::slug($land.'-'.$provincie) }}">{{ $provincie }}</h3>
+        <details class="gp-provincie">
+          <summary>
+            <h3 id="prov-{{ \Illuminate\Support\Str::slug($land.'-'.$provincie) }}">{{ $provincie }}</h3>
+            <span class="gp-provincie-aantal">{{ count($steden) }} {{ count($steden) === 1 ? 'plaats' : 'plaatsen' }}</span>
+          </summary>
           <ul class="gp-stad-lijst">
             @foreach($steden as $s)
               <li>
@@ -41,7 +51,7 @@
               </li>
             @endforeach
           </ul>
-        </section>
+        </details>
       @endforeach
     </section>
   @endforeach
@@ -78,6 +88,8 @@
           if (match) zichtbaar++;
         });
         prov.hidden = zichtbaar === 0;
+        // Bij zoeken klappen provincies met treffers open; zonder zoekterm weer dicht.
+        prov.open = q !== '' && zichtbaar > 0;
         treffers += zichtbaar;
       });
       document.querySelectorAll('.gp-land').forEach(function (land) {

@@ -33,11 +33,16 @@
       <figcaption>Foto: Carpe Vitam</figcaption>
     </figure>
 
+    @php
+      $workshopNog = now('Europe/Amsterdam')->lte(\Illuminate\Support\Carbon::parse('2026-11-08 23:59:59', 'Europe/Amsterdam'));
+    @endphp
     <h2>Doe mee</h2>
-    <p>Drie manieren om meteen te starten:</p>
+    <p>{{ $workshopNog ? 'Drie manieren om meteen te starten:' : 'Zo kom je in contact met Carpe Vitam:' }}</p>
     <div class="struikroven-ctas" role="group" aria-label="STEKchallenge-acties">
-      <a class="btn struikroven-cta" href="https://carpevitam.net/event/stek-challenge-workshop-stekken-8-november/" rel="noopener noreferrer" target="_blank">Workshop volgen: 8 november in Elim</a>
-      <a class="btn btn-secondary struikroven-cta" href="https://carpevitam.net/stekchallenge/" rel="noopener noreferrer" target="_blank">Workshop geven</a>
+      @if($workshopNog)
+        <a class="btn struikroven-cta" href="https://carpevitam.net/event/stek-challenge-workshop-stekken-8-november/" rel="noopener noreferrer" target="_blank">Workshop volgen: 8 november in Elim</a>
+      @endif
+      <a class="btn {{ $workshopNog ? 'btn-secondary ' : '' }}struikroven-cta" href="https://carpevitam.net/stekchallenge/" rel="noopener noreferrer" target="_blank">Workshop geven</a>
       <a class="btn btn-secondary struikroven-cta" href="https://carpevitam.net/contact/" rel="noopener noreferrer" target="_blank">Contact</a>
     </div>
   @endif

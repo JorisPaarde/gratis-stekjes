@@ -228,7 +228,7 @@ final class Evenementen
                 'lng' => Geo::roundCoord((float) $row->lon),
                 'lon' => Geo::roundCoord((float) $row->lon),
                 'bron_url' => (string) $row->url,
-                'bron_label' => BronLabel::BRON,
+                'bron_label' => BronLabel::WEBSITE,
                 'geraadpleegd' => $row->gecontroleerd_op?->format('Y-m-d') ?? '',
                 'kind' => 'evenement',
                 'soort' => 'evenement',

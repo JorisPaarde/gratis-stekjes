@@ -69,7 +69,6 @@
     </li>
   </ol>
   <p class="home-meer">Geen invasieve soorten aanbieden, ook niet als klein stekje. <a href="{{ route('invasieve-soorten') }}">Bekijk de lijst</a>.</p>
-  <p class="home-actions"><x-word-lid-cta content="home-na-uitleg" /></p>
 </section>
 
 {{-- 3. Echt aanbod en vaste deelplekken (alleen wat er is) --}}

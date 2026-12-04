@@ -26,16 +26,7 @@
 @section('content')
 @php
   $isFilter = $filters['type'] !== '' || $filters['provincie'] !== '' || $filters['plaats'] !== '';
-  $bronUrlCounts = app(\App\Services\Deelplekken::class)->bronUrlCounts();
-  $bronLabel = function ($plek) use ($bronUrlCounts): string {
-      $evenement = ! empty($plek->tijdelijk);
-      return \App\Support\BronLabel::for(
-          (string) ($plek->bron_url ?? ''),
-          (string) ($plek->naam ?? ''),
-          $evenement,
-          $bronUrlCounts,
-      );
-  };
+  $bronLabel = static fn ($plek): string => \App\Support\BronLabel::WEBSITE;
   $meervoud = [
       'plantenasiel' => 'Plantenasiels', 'plantenbieb' => 'Plantenbiebs', 'ruilkast' => 'Ruilkasten',
       'stekjesruilpunt' => 'Stekjesruilpunten', 'zaadbibliotheek' => 'Zadenbibliotheken',
@@ -45,7 +36,7 @@
 <section class="section wrap deelplekken-page">
   @include('partials.plekken-tabs')
   <h1 class="deelplekken-titel">Vind een deelplek in de buurt</h1>
-  <p class="section-intro">Plantenasiels, plantenbiebs, ruilkastjes en zadenbibliotheken in Nederland en België: plekken waar je planten, stekjes of zaden kunt brengen, ruilen of ophalen. Bekende plekken: <a href="{{ route('organisaties.show', ['slug' => 'plantenasiel-leiden']) }}">plantenasiel Leiden</a> en <a href="{{ route('organisaties.show', ['slug' => 'plantenasiel-haarlem']) }}">plantenasiel Haarlem</a>. Kijk vóór je gaat even op de website van de plek voor de openingstijden. Zoek je liever per plaats? Bekijk <a href="{{ route('gratis-planten.index') }}">gratis planten per stad</a>. Ken je een plek die hier nog niet staat? <a href="{{ route('voor-organisaties.aanmelden') }}">Plek aanmelden</a>. Na controle wordt hij zichtbaar op de kaart.</p>
+  <p class="section-intro">Plekken waar je planten, stekjes of zaden kunt brengen, ruilen of ophalen. Zoek op plaats of kies op de kaart.</p>
 
   <form class="zoekbalk deelplekken-zoek" method="get" action="{{ route('deelplekken') }}" role="search">
     @if($filters['type'] !== '')
@@ -102,6 +93,13 @@
   @endif
 
   <div id="deelplekken-kaart" role="img" aria-label="Kaart met deelplekken voor planten"></div>
+  <p class="kaart-legenda" aria-label="Legenda van de kaart">
+    <span class="kaart-legenda-item"><span class="kaart-legenda-teken kaart-legenda-teken--deelplek" aria-hidden="true"></span> Vaste deelplek</span>
+    @if(($uitdeeldagenAantal ?? 0) > 0 && in_array($filters['type'], ['', 'uitdeeldagen'], true))
+      <span class="kaart-legenda-item"><span class="kaart-legenda-teken kaart-legenda-teken--evenement" aria-hidden="true"></span> Tijdelijk evenement</span>
+    @endif
+    <span class="kaart-legenda-item kaart-legenda-uitleg muted">De kleur van een ruit laat de soort plek zien; de soort staat ook in de tekst bij elke plek.</span>
+  </p>
 
   @if($items->isNotEmpty())
     <p class="zoek-status" id="deelplekken-status-tekst">
@@ -162,7 +160,7 @@
           <p class="zoek-item-adres">{{ $plek->adres }}</p>
         @endif
         <p class="zoek-item-acties">
-          <button type="button" class="zoek-regel-meer-knop" data-plek-open="{{ $plekKey }}" aria-haspopup="dialog">Meer info</button>
+          <button type="button" class="zoek-regel-meer-knop" data-plek-open="{{ $plekKey }}" aria-haspopup="dialog">Over deze plek</button>
           <button type="button" class="zoek-op-kaart" data-lat="{{ $plek->lat }}" data-lng="{{ $plek->lng }}">Op de kaart</button>
           @if($plek->bron_url)
             <a href="{{ $plek->bron_url }}" rel="noopener noreferrer" target="_blank">{{ $bronLabel($plek) }}</a>
@@ -202,7 +200,8 @@
     </section>
   @endif
 
-  <p class="muted deelplekken-voet">Mis je een plek, of klopt er iets niet? <a href="{{ route('voor-organisaties.aanmelden') }}">Plek aanmelden</a>. Na controle wordt hij zichtbaar op de kaart. Op de <a href="{{ route('aanbod') }}">aanbodkaart</a> zie je ook wat mensen in de buurt weggeven.<br>
+  <p class="muted deelplekken-voet">Bekende plekken: <a href="{{ route('organisaties.show', ['slug' => 'plantenasiel-leiden']) }}">plantenasiel Leiden</a> en <a href="{{ route('organisaties.show', ['slug' => 'plantenasiel-haarlem']) }}">plantenasiel Haarlem</a>. Kijk vóór je gaat even op de website van de plek voor de openingstijden. Zoek je liever per plaats? Bekijk <a href="{{ route('gratis-planten.index') }}">gratis planten per stad</a>.</p>
+  <p class="muted deelplekken-voet">Mis je een plek, of klopt er iets niet? <a href="{{ route('voor-organisaties.aanmelden') }}">Plek aanmelden</a>. Ken je een plek die hier nog niet staat? Meld hem aan; na controle wordt hij zichtbaar op de kaart. Op de <a href="{{ route('aanbod') }}">aanbodkaart</a> zie je ook wat mensen in de buurt weggeven.<br>
   Kaart: © OpenStreetMap-bijdragers. De plekken staan ongeveer op het openbare adres uit de bron. Dit is geen officiële lijst van samenwerkingspartners.</p>
 </section>
 @endsection

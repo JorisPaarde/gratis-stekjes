@@ -180,5 +180,5 @@ test('kaart-JS gebruikt L.divIcon i.p.v. standaard Leaflet-icoon (geen unpkg img
 
     $stad = (string) file_get_contents(base_path('resources/js/stad-kaart.js'));
     expect($stad)->toContain('partner-marker--aanbod')
-        ->and($stad)->toContain('{ icon: aanbodIcon }');
+        ->and($stad)->toContain('icon: aanbodIcon');
 });

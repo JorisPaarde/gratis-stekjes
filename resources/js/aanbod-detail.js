@@ -333,7 +333,7 @@ export function openPlekDetail(item, trigger) {
     ? '<a class="btn aanbod-detail-bericht" href="' +
       escapeHtml(item.bron_url) +
       '" rel="noopener noreferrer" target="_blank">' +
-      escapeHtml(item.bron_label || "Meer informatie") +
+      escapeHtml(item.bron_label || "Website van de plek") +
       "</a>"
     : "";
   dlg.innerHTML =
