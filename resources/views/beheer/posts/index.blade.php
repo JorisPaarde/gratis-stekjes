@@ -70,6 +70,7 @@
             <th>Datum</th>
             <th>Groep</th>
             <th>Links</th>
+            <th>Opens</th>
             <th>Bezoekers</th>
             <th>CTA</th>
             <th>Register</th>
@@ -83,6 +84,8 @@
           @foreach($posts as $post)
             @php
               $stats = $byPost[$post->id] ?? [];
+              $open = $opens[$post->id] ?? ['totaal' => 0, 'vandaag' => 0, 'laatste7' => 0, 'dagen' => []];
+              $openDagen = collect($open['dagen'])->map(fn ($n, $d) => $d.':'.$n)->implode(',');
               $tracking = $post->trackingUrl();
             @endphp
             <tr id="post-{{ $post->id }}">
@@ -118,6 +121,7 @@
                   <p class="beheer-klein"><a href="{{ $post->link }}" rel="noopener noreferrer">Sociale post</a></p>
                 @endif
               </td>
+              <td data-label="Opens" data-opens-dagen="{{ $openDagen }}">{{ (int) $open['totaal'] }}<br><span class="muted beheer-klein">vandaag {{ (int) $open['vandaag'] }} · 7 dgn {{ (int) $open['laatste7'] }}</span></td>
               <td data-label="Bezoekers">{{ (int) ($stats['visitors'] ?? 0) }}</td>
               <td data-label="CTA">{{ (int) ($stats['cta_click'] ?? 0) }}</td>
               <td data-label="Register">{{ (int) ($stats['register_view'] ?? 0) }}</td>

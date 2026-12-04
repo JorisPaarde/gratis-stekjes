@@ -3,6 +3,22 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.17] - 2026-12-04
+
+### Added
+
+- Opens-teller voor korte deellinks: elke keer dat een mens `/s/{code}`
+  opent, telt de site +1 per post en per dag (tabel `post_link_opens`,
+  alleen aantallen). Bots, link-previews (o.a. facebookexternalhit,
+  Facebot), HEAD-verzoeken, lege user-agents en prefetch tellen niet
+  mee. Geen IP, cookie of user-agent opgeslagen.
+- Kolom **Opens** (totaal, vandaag, laatste 7 dagen) op `/beheer/posts`.
+
+### Changed
+
+- De redirect van `/s/{code}` blijft gelijk (302 naar dezelfde
+  UTM-URL); een fout in de teller breekt de redirect niet.
+
 ## [0.90.16] - 2026-12-03
 
 ### Fixed

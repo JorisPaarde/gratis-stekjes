@@ -85,6 +85,7 @@ en stabiel.
 | Code | 5 tekens uit `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (geen 0/O/1/I/L) |
 | Route | `GET /s/{code}` → **302** naar `{target_path}?utm_source=…&utm_medium=social&utm_campaign=…&utm_content=<id>` (default `target_path` = `/ga/word-lid`) |
 | Meting | Identiek aan `tracking_url`: UTM blijft behouden; op `/ga/word-lid` ook `cta_click`; dashboard op `utm_content=<post_logs.id>` |
+| Opens-teller | Elke geslaagde GET op `/s/{code}` door een mens telt +1 in `post_link_opens` (per post en per dag, Europe/Amsterdam). Niet geteld: HEAD, lege user-agent, bots/previews (o.a. facebookexternalhit, Facebot), prefetch. Alleen aantallen, geen IP/cookie/UA opgeslagen. Een fout in de teller breekt de redirect nooit. Zichtbaar als kolom **Opens** op `/beheer/posts` |
 | Dubbeltelling | De `/s/`-redirect telt **niet** als pageview (alleen 200-HTML) en niet als `cta_click` |
 | SEO | Response-header `X-Robots-Tag: noindex, nofollow`; **niet** in sitemap; **geen** `Disallow: /s/` in robots.txt (Facebook’s crawler volgt de redirect en leest OG-tags van de doelpagina) |
 | Open redirect | Alleen intern relatief pad (`target_path` gevalideerd bij mint); nooit een externe Location |

@@ -248,3 +248,95 @@ test('beheer posts toont doelpad', function () {
         ->assertSee('/stektips/kiwibes', false)
         ->assertSee('utm_content='.$post->id, false);
 });
+
+function opensTestPost(): PostLog
+{
+    return PostLog::query()->create([
+        'posted_on' => now()->toDateString(),
+        'titel' => 'Opens teller',
+        'groep' => 'Opens groep',
+        'groep_slug' => 'opens-groep',
+        'soort' => 'oproep',
+        'utm_source' => 'facebook',
+    ]);
+}
+
+function opensTotal(PostLog $post): int
+{
+    return (int) DB::table('post_link_opens')->where('post_log_id', $post->id)->sum('opens');
+}
+
+test('opens: een mens (browser-UA) telt +1 en de redirect blijft gelijk', function () {
+    $post = opensTestPost();
+    $ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+
+    $first = $this->withHeaders(['User-Agent' => $ua])->get('/s/'.$post->short_code);
+    $first->assertStatus(302)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    expect($first->headers->get('Location'))->toContain('utm_content='.$post->id);
+    expect(opensTotal($post))->toBe(1);
+
+    $this->withHeaders(['User-Agent' => $ua])->get('/s/'.$post->short_code)->assertStatus(302);
+    expect(opensTotal($post))->toBe(2)
+        ->and(DB::table('post_link_opens')->where('post_log_id', $post->id)->count())->toBe(1);
+});
+
+test('opens: bots, previews, HEAD en lege user-agent tellen niet', function () {
+    $post = opensTestPost();
+
+    foreach ([
+        'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+        'Facebot',
+        'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+        'WhatsApp/2.23.20.0 A',
+        'Twitterbot/1.0',
+        'curl/8.5.0',
+    ] as $ua) {
+        $this->withHeaders(['User-Agent' => $ua])->get('/s/'.$post->short_code)->assertStatus(302);
+    }
+
+    $this->call('HEAD', '/s/'.$post->short_code, [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0) Chrome/120'])
+        ->assertStatus(302);
+    $this->call('GET', '/s/'.$post->short_code, [], [], [], ['HTTP_USER_AGENT' => ''])->assertStatus(302);
+    $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (Windows NT 10.0) Chrome/120', 'Sec-Purpose' => 'prefetch'])
+        ->get('/s/'.$post->short_code)->assertStatus(302);
+
+    expect(opensTotal($post))->toBe(0);
+});
+
+test('opens: een fout in de teller breekt de redirect niet', function () {
+    $post = opensTestPost();
+    Schema::drop('post_link_opens');
+
+    $response = $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (Windows NT 10.0) Chrome/120'])
+        ->get('/s/'.$post->short_code);
+
+    $response->assertStatus(302);
+    expect((string) $response->headers->get('Location'))->toContain('/ga/word-lid?')
+        ->and((string) $response->headers->get('Location'))->toContain('utm_content='.$post->id);
+});
+
+test('opens: beheer toont kolom Opens met totaal en dagen', function () {
+    $post = opensTestPost();
+    $ua = 'Mozilla/5.0 (Windows NT 10.0) Chrome/120';
+    $this->withHeaders(['User-Agent' => $ua])->get('/s/'.$post->short_code);
+    $this->withHeaders(['User-Agent' => $ua])->get('/s/'.$post->short_code);
+
+    $today = now('Europe/Amsterdam')->toDateString();
+    $this->withSession(['admin_ok' => true])
+        ->get(route('beheer.posts.index'))
+        ->assertOk()
+        ->assertSee('<th>Opens</th>', false)
+        ->assertSee('data-opens-dagen="'.$today.':2"', false)
+        ->assertSee('vandaag 2 · 7 dgn 2', false);
+});
+
+test('opens: weggooien van een post ruimt de teller op', function () {
+    $post = opensTestPost();
+    $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (Windows NT 10.0) Chrome/120'])->get('/s/'.$post->short_code);
+    expect(opensTotal($post))->toBe(1);
+
+    $id = $post->id;
+    DB::statement('PRAGMA foreign_keys = ON');
+    $post->delete();
+    expect(DB::table('post_link_opens')->where('post_log_id', $id)->count())->toBe(0);
+});
