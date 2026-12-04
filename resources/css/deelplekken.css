@@ -217,6 +217,32 @@
 .zoek-item-datum { font-size: 0.78rem; color: var(--ink-soft); }
 .deelplekken-faq { margin-top: 2.5rem; }
 .deelplekken-voet { margin-top: 1.5rem; font-size: 0.88rem; }
+.deelplekken-voet + .deelplekken-voet { margin-top: 0.75rem; }
+
+/* Legenda onder de kaart: vorm (ruit of rondje) is het onderscheid, niet alleen kleur. */
+.kaart-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+  margin: 0.75rem 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.kaart-legenda-item { display: inline-flex; align-items: center; gap: 0.5rem; }
+.kaart-legenda-uitleg { flex-basis: 100%; }
+.kaart-legenda-teken {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin: 0 0.2rem;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #1c2e22;
+  background: #3d6b4a;
+}
+.kaart-legenda-teken--deelplek { border-radius: 2px; transform: rotate(45deg); }
+.kaart-legenda-teken--evenement { border-radius: 50%; background: #b54a2a; }
 
 /* Lege zoekstaat: boodschap + aanmelden boven de kaart, geen tweede oranje knop. */
 .deelplekken-leeg {

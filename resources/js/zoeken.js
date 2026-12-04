@@ -299,7 +299,7 @@ import { deelplekClusterOptions, NL_BE_BOUNDS, NL_BE_FIT, NL_BE_ZOOM_PAD, cluste
           '<a class="gp-popup-link" href="' +
           escapeHtml(item.bron_url) +
           '" rel="noopener noreferrer" target="_blank">' +
-          escapeHtml(item.bron_label || (evenement ? "Bron" : "Meer informatie")) +
+          escapeHtml(item.bron_label || "Website van de plek") +
           "</a>";
       }
     } else if (item.beschrijving) {
@@ -309,7 +309,7 @@ import { deelplekClusterOptions, NL_BE_BOUNDS, NL_BE_FIT, NL_BE_ZOOM_PAD, cluste
     popup +=
       '<p class="gp-popup-acties"><button type="button" class="zoek-regel-meer-knop" data-plek-open="' +
       escapeHtml(detailPlekKey(item)) +
-      '" aria-haspopup="dialog">Meer info</button></p>';
+      '" aria-haspopup="dialog">Over deze plek</button></p>';
     popup += "</div>";
     return popup;
   }
@@ -444,17 +444,13 @@ import { deelplekClusterOptions, NL_BE_BOUNDS, NL_BE_FIT, NL_BE_ZOOM_PAD, cluste
       '<p class="zoek-item-acties">' +
       '<button type="button" class="zoek-regel-meer-knop" data-plek-open="' +
       escapeHtml(detailPlekKey(item)) +
-      '" aria-haspopup="dialog">Meer info</button>' +
+      '" aria-haspopup="dialog">Over deze plek</button>' +
       opKaartKnop(plekKey(item)) +
       (linkUrl
         ? '<a href="' +
           escapeHtml(linkUrl) +
           '" rel="noopener noreferrer" target="_blank">' +
-          escapeHtml(
-            item.kind === "deelplek"
-              ? item.bron_label || "Meer informatie"
-              : "Website"
-          ) +
+          escapeHtml(item.bron_label || "Website van de plek") +
           "</a>"
         : "") +
       "</p>";

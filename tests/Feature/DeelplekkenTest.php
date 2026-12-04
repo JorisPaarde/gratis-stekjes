@@ -94,17 +94,30 @@ test('provinciefilter toont alle 12 NL-provincies plus Belgische uit de data', f
         ->and($provincies)->toContain('Antwerpen');
 });
 
-test('deelplekken: type-chips zonder aantallen; bronlink «Website» bij eigen site, anders «Meer informatie»', function () {
+test('deelplekken: type-chips zonder aantallen; twee vaste linklabels, legenda en korte intro', function () {
     $html = $this->get('/deelplekken')->assertOk()->getContent();
 
     expect($html)->toMatch('/class="dp-chip[^"]*" href="[^"]*type=zaadbibliotheek">Zadenbibliotheken<\/a>/')
         ->and($html)->toContain('Steeds meer deelplekken in Nederland en België')
         ->and($html)->not->toMatch('/Zadenbibliotheken <span>\d+<\/span>/')
         ->and($html)->not->toMatch('/>\s*\d+\s+plekken\b/');
-    // plantenasielzeist.nl/plantenasielen/ is een gedeeld overzicht → «Bron», niet «Website».
-    expect($html)->toMatch('/plantenasielzeist\.nl\/plantenasielen\/[^"]*" rel="noopener noreferrer" target="_blank">Bron<\/a>/');
-    // Eigen site (naam ≈ host) → «Website».
-    expect($html)->toMatch('/plantenasielhaarlem\.nl[^"]*" rel="noopener noreferrer" target="_blank">Website<\/a>/');
+
+    // Elke externe plek-link heet hetzelfde, ook bij een gedeeld overzicht en bij een eigen site.
+    expect($html)->toMatch('/plantenasielzeist\.nl\/plantenasielen\/[^"]*" rel="noopener noreferrer" target="_blank">Website van de plek<\/a>/')
+        ->and($html)->toMatch('/plantenasielhaarlem\.nl[^"]*" rel="noopener noreferrer" target="_blank">Website van de plek<\/a>/')
+        ->and($html)->toContain('>Over deze plek</button>')
+        ->and($html)->not->toContain('>Meer info</button>')
+        ->and($html)->not->toContain('>Meer informatie</a>')
+        ->and($html)->not->toMatch('/target="_blank">(Website|Bron)<\/a>/');
+
+    // Legenda onder de kaart: vorm, niet alleen kleur.
+    expect($html)->toContain('kaart-legenda-teken--deelplek')
+        ->and($html)->toContain('Vaste deelplek');
+
+    // Korte intro; de uitleg met de bekende plekken staat onder de lijst.
+    preg_match('/<p class="section-intro">(.*?)<\/p>/s', $html, $intro);
+    expect(trim(strip_tags($intro[1] ?? '')))->toBe('Plekken waar je planten, stekjes of zaden kunt brengen, ruilen of ophalen. Zoek op plaats of kies op de kaart.')
+        ->and(mb_strpos($html, 'Bekende plekken:'))->toBeGreaterThan(mb_strpos($html, 'id="deelplekken-lijst"'));
 
     $gefilterd = $this->get('/deelplekken?type=plantenasiel')->assertOk()->getContent();
     expect($gefilterd)->not->toContain('id="veelgestelde-vragen"')
@@ -113,42 +126,17 @@ test('deelplekken: type-chips zonder aantallen; bronlink «Website» bij eigen s
         ->and($gefilterd)->not->toMatch('/\d+\s+plekken gevonden/');
 });
 
-test('overzichts-URL heet Bron; eigen URL nooit Website als overzicht; wel Website bij naam-match', function () {
+test('plek-links gebruiken overal dezelfde twee labels (API en lijst)', function () {
     $html = $this->get(route('deelplekken', ['type' => 'zaadbibliotheek', 'plaats' => 'Aalten']))
         ->assertOk()
         ->getContent();
     expect($html)->toContain('Zadenbibliotheek Aalten')
-        ->and($html)->toMatch('/poortvangelre\.nl[^"]*" rel="noopener noreferrer" target="_blank">Meer informatie<\/a>/')
-        ->and($html)->not->toMatch('/zadenbibliotheeknederland\.nl\/locaties\/[^"]*">Website</');
-
-    $overzicht = $this->get(route('deelplekken', ['type' => 'zaadbibliotheek', 'plaats' => 'Beilen']))
-        ->assertOk()
-        ->getContent();
-    expect($overzicht)->toContain('Zadenbibliotheek Beilen')
-        ->and($overzicht)->toMatch('/zadenbibliotheeknederland\.nl\/locaties\/[^"]*" rel="noopener noreferrer" target="_blank">Bron<\/a>/');
+        ->and($html)->toMatch('/poortvangelre\.nl[^"]*" rel="noopener noreferrer" target="_blank">Website van de plek<\/a>/');
 
     $api = collect($this->getJson(route('api.deelplekken', ['type' => 'zaadbibliotheek']))->json('items'));
-    $aalten = $api->firstWhere('slug', 'aalten-zadenbibliotheek');
-    expect($aalten)->not->toBeNull()
-        ->and($aalten['bron_url'])->toBe('https://www.poortvangelre.nl/vestigingen-en-openingstijden/detail.11221888.html')
-        ->and($aalten['bron_label'])->toBe('Meer informatie');
-
-    $beilen = $api->firstWhere('slug', 'beilen-zadenbibliotheek');
-    expect($beilen)->not->toBeNull()
-        ->and($beilen['bron_url'])->toBe('https://zadenbibliotheeknederland.nl/locaties/')
-        ->and($beilen['bron_label'])->toBe('Bron');
-
-    $klepel = $api->firstWhere('slug', 's-hertogenbosch-zadenbibliotheek-buurthuis-de-klepel');
-    expect($klepel)->not->toBeNull()
-        ->and($klepel['bron_url'])->toBe('https://www.denboschnoord.nl/organisaties/10154/de-klepel')
-        ->and($klepel['bron_label'])->toBe('Meer informatie');
-
-    $gouda = $api->firstWhere('slug', 'gouda-zadenbibliotheek-chocoladefabriek-gouda');
-    if ($gouda === null) {
-        $gouda = $api->first(fn ($row) => str_contains((string) ($row['naam'] ?? ''), 'Chocoladefabriek'));
-    }
-    expect($gouda)->not->toBeNull()
-        ->and($gouda['bron_label'])->toBe('Website');
+    $metLink = $api->filter(fn ($row) => ! empty($row['bron_url']));
+    expect($metLink)->not->toBeEmpty()
+        ->and($metLink->pluck('bron_label')->unique()->values()->all())->toBe(['Website van de plek']);
 });
 
 test('deelplekken filtert op type en provincie', function () {

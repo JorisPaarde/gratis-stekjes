@@ -62,19 +62,20 @@ import { escapeHtml, popupAanbodHtml, registerPlek, plekKey as detailPlekKey } f
     fillOpacity: 0.06,
   }).addTo(map);
 
+  // Midden van de stad: een wit rondje met donkere ring, zodat het niet op een aanbodmarker lijkt.
   L.circleMarker([data.lat, data.lng], {
     radius: 6,
     color: "#1f4d2b",
-    fillColor: "#E8833A",
+    fillColor: "#ffffff",
     fillOpacity: 1,
-    weight: 2,
+    weight: 3,
   })
     .bindPopup(data.naam || "Stad")
     .addTo(map);
 
   var aanbodIcon = L.divIcon({
     className: "partner-marker partner-marker--aanbod",
-    html: '<span class="partner-marker-dot" style="background:#1f4d2b" title="Aanbod"></span>',
+    html: '<span class="partner-marker-dot" style="background:#1f4d2b" aria-hidden="true"></span>',
     iconSize: [18, 18],
     iconAnchor: [9, 9],
     popupAnchor: [0, -8],
@@ -98,7 +99,11 @@ import { escapeHtml, popupAanbodHtml, registerPlek, plekKey as detailPlekKey } f
   Object.keys(aanbodGroepen).forEach(function (key) {
     var group = aanbodGroepen[key];
     markers.push(
-      L.marker([group.lat, group.lon], { icon: aanbodIcon })
+      L.marker([group.lat, group.lon], {
+        icon: aanbodIcon,
+        title: "Aanbod van een lid",
+        alt: "Aanbod van een lid",
+      })
         .bindPopup(aanbodPopupEl(group), popupOpts)
         .addTo(map)
     );
@@ -111,12 +116,16 @@ import { escapeHtml, popupAanbodHtml, registerPlek, plekKey as detailPlekKey } f
     var icon = L.divIcon({
       className: "partner-marker",
       html: '<span class="partner-marker-dot partner-marker-dot--deelplek" aria-hidden="true"></span>',
-      iconSize: [16, 16],
-      iconAnchor: [8, 8],
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
     });
     registerPlek(plek);
     markers.push(
-      L.marker([plek.lat, plek.lng], { icon: icon })
+      L.marker([plek.lat, plek.lng], {
+        icon: icon,
+        title: "Vaste deelplek: " + (plek.naam || ""),
+        alt: "Vaste deelplek: " + (plek.naam || ""),
+      })
         .bindPopup(
           '<div class="gp-popup"><strong class="gp-popup-titel">' +
             escapeHtml(plek.naam || "Deelplek") +
@@ -125,7 +134,7 @@ import { escapeHtml, popupAanbodHtml, registerPlek, plekKey as detailPlekKey } f
             (plek.plaats ? " · " + escapeHtml(plek.plaats) : "") +
             '</p><p class="gp-popup-acties"><button type="button" class="zoek-regel-meer-knop" data-plek-open="' +
             escapeHtml(detailPlekKey(plek)) +
-            '" aria-haspopup="dialog">Meer info</button></p></div>',
+            '" aria-haspopup="dialog">Over deze plek</button></p></div>',
           popupOpts
         )
         .addTo(map)

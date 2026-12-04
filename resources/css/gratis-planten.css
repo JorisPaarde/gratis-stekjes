@@ -12,7 +12,87 @@
 }
 
 .gratis-planten-index .gp-provincie {
-  margin-top: 1.25rem;
+  margin-top: 0;
+  border-bottom: 1px solid var(--line, rgba(26, 18, 16, 0.12));
+}
+
+.gratis-planten-index .gp-land > .gp-provincie:nth-of-type(1) {
+  border-top: 1px solid var(--line, rgba(26, 18, 16, 0.12));
+}
+
+/* Provincies staan dichtgeklapt (details/summary, werkt zonder scripts). */
+.gp-provincie > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gp-provincie > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gp-provincie > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 1.5rem;
+  text-align: center;
+  font-size: 1.4rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--leaf-deep, #163820);
+}
+
+.gp-provincie[open] > summary::after {
+  content: "\2212";
+}
+
+.gp-provincie > summary:focus-visible {
+  outline: 2px solid var(--leaf-deep, #163820);
+  outline-offset: 2px;
+}
+
+.gratis-planten-index .gp-provincie > summary h3 {
+  margin: 0;
+}
+
+.gp-provincie-aantal {
+  margin-left: auto;
+  color: var(--muted, #5c534e);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.gp-provincie[open] > .gp-stad-lijst {
+  margin: 0.15rem 0 1rem;
+}
+
+.gp-veel-gezocht {
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.gp-veel-gezocht a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line, rgba(26, 18, 16, 0.2));
+  border-radius: 999px;
+  background: #fff;
+  color: var(--forest, #1f4d2b);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gp-veel-gezocht a:hover {
+  border-color: var(--leaf, #1f4d2b);
 }
 
 .gratis-planten-index .gp-provincie h2,
@@ -157,25 +237,43 @@
   margin: 0.55rem 0 0.15rem;
 }
 
-.partner-marker-dot--deelplek {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
+/* Kaartmarkers op de stadspagina: aanbod = rondje, vaste deelplek = ruit.
+   Vorm én kleur verschillen, zodat de kaart ook zonder kleur te lezen is. */
+.partner-marker-dot.partner-marker-dot--deelplek {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
   transform: rotate(45deg);
-  background: #2a6f7c;
-  border: 1px solid #fff;
+  background: #b45309;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #1c2e22, 0 1px 4px rgba(28, 46, 34, 0.35);
 }
 
 /* Stedenoverzicht: zoeken en spronglinks */
-.gp-zoek { margin: 1rem 0 0; max-width: 32rem; }
+.gp-zoek { margin: 1rem 0 0; max-width: 44rem; }
 .gp-zoek label { display: block; font-weight: 700; margin-bottom: .3rem; }
-.gp-zoek input { width: 100%; box-sizing: border-box; font: inherit; padding: .7rem .75rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; color: var(--ink); min-height: 44px; }
+.gp-zoek input { width: 100%; max-width: 32rem; box-sizing: border-box; font: inherit; padding: .7rem .75rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; color: var(--ink); min-height: 44px; }
 .gp-sprong { margin: .6rem 0 0; }
 .gp-zoek-leeg { margin: .75rem 0 0; }
 .gp-stad-lijst a { display: inline-block; padding: .3rem 0; min-height: 44px; line-height: 1.9; }
 .gp-stad-lijst--inline a { min-height: 0; line-height: inherit; padding: 0; }
 /* Stadspagina: legenda en acties */
 .gp-acties { display: flex; flex-wrap: wrap; gap: .5rem; }
-.gp-legenda { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1rem; color: var(--ink, #1a1210); }
-.gp-legenda .partner-marker-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-.gp-legenda-aanbod { background: #1f4d2b; border: 1px solid #fff; }
+.gp-legenda { display: inline-flex; align-items: center; gap: .5rem; margin-right: 1rem; color: var(--ink, #1a1210); }
+.gp-legenda-teken { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; margin: 0 .2rem; border: 2px solid #fff; box-shadow: 0 0 0 1px #1c2e22; }
+.gp-legenda-teken--aanbod { border-radius: 50%; background: #1f4d2b; }
+.gp-legenda-teken--midden { border-radius: 50%; background: #fff; border: 3px solid #1f4d2b; box-shadow: none; width: 12px; height: 12px; box-sizing: border-box; }
+.gp-legenda-teken--deelplek { border-radius: 2px; background: #b45309; transform: rotate(45deg); }
+
+/* Stadspagina: regel over het aanbod + knop */
+.gp-stad-status { margin: 0 0 1.5rem; }
+.gp-stad-status__regel { margin: 0 0 .85rem; font-size: 1.05rem; line-height: 1.5; font-weight: 600; color: var(--leaf-deep, #163820); }
+.gp-stad-status__acties { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+
+/* Blok «Plantenasiel {stad}» */
+.gp-asiel { margin-top: 2.25rem; padding: 1rem 1.15rem; max-width: 40rem; border-left: 3px solid var(--leaf, #1f4d2b); background: var(--card, rgba(255, 252, 246, 0.92)); border-radius: 0 .55rem .55rem 0; }
+.gp-asiel h2 { margin: 0 0 .5rem; }
+.gp-asiel p { margin: 0 0 .65rem; line-height: 1.5; }
+.gp-asiel > :last-child { margin-bottom: 0; }
+.gp-asiel__lijst { list-style: none; margin: 0 0 .65rem; padding: 0; display: grid; gap: .65rem; }
+.gp-asiel__links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .25rem; }
