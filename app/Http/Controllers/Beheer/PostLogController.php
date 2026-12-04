@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Beheer;
 use App\Http\Controllers\Controller;
 use App\Models\PostLog;
 use App\Services\ConversionTracker;
+use App\Services\ShortLinkOpenCounter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -38,6 +39,7 @@ class PostLogController extends Controller
             'posts' => $posts,
             'byPost' => $conversions['by_post'],
             'byGroep' => $conversions['by_groep'],
+            'opens' => ShortLinkOpenCounter::summary($posts->getCollection()->pluck('id')),
             'soorten' => self::SOORTEN,
         ])->render();
 
