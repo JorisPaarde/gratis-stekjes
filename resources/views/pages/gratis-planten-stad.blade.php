@@ -42,30 +42,91 @@
 
   <div class="gp-layout">
     <div>
+      <div class="gp-stad-status" data-aanbod-aantal="{{ $aanbodAantal }}">
+        <p class="gp-stad-status__regel">
+          @if($aanbodAantal === 0)
+            Nu staat er niets online rond {{ $stad['naam'] }}. Zet jij iets neer, dan zien je buren het hier.
+          @elseif($aanbodAantal === 1)
+            Nu staat er 1 aanbieding online rond {{ $stad['naam'] }}. <a href="#kaart-titel">Bekijk de aanbieding op de kaart</a>.
+          @else
+            Nu staan er {{ $aanbodAantal }} aanbiedingen online rond {{ $stad['naam'] }}. <a href="#kaart-titel">Bekijk ze op de kaart</a>.
+          @endif
+        </p>
+        <p class="gp-stad-status__acties">
+          @auth
+            <a class="btn btn-secondary" href="{{ route('account.aanbod') }}">Zelf iets aanbieden</a>
+          @else
+            <a class="btn btn-secondary" href="{{ route('account.registreren') }}">Zelf iets aanbieden</a>
+          @endauth
+          <a href="{{ route('aanbod', ['q' => $stad['naam']]) }}">Zoek verder rond {{ $stad['naam'] }}</a>
+        </p>
+      </div>
       @if(!empty($toonAanbod))
         <h2 id="aanbod-titel">Actueel aanbod</h2>
         @include('partials.aanbod-lijst', ['items' => $aanbod])
       @endif
-      <p class="gp-cta-inline">
-        @auth
-          <a class="btn btn-secondary" href="{{ route('account.aanbod') }}">Zelf iets aanbieden</a>
-        @else
-          <a class="btn btn-secondary" href="{{ route('account.registreren') }}">Zelf iets aanbieden</a>
-        @endauth
-        · <a href="{{ route('aanbod', ['q' => $stad['naam']]) }}">Zoek verder rond {{ $stad['naam'] }}</a>
-      </p>
     </div>
 
     <div>
       <h2 id="kaart-titel">Kaart rond {{ $stad['naam'] }}</h2>
       <div id="stad-kaart" class="gp-kaart" role="img" aria-label="Kaart rond {{ $stad['naam'] }} met ongeveer de plekken waar je iets kunt ophalen"></div>
       <p class="muted gp-kaart-note">
-        <span class="gp-legenda"><span class="partner-marker-dot gp-legenda-aanbod" aria-hidden="true"></span> Aanbod van leden</span>
-        <span class="gp-legenda"><span class="partner-marker-dot--deelplek" aria-hidden="true"></span> Vaste deelplek</span>
+        <span class="gp-legenda"><span class="gp-legenda-teken gp-legenda-teken--aanbod" aria-hidden="true"></span> Aanbod van leden (rondje)</span>
+        <span class="gp-legenda"><span class="gp-legenda-teken gp-legenda-teken--deelplek" aria-hidden="true"></span> Vaste deelplek (ruit)</span>
+        <span class="gp-legenda"><span class="gp-legenda-teken gp-legenda-teken--midden" aria-hidden="true"></span> Midden van {{ $stad['naam'] }} (ring)</span>
         <br>De kaart toont ook vaste deelplekken, dus je kunt markers zien als er nog geen aanbod is. Plekken zijn bij benadering, binnen ongeveer {{ (int) $stad['straal_km'] }} km van het centrum · © OpenStreetMap.
       </p>
     </div>
   </div>
+
+  @if(!empty($asielBlok))
+    <section class="gp-asiel" aria-labelledby="asiel-titel">
+      <h2 id="asiel-titel">Plantenasiel {{ $stad['naam'] }}</h2>
+      @if(count($asielBlok['in_stad']) > 0)
+        <p>In {{ $stad['naam'] }} staat een plantenasiel waar je planten kunt brengen of ophalen. Kijk vóór je gaat op de website van de plek of ze open zijn.</p>
+        <ul class="gp-asiel__lijst">
+          @foreach($asielBlok['in_stad'] as $asiel)
+            <li>
+              <strong>{{ $asiel['naam'] }}</strong>
+              @if(!empty($asiel['adres']))
+                <span class="muted"> · {{ $asiel['adres'] }}</span>
+              @endif
+              <span class="gp-asiel__links">
+                @if(!empty($asiel['organisatie_url']))
+                  <a href="{{ $asiel['organisatie_url'] }}">{{ \App\Support\BronLabel::OVER_DEZE_PLEK }}</a>
+                @endif
+                @if(!empty($asiel['bron_url']))
+                  <a href="{{ $asiel['bron_url'] }}" rel="noopener noreferrer" target="_blank">{{ \App\Support\BronLabel::WEBSITE }}</a>
+                @endif
+              </span>
+            </li>
+          @endforeach
+        </ul>
+      @else
+        <p>Een plantenasiel in {{ $stad['naam'] }} staat hier nog niet.
+          @if(!empty($asielBlok['dichtbij']))
+            @php
+              $dichtbij = $asielBlok['dichtbij'];
+              $km = (float) $dichtbij['afstand_km'];
+              $kmTekst = $km >= 10 ? (string) round($km) : str_replace('.', ',', (string) round($km, 1));
+            @endphp
+            Het dichtstbijzijnde dat ik ken is <strong>{{ $dichtbij['naam'] }}</strong>@if(!empty($dichtbij['plaats'])) in {{ $dichtbij['plaats'] }}@endif, ongeveer {{ $kmTekst }} km hemelsbreed van het centrum van {{ $stad['naam'] }}.
+          @endif
+        </p>
+        @if(!empty($asielBlok['dichtbij']))
+          <p class="gp-asiel__links">
+            @if(!empty($asielBlok['dichtbij']['organisatie_url']))
+              <a href="{{ $asielBlok['dichtbij']['organisatie_url'] }}">{{ \App\Support\BronLabel::OVER_DEZE_PLEK }}</a>
+            @endif
+            @if(!empty($asielBlok['dichtbij']['bron_url']))
+              <a href="{{ $asielBlok['dichtbij']['bron_url'] }}" rel="noopener noreferrer" target="_blank">{{ \App\Support\BronLabel::WEBSITE }}</a>
+            @endif
+          </p>
+        @endif
+        <p>Ken je er een in {{ $stad['naam'] }}? <a href="{{ route('voor-organisaties.aanmelden') }}">Meld hem aan</a>. Na controle wordt hij zichtbaar op de kaart.</p>
+      @endif
+    </section>
+  @endif
 
   <section class="gp-deelplekken" aria-labelledby="deelplekken-titel">
     <h2 id="deelplekken-titel">
@@ -101,9 +162,9 @@
                 · ongeveer {{ $plek['afstand_km'] }} km van het centrum
               @endif
             </span>
-            · <button type="button" class="zoek-regel-meer-knop" data-plek-open="{{ $stadPlekKey }}" aria-haspopup="dialog">Meer info</button>
+            · <button type="button" class="zoek-regel-meer-knop" data-plek-open="{{ $stadPlekKey }}" aria-haspopup="dialog">Over deze plek</button>
             @if(!empty($plek['bron_url']))
-              · <a href="{{ $plek['bron_url'] }}" rel="noopener noreferrer" target="_blank">{{ $plek['bron_label'] ?? 'Bron' }}</a>
+              · <a href="{{ $plek['bron_url'] }}" rel="noopener noreferrer" target="_blank">{{ \App\Support\BronLabel::WEBSITE }}</a>
             @endif
           </li>
         @endforeach

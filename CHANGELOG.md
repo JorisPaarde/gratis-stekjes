@@ -3,6 +3,45 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.18] - 2026-12-04
+
+### Added
+
+- Stadspagina's (`/gratis-planten/{stad}`): bovenaan één regel met het
+  echte aantal aanbiedingen rond de stad (zelfde straal als de kaart), of
+  een eerlijke lege staat («Nu staat er niets online rond Breda. Zet jij
+  iets neer, dan zien je buren het hier.»). De knop «Zelf iets aanbieden»
+  staat eronder.
+- Blok «Plantenasiel {stad}» op stadspagina's zonder eigen organisatieblok:
+  staat er een asiel in de stad zelf, dan met adres en links; anders staat
+  er eerlijk dat er hier nog geen is, met het dichtstbijzijnde bekende
+  asiel (hemelsbrede afstand, tot 80 km) en een link om er een aan te
+  melden. Geen blok voor Belgische steden zonder asiel.
+- `/gratis-planten`: regel «Veel gezocht» (Amsterdam, Rotterdam, Utrecht,
+  Den Haag) en de provincies staan dichtgeklapt (details/summary, werkt
+  zonder scripts; het zoekveld klapt provincies met treffers open).
+- `/deelplekken`: legenda onder de kaart (ruit = vaste deelplek, rondje =
+  tijdelijk evenement).
+
+### Changed
+
+- Twee vaste linklabels voor plekken: «Over deze plek» (infokaart op de
+  site) en «Website van de plek» (externe link). Vervangt Meer info, Meer
+  informatie, Bron en Website in lijsten, popups en de infokaart.
+- Kaart op de stadspagina: deelplekken zijn echt een ruit (was een rondje
+  door een CSS-volgorde) en hebben een andere kleur dan aanbod; legenda
+  noemt de vorm. Markers hebben een titel voor toetsenbord en
+  schermlezers.
+- `/deelplekken`: korte intro; de uitleg met bekende plekken en tips staat
+  onder de lijst.
+- Homepage: tweede «Word lid»-knop onder «Zo werkt het» weggehaald.
+- STEKchallenge: teksten op de homepage en op `/stekchallenge` doen niet
+  meer alsof de stekmaand loopt; de workshop-knop van 8 november verdwijnt
+  na die datum.
+- Fotocredit bij jostabes en kerstroos ingekort tot alleen de naam.
+- `/organisaties/plantenasiel-leiden`: tweede tijdenblok («Langskomen in
+  Leiden») weggehaald; de tijden staan al bovenaan.
+
 ## [0.90.17] - 2026-12-04
 
 ### Added

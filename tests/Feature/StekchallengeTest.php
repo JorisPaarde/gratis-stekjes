@@ -28,7 +28,7 @@ afterEach(function () {
 test('/stekchallenge geeft 200 met hero, CTAs, stektips en workshop', function () {
     $html = $this->get(route('stekchallenge'))
         ->assertOk()
-        ->assertSee('STEKchallenge: november is stekmaand', false)
+        ->assertSee('STEKchallenge: de stekmaand van Carpe Vitam', false)
         ->assertSee('Workshop volgen: 8 november in Elim', false)
         ->assertSee('https://carpevitam.net/event/stek-challenge-workshop-stekken-8-november/', false)
         ->assertSee('Workshop geven', false)

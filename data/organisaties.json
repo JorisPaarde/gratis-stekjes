@@ -513,13 +513,13 @@
       "plaats": "Elim",
       "website": "https://carpevitam.net/",
       "bron_url": "https://carpevitam.net/stekchallenge/",
-      "kort": "Voedselbos en kennisplek in Elim. Initiatiefnemer van de STEKchallenge: in november stekken en delen, met aftrapworkshop op locatie. Klimaatburgemeester Dewy Mulder.",
+      "kort": "Voedselbos en kennisplek in Elim. Initiatiefnemer van de STEKchallenge: stekken en delen in november, met een aftrapworkshop op locatie. Klimaatburgemeester Dewy Mulder.",
       "deelplek_slugs": [],
       "initiatief": {
         "slug": "stekchallenge",
-        "pagina_titel": "STEKchallenge: november is stekmaand",
+        "pagina_titel": "STEKchallenge: de stekmaand van Carpe Vitam",
         "intro_titel": "Stekken en delen, overal in Nederland",
-        "intro_tekst": "November is stekmaand. Met de STEKchallenge van Carpe Vitam kun je overal in Nederland meedoen: thuis, op school, in de buurt of op het werk. Het is gratis.\n\nDe aftrap is zondag 8 november: een stekworkshop bij Carpe Vitam in Elim. Initiatiefnemer is klimaatburgemeester Dewy Mulder.\n\nStekken registreer je via de site van Carpe Vitam. Je krijgt dan per mail een persoonlijke link om later bij te werken. In maart volgt een terugblik. Deel je stekken met #STEKchallenge.",
+        "intro_tekst": "De stekmaand van de STEKchallenge was in november. Met de STEKchallenge van Carpe Vitam kon je overal in Nederland meedoen: thuis, op school, in de buurt of op het werk. Het was gratis.\n\nDe aftrap was zondag 8 november: een stekworkshop bij Carpe Vitam in Elim. Initiatiefnemer is klimaatburgemeester Dewy Mulder.\n\nStekken registreer je via de site van Carpe Vitam. Je krijgt dan per mail een persoonlijke link om later bij te werken. In maart volgt een terugblik. Deel je stekken met #STEKchallenge.",
         "korte_naam": "STEKchallenge",
         "aanmeld_param": "stekchallenge",
         "aanmeld_label": "Ik doe mee aan de STEKchallenge",
@@ -529,8 +529,8 @@
         "acties_leeg_tekst": "Er staan nu geen STEKchallenge-acties gepland op deze agenda. Zodra er iets bij komt, zie je het hier.",
         "leden_titel": "Voor wie meedoet",
         "leden_intro": "Wil je Gratis planten noemen bij een stekmiddag of in je nieuwsbrief? Gebruik dit gerust. Poster en flyer kun je hieronder downloaden.",
-        "kopieertekst": "November is stekmaand: doe mee met de STEKchallenge. Stek thuis, op school, in de buurt of op het werk en deel met #STEKchallenge. Meer op gratisplanten.nl/stekchallenge",
-        "meta_description": "November is stekmaand. Doe gratis mee met de STEKchallenge van Carpe Vitam: stekworkshop 8 november in Elim, of stek thuis, op school, in de buurt of op het werk."
+        "kopieertekst": "De stekmaand van de STEKchallenge was in november. Lees hoe het werkte en deel je stekken met #STEKchallenge. Meer op gratisplanten.nl/stekchallenge",
+        "meta_description": "De stekmaand van de STEKchallenge van Carpe Vitam was in november. Lees hoe het werkte: stekken thuis, op school, in de buurt of op het werk."
       }
     }
   ]

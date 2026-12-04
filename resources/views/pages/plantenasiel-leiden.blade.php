@@ -11,7 +11,6 @@
 @section('content')
 @php
   $intro = $initiatief?->introAlineas() ?? [];
-  $praktisch = $initiatief?->praktischAlineas() ?? [];
   $ruilen = $initiatief?->ruilenAlineas() ?? [];
   $introTitel = trim((string) ($initiatief?->intro_titel ?? ''));
 @endphp
@@ -26,13 +25,6 @@
   @foreach($intro as $alinea)
     <p>{{ $alinea }}</p>
   @endforeach
-
-  @if(count($praktisch) > 0)
-    <h2>Langskomen in Leiden</h2>
-    @foreach($praktisch as $alinea)
-      <p>{!! nl2br(e($alinea)) !!}</p>
-    @endforeach
-  @endif
 
   @if(count($ruilen) > 0)
     <h2>Planten brengen of ophalen</h2>

@@ -26,6 +26,7 @@ class GratisPlantenController extends Controller
             'metaDescription' => $metaDescription,
             'canonical' => route('gratis-planten.index'),
             'byLand' => $catalogus->groupedByLandForOverview(),
+            'veelGezocht' => $this->veelGezochteSteden($catalogus),
             'schema' => [
                 '@context' => 'https://schema.org',
                 '@type' => 'CollectionPage',
@@ -74,18 +75,7 @@ class GratisPlantenController extends Controller
         $deelplekken = $stadAanbod->deelplekkenWithin($city);
         // Alleen plantenasiels mét plaatsnaam die bij deze stad hoort (geen
         // buurgemeente binnen de straal — anders verzinnen we een asiel "in" de stad).
-        $stadNaamNorm = mb_strtolower((string) $city['naam'], 'UTF-8');
-        $plantenasiels = array_values(array_filter(
-            $deelplekken,
-            static function (array $p) use ($stadNaamNorm): bool {
-                if (($p['type'] ?? '') !== 'plantenasiel') {
-                    return false;
-                }
-                $plaats = mb_strtolower(trim((string) ($p['plaats'] ?? '')), 'UTF-8');
-
-                return $plaats !== '' && $plaats === $stadNaamNorm;
-            }
-        ));
+        $plantenasiels = $stadAanbod->plantenasielsInStad($city, $deelplekken);
         $nearby = $catalogus->nearby($city);
         $indexable = $catalogus->isIndexable($city);
         $inLanguage = $isBe ? 'nl-BE' : 'nl';
@@ -102,6 +92,10 @@ class GratisPlantenController extends Controller
                 'intro' => $relatedConfig['intro'],
             ];
         }
+
+        $asielBlok = $relatedOrganisatie === null
+            ? $this->asielBlok($city, $plantenasiels, $isBe, $stadAanbod, $organisaties)
+            : null;
 
         $faqEntities = array_map(static function (array $item): array {
             $text = (string) $item['antwoord'];
@@ -126,6 +120,8 @@ class GratisPlantenController extends Controller
             'robots' => $indexable ? null : 'noindex, follow',
             'stad' => $city,
             'aanbod' => $aanbod,
+            'aanbodAantal' => count($aanbod),
+            'asielBlok' => $asielBlok,
             'toonAanbod' => $toonAanbod,
             'deelplekken' => $deelplekken,
             'plantenasiels' => $plantenasiels,
@@ -155,5 +151,90 @@ class GratisPlantenController extends Controller
                 ],
             ],
         ]);
+    }
+
+    /**
+     * De stadspagina's met het meeste zoekverkeer (Search Console, nov 2026):
+     * Amsterdam, Rotterdam, Utrecht en Den Haag. Alleen steden die bestaan.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function veelGezochteSteden(StadCatalogus $catalogus): array
+    {
+        $steden = [];
+        foreach (['amsterdam', 'rotterdam', 'utrecht', 'den-haag'] as $slug) {
+            $stad = $catalogus->find($slug);
+            if ($stad !== null) {
+                $steden[] = $stad;
+            }
+        }
+
+        return $steden;
+    }
+
+    /**
+     * Blok «plantenasiel {stad}» voor steden zonder eigen organisatiepagina in
+     * de SEO-config. Alleen bestaande deelplek- en organisatiedata:
+     * - asiel(s) in de stad zelf: tonen met adres en links;
+     * - geen asiel: eerlijk zeggen dat er hier nog geen staat, het
+     *   dichtstbijzijnde bekende asiel noemen (met afstand) en vragen of de
+     *   bezoeker er een kent. Voor België laten we dit weg, tenzij er in de
+     *   stad zelf een asiel staat.
+     *
+     * @param  array<string, mixed>  $city
+     * @param  list<array<string, mixed>>  $plantenasiels  asiels in de stad zelf
+     * @return array{in_stad: list<array<string, mixed>>, dichtbij: array<string, mixed>|null}|null
+     */
+    private function asielBlok(
+        array $city,
+        array $plantenasiels,
+        bool $isBe,
+        StadAanbod $stadAanbod,
+        Organisaties $organisaties,
+    ): ?array {
+        if ($plantenasiels !== []) {
+            return [
+                'in_stad' => array_map(
+                    fn (array $p): array => $this->metOrganisatieUrl($p, $organisaties),
+                    $plantenasiels
+                ),
+                'dichtbij' => null,
+            ];
+        }
+        if ($isBe) {
+            return null;
+        }
+
+        $dichtbij = $stadAanbod->dichtstbijzijndePlantenasiel($city);
+
+        return [
+            'in_stad' => [],
+            'dichtbij' => $dichtbij !== null ? $this->metOrganisatieUrl($dichtbij, $organisaties) : null,
+        ];
+    }
+
+    /**
+     * Voegt `organisatie_url` toe als er een organisatiepagina is die deze
+     * deelplek (op slug) als zijn plek noemt.
+     *
+     * @param  array<string, mixed>  $plek
+     * @return array<string, mixed>
+     */
+    private function metOrganisatieUrl(array $plek, Organisaties $organisaties): array
+    {
+        $plek['organisatie_url'] = null;
+        $slug = (string) ($plek['slug'] ?? '');
+        if ($slug === '') {
+            return $plek;
+        }
+        foreach ($organisaties->all() as $org) {
+            $slugs = $org['deelplek_slugs'] ?? [];
+            if (is_array($slugs) && in_array($slug, array_map('strval', $slugs), true)) {
+                $plek['organisatie_url'] = route('organisaties.show', ['slug' => $org['slug']]);
+                break;
+            }
+        }
+
+        return $plek;
     }
 }
