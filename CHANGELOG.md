@@ -3,6 +3,17 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.19] - 2026-12-06
+
+### Added
+
+- Stadspagina's (`/gratis-planten/{stad}`): bij 0 aanbiedingen een hulpblok
+  «Staat er nog niets in {stad}?»; na de kaart (en optioneel plantenasiel)
+  de blokken «Zo haal je een plant op» en «Zo geef je een plant weg»;
+  FAQ aangevuld met meenemen en verzending (NL én BE). Amersfoort-FAQ en
+  Belgische zadenbib-FAQ blijven zoals ze waren (geen wederzijds-contactzin
+  op BE).
+
 ## [0.90.18] - 2026-12-04
 
 ### Added

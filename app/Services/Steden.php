@@ -218,7 +218,26 @@ final class Steden
             array_splice($faq, 1, 0, [$this->faqAmersfoortPlantenasiel($stad)]);
         }
 
-        return $faq;
+        return array_merge($faq, $this->faqOphalenAanvullingen());
+    }
+
+    /**
+     * Extra FAQ onderaan elke stadspagina (NL + BE): meenemen en verzending.
+     *
+     * @return list<array{vraag: string, antwoord: string}>
+     */
+    private function faqOphalenAanvullingen(): array
+    {
+        return [
+            [
+                'vraag' => 'Wat neem ik mee als ik iets ophaal?',
+                'antwoord' => 'Neem eventueel een tasje of potje mee. Liggen wortels bloot, houd ze dan afgedekt en vochtig, uit zon en wind.',
+            ],
+            [
+                'vraag' => 'Worden planten of zaden opgestuurd?',
+                'antwoord' => 'Nee. Je haalt alles zelf op in de buurt.',
+            ],
+        ];
     }
 
     /**
@@ -326,7 +345,9 @@ final class Steden
             ];
         }
 
-        return $faq;
+        // Geen zin over wederzijds contact in de BE-FAQ (blijft NL-only); wel de
+        // gedeelde ophaal-/verzendingvragen voor alle landen.
+        return array_merge($faq, $this->faqOphalenAanvullingen());
     }
 
     /**
