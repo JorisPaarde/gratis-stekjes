@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.27] - 2026-12-09
+
+### Changed
+
+- Productierelease van de stadspagina-hulpcontent uit 0.90.19 (#516):
+  hulpblok bij 0 aanbiedingen, «Zo haal je een plant op» en «Zo geef je een
+  plant weg», en extra FAQ over meenemen en verzending.
+
 ## [0.90.26] - 2026-12-09
 
 ### Fixed
