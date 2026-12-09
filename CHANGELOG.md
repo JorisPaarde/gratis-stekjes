@@ -3,6 +3,15 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.21] - 2026-12-09
+
+### Fixed
+
+- Spelling en grammatica in Fruitbomen enten en Onderstammen per fruitboom
+  (o.a. d/t in kop «Wat wortelt…», Engelse plakenting, het snijvlak, één of
+  meer/twee, halverwege de zomer, cambiumlagen/elkaar, naslagwerken,
+  Van Diepen, eDepot).
+
 ## [0.90.20] - 2026-12-09
 
 ### Added
