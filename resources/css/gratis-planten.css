@@ -200,10 +200,48 @@
   color: var(--leaf-deep, #163820);
 }
 
+.gp-stad-hulp,
 .gp-deelplekken,
 .gp-nearby,
 .gp-faq {
   margin-top: 2.25rem;
+}
+
+/* Hulptekst op de stadspagina (lege staat + ophalen/weggeven) */
+.gp-stad-hulp--leeg {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  max-width: 40rem;
+}
+
+.gp-stad-hulp--leeg h2,
+.gp-stad-hulp__blok h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--leaf-deep, #163820);
+}
+
+.gp-stad-hulp p {
+  margin: 0 0 .75rem;
+  max-width: 40rem;
+  line-height: 1.55;
+  color: var(--ink-soft, #3d342f);
+}
+
+.gp-stad-hulp p:last-child {
+  margin-bottom: 0;
+}
+
+.gp-stad-hulp--tips {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+
+.gp-stad-hulp__blok + .gp-stad-hulp__blok {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line, rgba(26, 18, 16, 0.12));
 }
 
 .gp-deelplek-lijst {

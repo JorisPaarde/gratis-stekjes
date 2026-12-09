@@ -61,6 +61,12 @@
           <a href="{{ route('aanbod', ['q' => $stad['naam']]) }}">Zoek verder rond {{ $stad['naam'] }}</a>
         </p>
       </div>
+      @if($aanbodAantal === 0)
+        <aside class="gp-stad-hulp gp-stad-hulp--leeg" aria-labelledby="stad-hulp-leeg-titel">
+          <h2 id="stad-hulp-leeg-titel">Staat er nog niets in {{ $stad['naam'] }}?</h2>
+          <p>Dan kun je zelf iets aanbieden, zodat buren het hier zien. Op de kaart en in de lijst hieronder staan vaste deelplekken in of bij {{ $stad['naam'] }}, als die bekend zijn. Je kunt ook verder zoeken op de <a href="{{ route('aanbod') }}">aanbodkaart</a>.</p>
+        </aside>
+      @endif
       @if(!empty($toonAanbod))
         <h2 id="aanbod-titel">Actueel aanbod</h2>
         @include('partials.aanbod-lijst', ['items' => $aanbod])
@@ -127,6 +133,19 @@
       @endif
     </section>
   @endif
+
+  <section class="gp-stad-hulp gp-stad-hulp--tips" aria-labelledby="stad-hulp-tips-titel">
+    <h2 id="stad-hulp-tips-titel" class="visually-hidden">Ophalen en weggeven</h2>
+    <div class="gp-stad-hulp__blok">
+      <h3 id="stad-hulp-ophalen-titel">Zo haal je een plant op</h3>
+      <p>Kijken wat er in {{ $stad['naam'] }} staat, kan zonder account. Voor een bericht maak je een gratis account; je e-mailadres blijft verborgen. Spreek samen een moment af en haal de plant zelf op: er wordt niets verstuurd en er wordt niets verkocht.</p>
+      <p>Neem eventueel een tasje of potje mee. Als wortels bloot liggen, houd ze afgedekt en vochtig, uit zon en wind. Spreek af op een plek die voor jou veilig voelt.</p>
+    </div>
+    <div class="gp-stad-hulp__blok">
+      <h3 id="stad-hulp-weggeven-titel">Zo geef je een plant weg</h3>
+      <p>Met hetzelfde account zet je een plant, stekje of zaden online. Je vult je postcode of plaats in. Op de kaart en bij je aanbod staat nooit je straatadres. Je aanbod blijft 60 dagen zichtbaar in zoeken en op de kaart. Je krijgt een mail om het met één klik te verlengen; in je account kan dat ook. Bied geen <a href="{{ route('invasieve-soorten') }}">invasieve soorten</a> aan.</p>
+    </div>
+  </section>
 
   <section class="gp-deelplekken" aria-labelledby="deelplekken-titel">
     <h2 id="deelplekken-titel">

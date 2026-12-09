@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.27] - 2026-12-09
+
+### Changed
+
+- Productierelease van de stadspagina-hulpcontent uit 0.90.19 (#516):
+  hulpblok bij 0 aanbiedingen, «Zo haal je een plant op» en «Zo geef je een
+  plant weg», en extra FAQ over meenemen en verzending.
+
 ## [0.90.26] - 2026-12-09
 
 ### Fixed
@@ -63,6 +71,17 @@ versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
   /vermeerderen.
 - Artikel Onderstammen per fruitboom uitgebreid met naslagtabel, eerlijke
   meidoorn-passage en sectie «Onderstammen zelf kweken».
+
+## [0.90.19] - 2026-12-06
+
+### Added
+
+- Stadspagina's (`/gratis-planten/{stad}`): bij 0 aanbiedingen een hulpblok
+  «Staat er nog niets in {stad}?»; na de kaart (en optioneel plantenasiel)
+  de blokken «Zo haal je een plant op» en «Zo geef je een plant weg»;
+  FAQ aangevuld met meenemen en verzending (NL én BE). Amersfoort-FAQ en
+  Belgische zadenbib-FAQ blijven zoals ze waren (geen wederzijds-contactzin
+  op BE).
 
 ## [0.90.18] - 2026-12-04
 

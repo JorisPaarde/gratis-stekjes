@@ -306,3 +306,121 @@ test('stadspagina: zoek in de omgeving, legenda en afstand vanaf centrum', funct
         ->assertSee('Alle deelplekken in de provincie Noord-Holland', false)
         ->assertDontSee('>Heel Noord-Holland<', false);
 });
+
+test('stadspagina toont lege-staat hulp alleen bij 0 aanbiedingen', function () {
+    $leeg = $this->get(route('gratis-planten.show', ['stad' => 'groningen']))
+        ->assertOk()
+        ->assertSee('Staat er nog niets in Groningen?', false)
+        ->assertSee('Dan kun je zelf iets aanbieden, zodat buren het hier zien.', false)
+        ->assertSee('vaste deelplekken in of bij Groningen', false)
+        ->assertSee('>aanbodkaart</a>', false)
+        ->assertSee(route('aanbod'), false)
+        ->getContent();
+    expect($leeg)->toContain('data-aanbod-aantal="0"')
+        ->and($leeg)->toContain('Zo haal je een plant op')
+        ->and($leeg)->toContain('Zo geef je een plant weg')
+        ->and($leeg)->toContain('Wat neem ik mee als ik iets ophaal?')
+        ->and($leeg)->toContain('Worden planten of zaden opgestuurd?')
+        ->and($leeg)->toContain(route('invasieve-soorten'));
+
+    $near = User::factory()->create([
+        'name' => 'Kim',
+        'locatie_label' => 'Haarlem',
+        'lat' => 52.387,
+        'lon' => 4.646,
+        'telefoon' => '',
+    ]);
+    Aanbod::query()->create([
+        'user_id' => $near->id,
+        'type' => 'uitdelen',
+        'tekst' => 'Lavendelstekjes voor de test',
+        'visible' => true,
+        'expires_at' => now()->addDays(30),
+    ]);
+
+    $metAanbod = $this->get(route('gratis-planten.show', ['stad' => 'haarlem']))
+        ->assertOk()
+        ->assertDontSee('Staat er nog niets in Haarlem?', false)
+        ->assertSee('Zo haal je een plant op', false)
+        ->assertSee('Zo geef je een plant weg', false)
+        ->getContent();
+    expect($metAanbod)->toContain('data-aanbod-aantal="1"')
+        ->and($metAanbod)->not->toContain('Staat er nog niets');
+});
+
+test('BE-stadspagina houdt zadenbib-FAQ en krijgt gedeelde ophaalvragen', function () {
+    $html = $this->get(route('gratis-planten.show', ['stad' => 'lommel']))
+        ->assertOk()
+        ->assertSee('Wat is een zadenbib?', false)
+        ->assertSee('Moet ik lid zijn van de bib?', false)
+        ->assertSee('Wat neem ik mee als ik iets ophaal?', false)
+        ->assertSee('Worden planten of zaden opgestuurd?', false)
+        ->assertDontSee('Contactgegevens zie je pas als jullie allebei ja zeggen', false)
+        ->assertSee('Zo haal je een plant op', false)
+        ->assertSee('Staat er nog niets in Lommel?', false)
+        ->getContent();
+
+    preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $matches);
+    $faq = null;
+    foreach ($matches[1] as $raw) {
+        $json = json_decode(html_entity_decode(trim($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+        if (! is_array($json)) {
+            continue;
+        }
+        if (($json['@type'] ?? '') === 'FAQPage') {
+            $faq = $json;
+            break;
+        }
+        foreach ($json['@graph'] ?? [] as $node) {
+            if (($node['@type'] ?? '') === 'FAQPage') {
+                $faq = $node;
+                break 2;
+            }
+        }
+    }
+    expect($faq)->toBeArray();
+    $names = array_map(static fn (array $q) => $q['name'] ?? '', $faq['mainEntity'] ?? []);
+    expect($names)->toContain('Wat is een zadenbib?')
+        ->and($names)->toContain('Wat neem ik mee als ik iets ophaal?')
+        ->and($names)->toContain('Worden planten of zaden opgestuurd?')
+        ->and($names)->not->toContain('Hoe bied ik zelf iets aan?'); // Lommel heeft lid/max-vragen i.p.v. die NL-vraag
+});
+
+test('NL-stadspagina FAQPage-schema bevat ophaalvragen en Amersfoort-uitzondering', function () {
+    $html = $this->get(route('gratis-planten.show', ['stad' => 'amersfoort']))
+        ->assertOk()
+        ->assertSee('Is er een plantenasiel in Amersfoort?', false)
+        ->assertSee('Wat neem ik mee als ik iets ophaal?', false)
+        ->assertSee('Worden planten of zaden opgestuurd?', false)
+        ->getContent();
+
+    preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $matches);
+    $faq = null;
+    foreach ($matches[1] as $raw) {
+        $json = json_decode(html_entity_decode(trim($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+        if (! is_array($json)) {
+            continue;
+        }
+        if (($json['@type'] ?? '') === 'FAQPage') {
+            $faq = $json;
+            break;
+        }
+        foreach ($json['@graph'] ?? [] as $node) {
+            if (($node['@type'] ?? '') === 'FAQPage') {
+                $faq = $node;
+                break 2;
+            }
+        }
+    }
+    expect($faq)->toBeArray();
+    $names = array_column($faq['mainEntity'] ?? [], 'name');
+    expect($names)->toContain('Is er een plantenasiel in Amersfoort?')
+        ->and($names)->toContain('Wat neem ik mee als ik iets ophaal?')
+        ->and($names)->toContain('Worden planten of zaden opgestuurd?')
+        ->and($names)->toContain('Hoe bied ik zelf iets aan?');
+    foreach ($faq['mainEntity'] as $q) {
+        expect($q['@type'] ?? null)->toBe('Question');
+        expect($q['acceptedAnswer']['@type'] ?? null)->toBe('Answer');
+        expect($q['acceptedAnswer']['text'] ?? '')->not->toBe('');
+    }
+});
