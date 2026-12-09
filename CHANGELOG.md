@@ -16,6 +16,7 @@ versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
   als korte lijst.
 - Redactionele noot over «aanschuinen» verwijderd uit de zoogenten-sectie.
 - Ronde 2: Engelse plakenting (standaard, beste keuze voor beginners) staat nu vóór plakenten; kaarten op mobiel compacter (label naast waarde); onderstam «per fruit in detail» en bronnen inklapbaar op mobiel; losse nazorg-regel samengevoegd.
+- Ronde 3: labelkolom in de mobiele kaarten breder (geen afgebroken «ONDERSTAMMEN»); in «Voordat je gaat enten» zijn «Drie woorden» en «Enthout knippen» inklapbaar op mobiel.
 
 ## [0.90.27] - 2026-12-09
 

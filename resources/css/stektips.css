@@ -789,8 +789,8 @@
   .kb-tabel--kaarten tr { display: block; padding: .8rem 1rem; background: #fff; border: 1px solid var(--line, rgba(26,18,16,.15)); border-radius: 1rem; }
   .kb-tabel--kaarten th[scope="row"] { display: block; width: auto; min-width: 0; padding: 0 0 .4rem; border: 0; font-size: 1.15rem; color: var(--forest-deep, #163820); }
   .kb-tabel--kaarten th[scope="row"] a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-  .kb-tabel--kaarten td { display: grid; grid-template-columns: 6.2rem 1fr; column-gap: .7rem; align-items: baseline; padding: .25rem 0; border: 0; }
-  .kb-tabel--kaarten td::before { content: attr(data-label); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #5b5550); }
+  .kb-tabel--kaarten td { display: grid; grid-template-columns: 7.6rem 1fr; column-gap: .6rem; align-items: baseline; padding: .25rem 0; border: 0; }
+  .kb-tabel--kaarten td::before { content: attr(data-label); font-size: .75rem; overflow-wrap: normal; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #5b5550); }
   .kb-tabel--kaarten tr { padding: .7rem .9rem; }
   .kb-tabel--kaarten td.kb-cel-leeg { display: none; }
 }

@@ -192,11 +192,11 @@
       "tekst": "Voordat je gaat enten"
     },
     {
-      "type": "h3",
-      "tekst": "Drie woorden om te kennen"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Drie woorden om te kennen",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "Onderstam: de plant met wortels, onderaan.",
         "Enthout of ent (griffel): een eenjarig takje van het ras dat je wilt, meestal met 2–3 knoppen (ogen).",
@@ -204,11 +204,11 @@
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Enthout knippen en bewaren"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Enthout knippen en bewaren",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "Knip in december–januari rechte, eenjarige takken met bladknoppen (geen dikke bloemknoppen).",
         "Dikte: ongeveer als een potlood. Bronnen noemen ongeveer 6–15 mm. Ongeveer even dik als de onderstam is ideaal.",
