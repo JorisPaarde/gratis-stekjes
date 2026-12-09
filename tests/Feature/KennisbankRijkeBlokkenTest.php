@@ -63,26 +63,31 @@ test('stekken- en snoeien-artikelen hebben echte foto\'s, geen ytimg, en bestaan
     }
 });
 
-test('fruitbomen-enten toont tabel, tekening-placeholders, FAQ en FAQPage-schema', function () {
+test('fruitbomen-enten toont tabel, stapillustraties, FAQ en FAQPage-schema', function () {
     $html = $this->get(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))->assertOk()->getContent();
 
     expect($html)->toContain('kb-tabel')
-        ->and($html)->toContain('kb-tekening')
-        ->and($html)->toContain('data-tekening="engelse-plakent"')
-        ->and($html)->toContain('Tekening volgt')
+        ->and($html)->toContain('kb-stappen--met-tekening')
+        ->and($html)->toContain('/assets/images/enten/stappen/plakenten-1.svg')
+        ->and($html)->toContain('/assets/images/enten/stappen/engelse-4.svg')
+        ->and($html)->toContain('/assets/images/enten/stappen/oculeren-1.svg')
         ->and($html)->toContain('id="veelgestelde-vragen"')
         ->and($html)->toContain('Kan ik appel op wilg enten?')
         ->and($html)->toContain('"@type":"FAQPage"')
         ->and($html)->toContain(route('stektips.artikel', ['slug' => 'onderstammen-per-fruitboom']))
-        ->and($html)->toContain(route('vermeerderen'));
+        ->and($html)->toContain(route('vermeerderen'))
+        ->and($html)->not->toContain('Tekening volgt');
+
+    expect(preg_match_all('#/assets/images/enten/stappen/[^"\']+\.svg#', $html))->toBe(42);
 });
 
-test('onderstammen-artikel toont naslagtabel en zelf kweken', function () {
+test('onderstammen-artikel toont naslagtabel, boomgrootte-illustratie en zelf kweken', function () {
     $html = $this->get(route('stektips.artikel', ['slug' => 'onderstammen-per-fruitboom']))->assertOk()->getContent();
 
     expect($html)->toContain('kb-tabel')
         ->and($html)->toContain('Onderstammen zelf kweken')
         ->and($html)->toContain('Appel op meidoorn')
+        ->and($html)->toContain('/assets/images/enten/onderstammen-boomgrootte.svg')
         ->and($html)->toContain(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))
         ->and($html)->toContain(route('vermeerderen'))
         ->and($html)->toContain('table-scroll');

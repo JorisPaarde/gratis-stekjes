@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.22] - 2026-12-09
+
+### Added
+
+- Stap-voor-stap SVG-illustraties bij elke genummerde entstap in Fruitbomen
+  enten (42 stuks, eigen werk, consistente vlakke stijl).
+- Boomgrootte-vergelijking (M9→zaailing) op Onderstammen per fruitboom.
+
 ## [0.90.21] - 2026-12-09
 
 ### Fixed

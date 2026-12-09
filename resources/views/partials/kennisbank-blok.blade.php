@@ -142,11 +142,30 @@
     @if(!empty($block['illustratie']))
       <div class="kb-stappen-illu">@include('partials.illustraties.stek', ['naam' => $block['illustratie']])</div>
     @endif
-    <ol class="kb-stappen">
+    <ol @class(['kb-stappen', 'kb-stappen--met-tekening' => collect($block['items'] ?? [])->contains(fn ($s) => is_array($s) && (!empty($s['svg']) || !empty($s['src'])))])>
       @foreach($block['items'] ?? [] as $stap)
-        <li>
-          <p class="kb-stap-titel">{{ $stap['titel'] ?? '' }}</p>
-          <p>{{ $stap['tekst'] ?? '' }}</p>
+        @php
+          $stapSvg = is_array($stap) ? (string) ($stap['svg'] ?? $stap['src'] ?? '') : '';
+          $stapSvgOk = $stapSvg !== '' && str_starts_with($stapSvg, '/assets/') && ! str_contains($stapSvg, '..');
+          $stapAlt = is_array($stap) ? (string) ($stap['alt'] ?? $stap['titel'] ?? '') : '';
+        @endphp
+        <li @class(['kb-stap', 'kb-stap--met-tekening' => $stapSvgOk])>
+          <div class="kb-stap-tekst">
+            <p class="kb-stap-titel">{{ is_array($stap) ? ($stap['titel'] ?? '') : '' }}</p>
+            <p>{{ is_array($stap) ? ($stap['tekst'] ?? '') : '' }}</p>
+          </div>
+          @if($stapSvgOk)
+            <figure class="kb-stap-tekening">
+              <img
+                src="{{ $stapSvg }}"
+                alt="{{ $stapAlt }}"
+                width="320"
+                height="200"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+          @endif
         </li>
       @endforeach
     </ol>
