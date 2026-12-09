@@ -395,11 +395,143 @@
 .stektips-page .stektips-artikel-body > ul:not([class]),
 .stektips-page .stektips-artikel-body > ol:not([class]),
 .stektips-page .stektips-artikel-body > h2,
+.stektips-page .stektips-artikel-body > h3,
 .stektips-page .stektips-artikel-body > .kb-tip,
 .stektips-page .stektips-artikel-body > .kb-stappen,
+.stektips-page .stektips-artikel-body > .kb-tekening,
+.stektips-page .stektips-artikel-body > .kb-tabel-noot,
 .stektips-page .stektips-stappen,
 .stektips-artikel > .section-intro {
   max-width: 42rem;
+}
+
+/* Tabellen in artikelen: scrollen op smal scherm, volle breedte op desktop. */
+.stektips-page .stektips-artikel-body > .table-scroll {
+  max-width: 100%;
+}
+.kb-tabel {
+  min-width: 36rem;
+}
+.kb-tabel th[scope="col"] {
+  width: auto;
+  min-width: 6.5rem;
+  white-space: nowrap;
+}
+.kb-tabel th[scope="row"] {
+  width: auto;
+  min-width: 7rem;
+  font-weight: 700;
+  color: var(--leaf-deep, #163820);
+}
+.kb-tabel-noot {
+  font-size: .9rem;
+  color: var(--muted, #5b5550);
+  margin: -.25rem 0 1.25rem;
+}
+
+/* Tekening-placeholder: later te wisselen voor foto/src op hetzelfde figure-blok. */
+.kb-tekening {
+  margin: 1rem 0 1.5rem;
+  max-width: 42rem;
+}
+.kb-tekening img,
+.kb-tekening .kb-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.kb-tekening-placeholder {
+  display: grid;
+  gap: .55rem;
+  place-content: center;
+  min-height: 12rem;
+  padding: 1.25rem 1.1rem;
+  border-radius: 1rem;
+  border: 2px dashed rgba(31, 77, 43, .35);
+  background:
+    linear-gradient(135deg, rgba(230, 242, 225, .85), rgba(255, 247, 239, .9)),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent .55rem,
+      rgba(31, 77, 43, .04) .55rem,
+      rgba(31, 77, 43, .04) 1.1rem
+    );
+  text-align: center;
+}
+.kb-tekening-label {
+  font-weight: 700;
+  color: var(--forest-deep, #163820);
+  letter-spacing: .02em;
+}
+.kb-tekening-beschrijving {
+  max-width: 28rem;
+  margin: 0 auto;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #4a433e);
+}
+.kb-tekening figcaption {
+  margin-top: .55rem;
+  font-size: .9rem;
+  color: var(--muted, #5b5550);
+}
+.kb-tekening-vergroot {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 1rem;
+  outline-offset: 3px;
+}
+.kb-tekening-vergroot:focus-visible {
+  outline: 3px solid var(--forest, #1f4d2b);
+}
+.kb-tekening-vergroot img {
+  border-radius: 1rem;
+}
+.kb-tekening-vergroot-hint {
+  display: inline-block;
+  margin-top: .45rem;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--forest-deep, #163820);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.kb-tekening-legenda {
+  margin: .85rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .45rem;
+}
+.kb-tekening-legenda-rij {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
+  gap: .35rem .75rem;
+  align-items: baseline;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.kb-tekening-legenda dt {
+  margin: 0;
+  font-weight: 700;
+  color: var(--forest-deep, #163820);
+}
+.kb-tekening-legenda dd {
+  margin: 0;
+  color: var(--ink, #1a1210);
+}
+@media (max-width: 420px) {
+  .kb-tekening-legenda-rij {
+    grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+    font-size: .95rem;
+  }
+}
+
+.stektips-artikel .stektips-faq {
+  margin-top: 2rem;
 }
 
 /* ——— Kennisbank: rijke blokken (kaarten, stappen, kalender, video's) ——— */
@@ -454,6 +586,47 @@
 .kb-stappen li::before { content: counter(stap); position: absolute; left: .9rem; top: .85rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--forest, #1f4d2b); color: #fff; font-weight: 700; display: grid; place-items: center; }
 .kb-stappen p { margin: 0; }
 .kb-stap-titel { font-weight: 700; }
+
+/* Stap + tekening: onder elkaar op mobiel, naast elkaar vanaf tablet. */
+.kb-stappen li.kb-stap--met-tekening {
+  display: grid;
+  gap: .75rem;
+  align-items: start;
+}
+.kb-stap-tekst { min-width: 0; }
+.kb-stap-tekening {
+  margin: 0;
+  max-width: 100%;
+}
+.kb-stap-tekening img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  border-radius: .75rem;
+  background: #eef6ea;
+}
+/* Mobiel: tekening volle kaartbreedte onder de tekst (niet ingesprongen bij nummer). */
+@media (max-width: 759px) {
+  .kb-stappen li.kb-stap--met-tekening .kb-stap-tekening {
+    margin-left: -2.4rem;
+    width: calc(100% + 2.4rem);
+    max-width: none;
+  }
+  .kb-stappen li.kb-stap--met-tekening .kb-stap-tekening img {
+    max-width: none;
+  }
+}
+@media (min-width: 760px) {
+  .kb-stappen li.kb-stap--met-tekening {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+    gap: 1rem;
+  }
+  .kb-stap-tekening img { max-width: none; }
+}
+.stektips-page .stektips-artikel-body > .kb-stappen--met-tekening {
+  max-width: 64rem;
+}
 
 .kb-vergelijk { display: grid; gap: .9rem; margin: 1rem 0 1.5rem; }
 @media (min-width: 640px) { .kb-vergelijk { grid-template-columns: 1fr 1fr; } }

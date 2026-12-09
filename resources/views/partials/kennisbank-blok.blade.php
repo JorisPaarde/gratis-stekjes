@@ -9,6 +9,10 @@
     <h2 id="{{ \Illuminate\Support\Str::slug($block['tekst'] ?? '') }}">{{ $block['tekst'] ?? '' }}</h2>
     @break
 
+  @case('h3')
+    <h3 id="{{ \Illuminate\Support\Str::slug($block['tekst'] ?? '') }}">{{ $block['tekst'] ?? '' }}</h3>
+    @break
+
   @case('p')
     {{-- [[slug|tekst]] wordt een link naar dat artikel; [[@stektips|tekst]] naar het overzicht per plant. --}}
     @if(!empty($block['foto']))
@@ -138,11 +142,30 @@
     @if(!empty($block['illustratie']))
       <div class="kb-stappen-illu">@include('partials.illustraties.stek', ['naam' => $block['illustratie']])</div>
     @endif
-    <ol class="kb-stappen">
+    <ol @class(['kb-stappen', 'kb-stappen--met-tekening' => collect($block['items'] ?? [])->contains(fn ($s) => is_array($s) && (!empty($s['svg']) || !empty($s['src'])))])>
       @foreach($block['items'] ?? [] as $stap)
-        <li>
-          <p class="kb-stap-titel">{{ $stap['titel'] ?? '' }}</p>
-          <p>{{ $stap['tekst'] ?? '' }}</p>
+        @php
+          $stapSvg = is_array($stap) ? (string) ($stap['svg'] ?? $stap['src'] ?? '') : '';
+          $stapSvgOk = $stapSvg !== '' && str_starts_with($stapSvg, '/assets/') && ! str_contains($stapSvg, '..');
+          $stapAlt = is_array($stap) ? (string) ($stap['alt'] ?? $stap['titel'] ?? '') : '';
+        @endphp
+        <li @class(['kb-stap', 'kb-stap--met-tekening' => $stapSvgOk])>
+          <div class="kb-stap-tekst">
+            <p class="kb-stap-titel">{{ is_array($stap) ? ($stap['titel'] ?? '') : '' }}</p>
+            <p>{{ is_array($stap) ? ($stap['tekst'] ?? '') : '' }}</p>
+          </div>
+          @if($stapSvgOk)
+            <figure class="kb-stap-tekening">
+              <img
+                src="{{ $stapSvg }}"
+                alt="{{ $stapAlt }}"
+                width="360"
+                height="240"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+          @endif
         </li>
       @endforeach
     </ol>
@@ -252,5 +275,103 @@
       @endforeach
     </div>
     <p class="kb-credits">Video’s laden pas als je op afspelen klikt. Dan maak je verbinding met YouTube (Google), zonder cookies voor advertenties (youtube-nocookie.com).</p>
+    @break
+
+  @case('tabel')
+    @php
+      $koppen = is_array($block['koppen'] ?? null) ? $block['koppen'] : [];
+      $rijen = is_array($block['rijen'] ?? null) ? $block['rijen'] : [];
+    @endphp
+    @if($koppen !== [] && $rijen !== [])
+      <div class="table-scroll" role="region" aria-label="{{ $block['aria'] ?? ($block['titel'] ?? 'Tabel') }}" tabindex="0">
+        <table class="table stektips-table kb-tabel">
+          <thead>
+            <tr>
+              @foreach($koppen as $kop)
+                <th scope="col">{{ $kop }}</th>
+              @endforeach
+            </tr>
+          </thead>
+          <tbody>
+            @foreach($rijen as $rij)
+              @if(is_array($rij))
+                <tr>
+                  @foreach($rij as $i => $cel)
+                    @if($i === 0)
+                      <th scope="row">{{ $cel }}</th>
+                    @else
+                      <td>{{ $cel }}</td>
+                    @endif
+                  @endforeach
+                </tr>
+              @endif
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+      @if(!empty($block['noot']))
+        <p class="kb-tabel-noot">{{ $block['noot'] }}</p>
+      @endif
+    @endif
+    @break
+
+  @case('tekening')
+    {{-- Placeholder tot er een echte tekening is: zet «foto» (artikel-foto-id) of «src» om te wisselen. --}}
+    @php
+      $bijschrift = (string) ($block['bijschrift'] ?? $block['alt'] ?? '');
+      $alt = (string) ($block['alt'] ?? $bijschrift);
+      $tekeningId = preg_replace('/[^a-z0-9-]+/', '', strtolower((string) ($block['id'] ?? 'tekening'))) ?: 'tekening';
+      $tekeningSrc = (!empty($block['src']) && is_string($block['src']) && str_starts_with($block['src'], '/assets/') && ! str_contains($block['src'], '..'))
+          ? (string) $block['src']
+          : '';
+      $vergroot = !empty($block['vergroot']) && $tekeningSrc !== '';
+      $legenda = is_array($block['legenda'] ?? null) ? $block['legenda'] : [];
+    @endphp
+    <figure class="kb-tekening" data-tekening="{{ $tekeningId }}">
+      @if(!empty($block['foto']))
+        <x-artikel-picture :id="$block['foto']" sizes="(max-width: 760px) 100vw, 42rem" />
+      @elseif($tekeningSrc !== '')
+        @if($vergroot)
+          <a class="kb-tekening-vergroot" href="{{ $tekeningSrc }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ $tekeningSrc }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+            <span class="kb-tekening-vergroot-hint">Bekijk groot</span>
+          </a>
+        @else
+          <img src="{{ $tekeningSrc }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+        @endif
+      @else
+        <div class="kb-tekening-placeholder" role="img" aria-label="{{ $alt !== '' ? $alt : 'Tekening volgt later' }}">
+          <span class="kb-tekening-label">Tekening volgt</span>
+          @if($alt !== '')
+            <span class="kb-tekening-beschrijving">{{ $alt }}</span>
+          @endif
+        </div>
+      @endif
+      @if($legenda !== [])
+        <dl class="kb-tekening-legenda">
+          @foreach($legenda as $rij)
+            @if(!is_array($rij))
+              @continue
+            @endif
+            @php
+              $legendaNaam = trim((string) ($rij['naam'] ?? ''));
+              $legendaDetail = trim((string) ($rij['detail'] ?? ''));
+            @endphp
+            @if($legendaNaam === '')
+              @continue
+            @endif
+            <div class="kb-tekening-legenda-rij">
+              <dt>{{ $legendaNaam }}</dt>
+              @if($legendaDetail !== '')
+                <dd>{{ $legendaDetail }}</dd>
+              @endif
+            </div>
+          @endforeach
+        </dl>
+      @endif
+      @if($bijschrift !== '')
+        <figcaption>{{ $bijschrift }}</figcaption>
+      @endif
+    </figure>
     @break
 @endswitch

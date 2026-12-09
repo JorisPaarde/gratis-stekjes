@@ -3,6 +3,67 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.26] - 2026-12-09
+
+### Fixed
+
+- Onderstammen-boomgrootte: leesbare legenda onder de plaat, «Bekijk groot»
+  naar de volle webp, alt-tekst met alle zeven onderstammen.
+
+## [0.90.25] - 2026-12-09
+
+### Fixed
+
+- Onderstammen-boomgrootte: bijschrift en alt beginnen bij M27 (zeer zwak).
+
+## [0.90.24] - 2026-12-09
+
+### Changed
+
+- Entstap-tekeningen en onderstammen-boomgrootte: webp i.p.v. svg; bredere
+  tekeningkolom zodat labels leesbaar blijven.
+
+## [0.90.23] - 2026-12-09
+
+### Fixed
+
+- Stap-SVG’s enten: vaste bijschriftstrook, labels met lijntje, anatomie
+  (lange schuine overlap, tong, spleet/wig, T-oculatie, chip, zoogenten) en
+  boomgrootte zonder stam door de kroon.
+
+## [0.90.22] - 2026-12-09
+
+### Added
+
+- Stap-voor-stap SVG-illustraties bij elke genummerde entstap in Fruitbomen
+  enten (42 stuks, eigen werk, consistente vlakke stijl).
+- Boomgrootte-vergelijking (M9→zaailing) op Onderstammen per fruitboom.
+
+## [0.90.21] - 2026-12-09
+
+### Fixed
+
+- Spelling en grammatica in Fruitbomen enten en Onderstammen per fruitboom
+  (o.a. d/t in kop «Wat wortelt…», Engelse plakenting, het snijvlak, één of
+  meer/twee, halverwege de zomer, cambiumlagen/elkaar, naslagwerken,
+  Van Diepen, eDepot).
+
+## [0.90.20] - 2026-12-09
+
+### Added
+
+- Kennisbank-blokken `tabel` en `tekening` (scrollbare tabel + tekening-placeholder
+  die later met `foto` of `src` te wisselen is).
+- FAQ + FAQPage-schema op kennisbankartikelen met een `faq`-veld.
+
+### Changed
+
+- Artikel Fruitbomen enten uitgebreid met enttechnieken (stappen, fouten,
+  tekening-placeholders), overzichtstabel en FAQ; links naar onderstammen en
+  /vermeerderen.
+- Artikel Onderstammen per fruitboom uitgebreid met naslagtabel, eerlijke
+  meidoorn-passage en sectie «Onderstammen zelf kweken».
+
 ## [0.90.18] - 2026-12-04
 
 ### Added

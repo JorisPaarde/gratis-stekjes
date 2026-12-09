@@ -63,6 +63,49 @@ test('stekken- en snoeien-artikelen hebben echte foto\'s, geen ytimg, en bestaan
     }
 });
 
+test('fruitbomen-enten toont tabel, stapillustraties, FAQ en FAQPage-schema', function () {
+    $html = $this->get(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))->assertOk()->getContent();
+
+    expect($html)->toContain('kb-tabel')
+        ->and($html)->toContain('kb-stappen--met-tekening')
+        ->and($html)->toContain('/assets/images/enten/stappen/plakenten-1.webp')
+        ->and($html)->toContain('/assets/images/enten/stappen/engelse-4.webp')
+        ->and($html)->toContain('/assets/images/enten/stappen/oculeren-1.webp')
+        ->and($html)->toContain('id="veelgestelde-vragen"')
+        ->and($html)->toContain('Kan ik appel op wilg enten?')
+        ->and($html)->toContain('"@type":"FAQPage"')
+        ->and($html)->toContain(route('stektips.artikel', ['slug' => 'onderstammen-per-fruitboom']))
+        ->and($html)->toContain(route('vermeerderen'))
+        ->and($html)->not->toContain('Tekening volgt');
+
+    expect(preg_match_all('#/assets/images/enten/stappen/[^"\']+\.webp#', $html))->toBe(42);
+});
+
+test('onderstammen-artikel toont naslagtabel, boomgrootte-illustratie en zelf kweken', function () {
+    $html = $this->get(route('stektips.artikel', ['slug' => 'onderstammen-per-fruitboom']))->assertOk()->getContent();
+
+    expect($html)->toContain('kb-tabel')
+        ->and($html)->toContain('Onderstammen zelf kweken')
+        ->and($html)->toContain('Appel op meidoorn')
+        ->and($html)->toContain('/assets/images/enten/onderstammen-boomgrootte.webp')
+        ->and($html)->toContain('M27 (zeer zwak) tot zaailing (sterk)')
+        ->and($html)->not->toContain('M9 (zwak) tot zaailing (sterk)')
+        ->and($html)->toContain('Zeven appelbomen naast elkaar, van klein naar groot: M27, M9, M26, M7, MM106, MM111/M25 en zaailing, als richtwaarden voor boomgrootte.')
+        ->and($html)->toContain('kb-tekening-legenda')
+        ->and($html)->toContain('kb-tekening-vergroot')
+        ->and($html)->toContain('Bekijk groot')
+        ->and($html)->toContain('zeer zwak ≈ 30%')
+        ->and($html)->toContain('sterk (maatstaf voor de %)')
+        ->and($html)->toContain(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))
+        ->and($html)->toContain(route('vermeerderen'))
+        ->and($html)->toContain('table-scroll');
+
+    expect(preg_match(
+        '#<a class="kb-tekening-vergroot" href="/assets/images/enten/onderstammen-boomgrootte\.webp"[^>]*target="_blank"#',
+        $html
+    ))->toBe(1);
+});
+
 test('CSP staat alleen youtube-nocookie als frame toe', function () {
     $csp = $this->get(route('stektips.artikel', ['slug' => 'stekken']))->headers->get('Content-Security-Policy');
     expect($csp)->toContain('frame-src https://www.youtube-nocookie.com')

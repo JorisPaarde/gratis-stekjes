@@ -79,6 +79,9 @@
   @php
     $kopjes = collect($blokken)->filter(fn ($b) => in_array($b['type'] ?? '', ['h2', 'videos'], true) && (($b['tekst'] ?? $b['titel'] ?? '') !== ''))
       ->map(fn ($b) => (string) ($b['tekst'] ?? $b['titel']))->values();
+    if (! empty($artikel['faq']) && is_array($artikel['faq'])) {
+      $kopjes = $kopjes->push('Veelgestelde vragen')->values();
+    }
   @endphp
   @if($kopjes->count() >= 3)
     <nav class="kb-inhoud" aria-label="Op deze pagina">
@@ -94,6 +97,25 @@
       @include('partials.kennisbank-blok', ['block' => $block])
     @endforeach
   </div>
+
+  @if(!empty($artikel['faq']) && is_array($artikel['faq']))
+    <section class="stektips-faq" id="veelgestelde-vragen" aria-labelledby="faq-titel">
+      <h2 id="faq-titel">Veelgestelde vragen</h2>
+      @foreach($artikel['faq'] as $f)
+        @if(is_array($f) && !empty($f['vraag']) && !empty($f['antwoord']))
+          <details class="stektips-faq-item">
+            <summary>{{ $f['vraag'] }}</summary>
+            <div class="stektips-faq-antwoord">
+              <p>{{ $f['antwoord'] }}</p>
+              @if(!empty($f['link']['pad']) && str_starts_with((string) $f['link']['pad'], '/'))
+                <p><a href="{{ url($f['link']['pad']) }}">{{ $f['link']['label'] ?? $f['link']['pad'] }}</a></p>
+              @endif
+            </div>
+          </details>
+        @endif
+      @endforeach
+    </section>
+  @endif
 
   @if($duurzamer)
     <aside class="soft-card stektips-duurzamer" role="note">
