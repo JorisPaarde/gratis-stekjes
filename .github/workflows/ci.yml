@@ -16,12 +16,12 @@ jobs:
           set -euo pipefail
           head="${{ github.head_ref }}"
           echo "PR naar master vanaf: $head"
-          # hotfix/* is toegestaan voor een gerichte prod-fix zonder de
-          # nog niet vrijgegeven staging-release mee te nemen.
+          # hotfix/* en release/* zijn toegestaan voor een gerichte prod-fix
+          # zonder de nog niet vrijgegeven staging-release mee te nemen.
           case "$head" in
-            staging|hotfix/*) ;;
+            staging|hotfix/*|release/*) ;;
             *)
-              echo "::error::PR's naar master mogen alleen vanaf branch 'staging' of 'hotfix/*'."
+              echo "::error::PR's naar master mogen alleen vanaf branch 'staging', 'hotfix/*' of 'release/*'."
               exit 1
               ;;
           esac
