@@ -68,9 +68,9 @@ test('fruitbomen-enten toont tabel, stapillustraties, FAQ en FAQPage-schema', fu
 
     expect($html)->toContain('kb-tabel')
         ->and($html)->toContain('kb-stappen--met-tekening')
-        ->and($html)->toContain('/assets/images/enten/stappen/plakenten-1.svg')
-        ->and($html)->toContain('/assets/images/enten/stappen/engelse-4.svg')
-        ->and($html)->toContain('/assets/images/enten/stappen/oculeren-1.svg')
+        ->and($html)->toContain('/assets/images/enten/stappen/plakenten-1.webp')
+        ->and($html)->toContain('/assets/images/enten/stappen/engelse-4.webp')
+        ->and($html)->toContain('/assets/images/enten/stappen/oculeren-1.webp')
         ->and($html)->toContain('id="veelgestelde-vragen"')
         ->and($html)->toContain('Kan ik appel op wilg enten?')
         ->and($html)->toContain('"@type":"FAQPage"')
@@ -78,7 +78,7 @@ test('fruitbomen-enten toont tabel, stapillustraties, FAQ en FAQPage-schema', fu
         ->and($html)->toContain(route('vermeerderen'))
         ->and($html)->not->toContain('Tekening volgt');
 
-    expect(preg_match_all('#/assets/images/enten/stappen/[^"\']+\.svg#', $html))->toBe(42);
+    expect(preg_match_all('#/assets/images/enten/stappen/[^"\']+\.webp#', $html))->toBe(42);
 });
 
 test('onderstammen-artikel toont naslagtabel, boomgrootte-illustratie en zelf kweken', function () {
@@ -87,7 +87,7 @@ test('onderstammen-artikel toont naslagtabel, boomgrootte-illustratie en zelf kw
     expect($html)->toContain('kb-tabel')
         ->and($html)->toContain('Onderstammen zelf kweken')
         ->and($html)->toContain('Appel op meidoorn')
-        ->and($html)->toContain('/assets/images/enten/onderstammen-boomgrootte.svg')
+        ->and($html)->toContain('/assets/images/enten/onderstammen-boomgrootte.webp')
         ->and($html)->toContain(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))
         ->and($html)->toContain(route('vermeerderen'))
         ->and($html)->toContain('table-scroll');
