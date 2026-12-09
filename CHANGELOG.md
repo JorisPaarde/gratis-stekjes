@@ -3,6 +3,12 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.25] - 2026-12-09
+
+### Fixed
+
+- Onderstammen-boomgrootte: bijschrift en alt beginnen bij M27 (zeer zwak).
+
 ## [0.90.24] - 2026-12-09
 
 ### Changed
