@@ -219,35 +219,39 @@
       "items": [
         {
           "titel": "Snijd het enthout schuin",
-          "tekst": "Snijd de onderkant van het enthout heel schuin af."
+          "tekst": "Snijd de onderkant van het enthout heel schuin af.",
+          "svg": "/assets/images/enten/stappen/plakenten-1.svg",
+          "alt": "Enthout met een lange schuine snede aan de onderkant; groene cambiumlijn langs het snijvlak; knoppen wijzen omhoog."
         },
         {
           "titel": "Snijd de onderstam hetzelfde",
-          "tekst": "Snijd de onderstam op 15–30 cm hoogte ook heel schuin af, in dezelfde hoek en lengte."
+          "tekst": "Snijd de onderstam op 15–30 cm hoogte ook heel schuin af, in dezelfde hoek en lengte.",
+          "svg": "/assets/images/enten/stappen/plakenten-2.svg",
+          "alt": "Onderstam met dezelfde schuine snede bovenop; groene cambiumlijn langs het snijvlak."
         },
         {
           "titel": "Leg de snijvlakken tegen elkaar",
-          "tekst": "Zorg dat de cambiumlagen elkaar raken, liefst aan twee kanten, anders aan één kant."
+          "tekst": "Zorg dat de cambiumlagen elkaar raken, liefst aan twee kanten, anders aan één kant.",
+          "svg": "/assets/images/enten/stappen/plakenten-3.svg",
+          "alt": "Ent en onderstam met snijvlakken tegen elkaar; groene cambiumlagen links en rechts raken elkaar."
         },
         {
           "titel": "Kort in op 2 of 3 ogen",
-          "tekst": "Laat twee of drie knoppen op het enthout staan."
+          "tekst": "Laat twee of drie knoppen op het enthout staan.",
+          "svg": "/assets/images/enten/stappen/plakenten-4.svg",
+          "alt": "Ent op de onderstam, ingekort tot twee of drie ogen; de afgeknipte top gestippeld."
         },
         {
           "titel": "Bind vast en dek af",
-          "tekst": "Bind stevig vast met raffia, elastiek of tape. Wikkel van onder naar boven om met rekbaar entfolie, als dakpannen, en dek open wonden af met entwas."
+          "tekst": "Bind stevig vast met raffia, elastiek of tape. Wikkel van onder naar boven om met rekbaar entfolie, als dakpannen, en dek open wonden af met entwas.",
+          "svg": "/assets/images/enten/stappen/plakenten-5.svg",
+          "alt": "Entplek omwikkeld met oranje entfolie en afgedekt met entwas; knoppen vrij."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: de sneden zijn niet even lang of niet vlak, waardoor er een kier blijft; de cambiumlagen liggen niet tegen elkaar; de ent staat ondersteboven."
-    },
-    {
-      "type": "tekening",
-      "id": "plakenten",
-      "alt": "Twee even dikke takjes met een lange schuine snede, los en aan elkaar gelegd; een dun groen lijntje (cambium) langs de rand van beide snijvlakken, op elkaar.",
-      "bijschrift": "Plakenten: twee schuine sneden tegen elkaar, cambium op cambium."
     },
     {
       "type": "h2",
@@ -262,23 +266,33 @@
       "items": [
         {
           "titel": "Lange schuine snede",
-          "tekst": "Snijd de onderkant van het enthout heel schuin af (ongeveer 5 cm snijvlak)."
+          "tekst": "Snijd de onderkant van het enthout heel schuin af (ongeveer 5 cm snijvlak).",
+          "svg": "/assets/images/enten/stappen/engelse-1.svg",
+          "alt": "Enthout met een lang schuin snijvlak van ongeveer vijf centimeter en groene cambiumlijn."
         },
         {
           "titel": "Maak een tong in de ent",
-          "tekst": "Maak in dat snijvlak, op ongeveer een derde van de punt, een inkeping van ongeveer 5 mm tot 1 cm diep."
+          "tekst": "Maak in dat snijvlak, op ongeveer een derde van de punt, een inkeping van ongeveer 5 mm tot 1 cm diep.",
+          "svg": "/assets/images/enten/stappen/engelse-2.svg",
+          "alt": "Schuin snijvlak van de ent met een tongvormige inkeping ongeveer een derde vanaf de punt."
         },
         {
           "titel": "Zelfde snede en tong in de onderstam",
-          "tekst": "Snijd de onderstam op dezelfde manier schuin af en maak ook daar een tong."
+          "tekst": "Snijd de onderstam op dezelfde manier schuin af en maak ook daar een tong.",
+          "svg": "/assets/images/enten/stappen/engelse-3.svg",
+          "alt": "Onderstam met dezelfde schuine snede en een passende tong."
         },
         {
           "titel": "Schuif de tongen in elkaar",
-          "tekst": "Leg bij ongelijke dikte de cambiumlagen aan één kant precies op elkaar."
+          "tekst": "Leg bij ongelijke dikte de cambiumlagen aan één kant precies op elkaar.",
+          "svg": "/assets/images/enten/stappen/engelse-4.svg",
+          "alt": "Ent en onderstam met in elkaar geschoven tongen in een Z-vorm; cambiumlagen raken elkaar."
         },
         {
           "titel": "Kort in, bind en dek af",
-          "tekst": "Kort het enthout in op 2–3 ogen. Bind vast als dat nodig is, wikkel om met entfolie en dek wonden af met entwas of wondbalsem."
+          "tekst": "Kort het enthout in op 2–3 ogen. Bind vast als dat nodig is, wikkel om met entfolie en dek wonden af met entwas of wondbalsem.",
+          "svg": "/assets/images/enten/stappen/engelse-5.svg",
+          "alt": "Omwikkelde Engelse plakenting met entwas op de verbinding en twee of drie ogen vrij."
         }
       ]
     },
@@ -289,12 +303,6 @@
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: de tongen zijn te ondiep of te diep; het enthout was al uitgelopen; het bindmateriaal blijft te lang zitten."
-    },
-    {
-      "type": "tekening",
-      "id": "engelse-plakent",
-      "alt": "Doorsnede van ent en onderstam met de twee in elkaar geschoven tongen, als een Z-vorm; daarnaast de omwikkelde, afgewerkte ent.",
-      "bijschrift": "Engelse plakenting: tongen schuiven in elkaar als een Z."
     },
     {
       "type": "h2",
@@ -309,23 +317,33 @@
       "items": [
         {
           "titel": "Zaag glad af",
-          "tekst": "Zaag de tak of stam glad af en maak de rand netjes met een mes."
+          "tekst": "Zaag de tak of stam glad af en maak de rand netjes met een mes.",
+          "svg": "/assets/images/enten/stappen/spleetenten-1.svg",
+          "alt": "Bovenaanzicht van een glad afgezaagde stam met groene cambiumring aan de rand."
         },
         {
           "titel": "Maak een spleet",
-          "tekst": "Splijt de onderstam met een stevig mes of entbijl. Vermijd knoesten. Houd de spleet open met een wig."
+          "tekst": "Splijt de onderstam met een stevig mes of entbijl. Vermijd knoesten. Houd de spleet open met een wig.",
+          "svg": "/assets/images/enten/stappen/spleetenten-2.svg",
+          "alt": "Afgezaagde stam met een spleet in het midden, opengehouden door een oranje wig."
         },
         {
           "titel": "Snijd wigvormige enten",
-          "tekst": "Snijd aan het enthout (met 2–4 ogen) aan twee kanten een lange wig. Maak de buitenkant van de wig iets dikker dan de binnenkant."
+          "tekst": "Snijd aan het enthout (met 2–4 ogen) aan twee kanten een lange wig. Maak de buitenkant van de wig iets dikker dan de binnenkant.",
+          "svg": "/assets/images/enten/stappen/spleetenten-3.svg",
+          "alt": "Enthout gesneden tot een wig; de buitenkant is dikker en heeft een groene cambiumlijn."
         },
         {
           "titel": "Zet de enten in de randen",
-          "tekst": "Zet in elke kant van de spleet een ent, met de dikke kant naar buiten, zodat de cambiumlagen aan de buitenkant elkaar raken."
+          "tekst": "Zet in elke kant van de spleet een ent, met de dikke kant naar buiten, zodat de cambiumlagen aan de buitenkant elkaar raken.",
+          "svg": "/assets/images/enten/stappen/spleetenten-4.svg",
+          "alt": "Twee wigvormige enten in de randen van de spleet; cambium aan de buitenkant tegen elkaar."
         },
         {
           "titel": "Klemming, wikkelen en afdichten",
-          "tekst": "Haal de wig voorzichtig weg, zodat de spleet de enten vastklemt. Wikkel om en dek alle open plekken af met entwas. Er mag geen water in de spleet komen. Laat bij een grote boom een lagere tak (voedertak) staan tot de enten goed groeien."
+          "tekst": "Haal de wig voorzichtig weg, zodat de spleet de enten vastklemt. Wikkel om en dek alle open plekken af met entwas. Er mag geen water in de spleet komen. Laat bij een grote boom een lagere tak (voedertak) staan tot de enten goed groeien.",
+          "svg": "/assets/images/enten/stappen/spleetenten-5.svg",
+          "alt": "Spleetenten afgedekt met entwas en omwikkeld; open plekken dicht."
         }
       ]
     },
@@ -336,12 +354,6 @@
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: de buitenkanten van de schors gelijk leggen in plaats van het cambium (de schors van een dikke onderstam is dikker); de spleet niet afdichten; de enten losraken door wind of vogels."
-    },
-    {
-      "type": "tekening",
-      "id": "spleetenten",
-      "alt": "Bovenaanzicht van een afgezaagde stam met een spleet en twee wigvormige enten aan de randen; pijltjes naar het cambium aan de buitenkant.",
-      "bijschrift": "Spleetenten: wigvormige enten aan de randen van de spleet."
     },
     {
       "type": "h2",
@@ -356,31 +368,33 @@
       "items": [
         {
           "titel": "Zaag de onderstam af",
-          "tekst": "Maak het vlak glad."
+          "tekst": "Maak het vlak glad.",
+          "svg": "/assets/images/enten/stappen/driehoek-1.svg",
+          "alt": "Glad afgezaagde onderstam van boven, met groene cambiumring."
         },
         {
           "titel": "Snijd een driehoek uit",
-          "tekst": "Snijd aan de zijkant van de onderstam een driehoekige wig uit de schors en het hout."
+          "tekst": "Snijd aan de zijkant van de onderstam een driehoekige wig uit de schors en het hout.",
+          "svg": "/assets/images/enten/stappen/driehoek-2.svg",
+          "alt": "Zijaanzicht van de onderstam met een driehoekige uitsparing aan de zijkant en groene snijvlakken."
         },
         {
           "titel": "Maak een passende ent",
-          "tekst": "Snijd de onderkant van de ent in een passende driehoek."
+          "tekst": "Snijd de onderkant van de ent in een passende driehoek.",
+          "svg": "/assets/images/enten/stappen/driehoek-3.svg",
+          "alt": "Dunne ent met een driehoekige punt die in de uitsparing past; cambium op beide schuine kanten."
         },
         {
           "titel": "Zet vast en dek af",
-          "tekst": "Zet de ent in de uitsparing, cambium tegen cambium. Bind vast en dek af met entwas."
+          "tekst": "Zet de ent in de uitsparing, cambium tegen cambium. Bind vast en dek af met entwas.",
+          "svg": "/assets/images/enten/stappen/driehoek-4.svg",
+          "alt": "Ent in de driehoekige uitsparing gezet, omwikkeld en met entwas afgedekt."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: de driehoek van de ent past niet precies; alleen de schorsvlakken raken elkaar, niet het cambium."
-    },
-    {
-      "type": "tekening",
-      "id": "driehoeksenten",
-      "alt": "Een dikke afgezaagde stam met een driehoekige inkeping aan de zijkant, en een dunne ent met een driehoekige punt die erin past.",
-      "bijschrift": "Driehoeksenten: ent en onderstam passen als een puzzelstukje."
     },
     {
       "type": "h2",
@@ -395,35 +409,39 @@
       "items": [
         {
           "titel": "Kies een glad stuk",
-          "tekst": "Kies een glad stuk onderaan de onderstam."
+          "tekst": "Kies een glad stuk onderaan de onderstam.",
+          "svg": "/assets/images/enten/stappen/zijenten-1.svg",
+          "alt": "Onderstam met een gemarkeerd glad stuk onderaan voor de snede."
         },
         {
           "titel": "Schuine snede in de zijkant",
-          "tekst": "Maak met een scherp mes een schuine snede naar beneden, ongeveer tot halverwege de tak."
+          "tekst": "Maak met een scherp mes een schuine snede naar beneden, ongeveer tot halverwege de tak.",
+          "svg": "/assets/images/enten/stappen/zijenten-2.svg",
+          "alt": "Schuine snede in de zijkant van de onderstam tot halverwege, met groene cambiumlijn."
         },
         {
           "titel": "Snijd de ent schuin aan",
-          "tekst": "Snijd de ent aan de onderkant schuin aan, aan één kant iets dikker."
+          "tekst": "Snijd de ent aan de onderkant schuin aan, aan één kant iets dikker.",
+          "svg": "/assets/images/enten/stappen/zijenten-3.svg",
+          "alt": "Schuin aangesneden ent; de dikkere kant heeft de groene cambiumlijn."
         },
         {
           "titel": "Schuif de ent erin",
-          "tekst": "Buig de bovenkant van de onderstam iets opzij en schuif de ent erin, met de dikkere kant langs het cambium. Laat de onderstam los: vaak klemt die de ent al vast. Wikkel eventueel voorzichtig om."
+          "tekst": "Buig de bovenkant van de onderstam iets opzij en schuif de ent erin, met de dikkere kant langs het cambium. Laat de onderstam los: vaak klemt die de ent al vast. Wikkel eventueel voorzichtig om.",
+          "svg": "/assets/images/enten/stappen/zijenten-4.svg",
+          "alt": "Ent in de zijkant van de onderstam; de top van de onderstam staat er nog op met een stippellijn voor later afknippen."
         },
         {
           "titel": "Dek af en knip later af",
-          "tekst": "Dek alles af met entwas, ook de top van de ent. Knip de onderstam pas boven de ent af als de ent begint te groeien: eerst op 12–15 cm boven de ent, later dichterbij."
+          "tekst": "Dek alles af met entwas, ook de top van de ent. Knip de onderstam pas boven de ent af als de ent begint te groeien: eerst op 12–15 cm boven de ent, later dichterbij.",
+          "svg": "/assets/images/enten/stappen/zijenten-5.svg",
+          "alt": "Entplek afgedekt met entwas; stippellijn waar de onderstam later dichter bij de ent wordt afgeknipt."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: de onderstam te vroeg boven de ent afknippen; de ent te diep of te recht insteken, zodat de cambiumlagen elkaar niet raken."
-    },
-    {
-      "type": "tekening",
-      "id": "zijenten",
-      "alt": "Een onderstam met een schuine snede in de zijkant en een schuin aangesneden ent die erin steekt; de top van de onderstam staat er nog op, met een stippellijn waar hij later wordt afgeknipt.",
-      "bijschrift": "Zijenten: ent in de zijkant; top van de onderstam knip je later weg."
     },
     {
       "type": "h2",
@@ -438,35 +456,39 @@
       "items": [
         {
           "titel": "Zaag haaks af",
-          "tekst": "Zaag de tak of stam haaks af en maak het vlak glad."
+          "tekst": "Zaag de tak of stam haaks af en maak het vlak glad.",
+          "svg": "/assets/images/enten/stappen/schorsenten-1.svg",
+          "alt": "Dikke tak haaks afgezaagd, bovenaanzicht met groene cambiumring."
         },
         {
           "titel": "Snijd de schors open",
-          "tekst": "Maak in de schors één of twee sneden naar beneden, ongeveer 5 cm lang. Wrik de schors voorzichtig los."
+          "tekst": "Maak in de schors één of twee sneden naar beneden, ongeveer 5 cm lang. Wrik de schors voorzichtig los.",
+          "svg": "/assets/images/enten/stappen/schorsenten-2.svg",
+          "alt": "Twee verticale sneden in de schors met losgewrikte schorsflappen."
         },
         {
           "titel": "Snijd de ent schuin aan",
-          "tekst": "Snijd het enthout onderaan aan één kant lang en schuin aan, tot ongeveer halverwege de dikte."
+          "tekst": "Snijd het enthout onderaan aan één kant lang en schuin aan, tot ongeveer halverwege de dikte.",
+          "svg": "/assets/images/enten/stappen/schorsenten-3.svg",
+          "alt": "Enthout aan één kant lang schuin aangesneden, met groene cambiumlijn op het snijvlak."
         },
         {
           "titel": "Schuif onder de schors",
-          "tekst": "Schuif de ent met het snijvlak naar binnen tussen schors en hout. Zet de ent eventueel vast met één of twee kleine spijkertjes."
+          "tekst": "Schuif de ent met het snijvlak naar binnen tussen schors en hout. Zet de ent eventueel vast met één of twee kleine spijkertjes.",
+          "svg": "/assets/images/enten/stappen/schorsenten-4.svg",
+          "alt": "Twee enten tussen schors en hout geschoven; snijvlak naar binnen, knoppen omhoog."
         },
         {
           "titel": "Bind en dek af",
-          "tekst": "Bind om en dek alle open plekken en de top van de ent af met entwas."
+          "tekst": "Bind om en dek alle open plekken en de top van de ent af met entwas.",
+          "svg": "/assets/images/enten/stappen/schorsenten-5.svg",
+          "alt": "Schorsenten omwikkeld en volledig afgedekt met entwas."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: te vroeg in het jaar enten, als de schors nog vastzit; de ent schuiven zonder dat het cambium goed raakt; open plekken niet afdichten."
-    },
-    {
-      "type": "tekening",
-      "id": "schorsenten",
-      "alt": "Een dikke afgezaagde stam van boven, met twee losgewerkte schorsflappen en twee schuin aangesneden enten eronder.",
-      "bijschrift": "Schorsenten: enten tussen schors en hout."
     },
     {
       "type": "h2",
@@ -485,19 +507,27 @@
       "items": [
         {
           "titel": "Maak een T-snede",
-          "tekst": "Maak in de onderstam een horizontale snede door de schors, tot op het hout. Maak vanuit het midden een tweede snede recht naar beneden: een T. Wip de schorsflappen iets op."
+          "tekst": "Maak in de onderstam een horizontale snede door de schors, tot op het hout. Maak vanuit het midden een tweede snede recht naar beneden: een T. Wip de schorsflappen iets op.",
+          "svg": "/assets/images/enten/stappen/oculeren-1.svg",
+          "alt": "Onderstam met een T-snede in de schors en licht opgewipte schorsflappen."
         },
         {
           "titel": "Snijd een schildje met één oog",
-          "tekst": "Snijd van het oculatiehout een schildje met één oog."
+          "tekst": "Snijd van het oculatiehout een schildje met één oog.",
+          "svg": "/assets/images/enten/stappen/oculeren-2.svg",
+          "alt": "Schildje met één oog en een kort bladsteeltje, naast het oculatiehout."
         },
         {
           "titel": "Schuif het schildje in",
-          "tekst": "Schuif het schildje achter de flappen naar beneden. Snijd het schildje bovenaan gelijk met de bovenste snede van de T af."
+          "tekst": "Schuif het schildje achter de flappen naar beneden. Snijd het schildje bovenaan gelijk met de bovenste snede van de T af.",
+          "svg": "/assets/images/enten/stappen/oculeren-3.svg",
+          "alt": "Schildje achter de T-flappen geschoven; oog en bladsteeltje wijzen omhoog."
         },
         {
           "titel": "Bind om, oog vrij",
-          "tekst": "Bind de plek van onder naar boven om, als dakpannen, maar laat het oog en het bladsteeltje vrij."
+          "tekst": "Bind de plek van onder naar boven om, als dakpannen, maar laat het oog en het bladsteeltje vrij.",
+          "svg": "/assets/images/enten/stappen/oculeren-4.svg",
+          "alt": "Oculatie omwikkeld met entfolie; oog en bladsteeltje blijven vrij."
         }
       ]
     },
@@ -508,12 +538,6 @@
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: het schildje is te dik of beschadigd; het oog zit ondersteboven; oculeren als de schors niet loslaat."
-    },
-    {
-      "type": "tekening",
-      "id": "oculeren",
-      "alt": "Een stammetje met een T-snede in de schors, een schildje met één oog ernaast, en het schildje ingeschoven met het bladsteeltje vrij.",
-      "bijschrift": "Oculeren: één oog achter een T-snede in de schors."
     },
     {
       "type": "h2",
@@ -528,35 +552,39 @@
       "items": [
         {
           "titel": "Maak de onderstam vrij",
-          "tekst": "Haal alle zijscheuten en bladeren van de onderste 30 cm van de onderstam."
+          "tekst": "Haal alle zijscheuten en bladeren van de onderste 30 cm van de onderstam.",
+          "svg": "/assets/images/enten/stappen/chipbudden-1.svg",
+          "alt": "Onderstam met gestippelde zijscheuten die worden weggehaald; onderste deel vrij."
         },
         {
           "titel": "Bereid het oculatiehout voor",
-          "tekst": "Zachte top eraf, bladeren eraf, bladsteeltjes laten staan."
+          "tekst": "Zachte top eraf, bladeren eraf, bladsteeltjes laten staan.",
+          "svg": "/assets/images/enten/stappen/chipbudden-2.svg",
+          "alt": "Oculatiehout zonder bladeren, met bladsteeltjes en ogen; zachte top eraf."
         },
         {
           "titel": "Snijd het stukje met oog",
-          "tekst": "Maak 2 cm onder een oog een snede van ongeveer 5 mm diep, schuin (ongeveer 30 graden). Maak ongeveer 4 cm hoger een tweede snede naar beneden tot die de eerste snede raakt. Haal het stukje met het oog eruit."
+          "tekst": "Maak 2 cm onder een oog een snede van ongeveer 5 mm diep, schuin (ongeveer 30 graden). Maak ongeveer 4 cm hoger een tweede snede naar beneden tot die de eerste snede raakt. Haal het stukje met het oog eruit.",
+          "svg": "/assets/images/enten/stappen/chipbudden-3.svg",
+          "alt": "Chip met één oog uit het oculatiehout gesneden; cambium zichtbaar op het snijvlak."
         },
         {
           "titel": "Zelfde sneden op de onderstam",
-          "tekst": "Maak op de onderstam, ongeveer 15 cm boven de grond, precies dezelfde twee sneden en haal het stukje eruit."
+          "tekst": "Maak op de onderstam, ongeveer 15 cm boven de grond, precies dezelfde twee sneden en haal het stukje eruit.",
+          "svg": "/assets/images/enten/stappen/chipbudden-4.svg",
+          "alt": "Zelfde uitsparing in de onderstam, ongeveer vijftien centimeter boven de grond."
         },
         {
           "titel": "Plaats, bind en nazorg",
-          "tekst": "Leg het stukje met het oog in de uitsparing, cambium zo precies mogelijk op elkaar. Bind strak om, oog en bladsteeltje vrij. Haal het band weg als het oog begint te zwellen. Zet een stokje bij de nieuwe scheut. Het volgende voorjaar: onderstam vlak boven het oog afknippen."
+          "tekst": "Leg het stukje met het oog in de uitsparing, cambium zo precies mogelijk op elkaar. Bind strak om, oog en bladsteeltje vrij. Haal het band weg als het oog begint te zwellen. Zet een stokje bij de nieuwe scheut. Het volgende voorjaar: onderstam vlak boven het oog afknippen.",
+          "svg": "/assets/images/enten/stappen/chipbudden-5.svg",
+          "alt": "Chip op zijn plek in de onderstam, omwikkeld; oog en bladsteeltje vrij."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: niet nauwkeurig genoeg snijden, zodat het cambium niet past. Oefen eerst op losse takjes."
-    },
-    {
-      "type": "tekening",
-      "id": "chipbudden",
-      "alt": "Twee dezelfde kleine uitsparingen, één in het oculatiehout rond een oog en één in de onderstam, en het stukje met oog op zijn plek.",
-      "bijschrift": "Chipbudden: een stukje met oog vervangt een stukje van de onderstam."
     },
     {
       "type": "h2",
@@ -571,31 +599,33 @@
       "items": [
         {
           "titel": "Zet de planten naast elkaar",
-          "tekst": "Plant of zet de onderstam naast de plant waarvan je een tak wilt gebruiken."
+          "tekst": "Plant of zet de onderstam naast de plant waarvan je een tak wilt gebruiken.",
+          "svg": "/assets/images/enten/stappen/zoogenten-1.svg",
+          "alt": "Onderstam en moederplant naast elkaar, beide met eigen wortels."
         },
         {
           "titel": "Maak twee gelijke wonden",
-          "tekst": "Snijd van beide stammen op dezelfde hoogte een even lange, platte reep schors (en een dun laagje hout) af."
+          "tekst": "Snijd van beide stammen op dezelfde hoogte een even lange, platte reep schors (en een dun laagje hout) af.",
+          "svg": "/assets/images/enten/stappen/zoogenten-2.svg",
+          "alt": "Even lange platte wonden op dezelfde hoogte aan beide stammen, met groene cambiumlaag."
         },
         {
           "titel": "Bind de wonden tegen elkaar",
-          "tekst": "Leg de twee wonden tegen elkaar, cambium tegen cambium, en bind ze stevig samen. Dek de randen af met entwas."
+          "tekst": "Leg de twee wonden tegen elkaar, cambium tegen cambium, en bind ze stevig samen. Dek de randen af met entwas.",
+          "svg": "/assets/images/enten/stappen/zoogenten-3.svg",
+          "alt": "Beide stammen tegen elkaar gebonden op de wonden; randen met entwas."
         },
         {
           "titel": "Knip los als ze vergroeid zijn",
-          "tekst": "Knip de top van de onderstam boven de entplek af en de tak van de moederplant onder de entplek door."
+          "tekst": "Knip de top van de onderstam boven de entplek af en de tak van de moederplant onder de entplek door.",
+          "svg": "/assets/images/enten/stappen/zoogenten-4.svg",
+          "alt": "Na vergroeiing: stippellijn om de onderstam erboven en de moederplant eronder af te knippen."
         }
       ]
     },
     {
       "type": "p",
       "tekst": "Veelgemaakte fouten: te vroeg losknippen; de wonden zijn niet even groot."
-    },
-    {
-      "type": "tekening",
-      "id": "zoogenten",
-      "alt": "Twee planten naast elkaar, met een omwikkelde plek in het midden waar de stammen elkaar raken; stippellijnen boven en onder de plek voor het losknippen.",
-      "bijschrift": "Zoogenten: twee planten vergroeien, daarna knip je ze los."
     },
     {
       "type": "h2",
