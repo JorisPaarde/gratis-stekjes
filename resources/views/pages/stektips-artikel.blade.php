@@ -173,15 +173,18 @@
 
   @if(!empty($artikel['bronnen']))
     <h2 class="stektips-related-title">Bronnen</h2>
-    <ul class="stektips-bronnen">
-      @foreach($artikel['bronnen'] as $bron)
-        @if(!empty($bron['url']))
-          <li>
-            <a href="{{ $bron['url'] }}" rel="noopener noreferrer" target="_blank">{{ $bron['titel'] ?? $bron['url'] }}</a>
-          </li>
-        @endif
-      @endforeach
-    </ul>
+    <details class="kb-uitklap kb-uitklap--bronnen" data-open-mobiel="0" open>
+      <summary>Toon de bronnen</summary>
+      <ul class="stektips-bronnen">
+        @foreach($artikel['bronnen'] as $bron)
+          @if(!empty($bron['url']))
+            <li>
+              <a href="{{ $bron['url'] }}" rel="noopener noreferrer" target="_blank">{{ $bron['titel'] ?? $bron['url'] }}</a>
+            </li>
+          @endif
+        @endforeach
+      </ul>
+    </details>
   @endif
 
   @if(!empty($gerelateerdeSoorten))
