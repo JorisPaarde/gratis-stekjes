@@ -3,6 +3,13 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.24] - 2026-12-09
+
+### Changed
+
+- Entstap-tekeningen en onderstammen-boomgrootte: webp i.p.v. svg; bredere
+  tekeningkolom zodat labels leesbaar blijven.
+
 ## [0.90.23] - 2026-12-09
 
 ### Fixed

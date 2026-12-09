@@ -549,20 +549,31 @@
 .kb-stap-tekening img {
   display: block;
   width: 100%;
-  max-width: 20rem;
+  max-width: 26rem;
   height: auto;
   border-radius: .75rem;
   background: #eef6ea;
 }
+/* Mobiel: tekening volle kaartbreedte onder de tekst (niet ingesprongen bij nummer). */
+@media (max-width: 759px) {
+  .kb-stappen li.kb-stap--met-tekening .kb-stap-tekening {
+    margin-left: -2.4rem;
+    width: calc(100% + 2.4rem);
+    max-width: none;
+  }
+  .kb-stappen li.kb-stap--met-tekening .kb-stap-tekening img {
+    max-width: none;
+  }
+}
 @media (min-width: 760px) {
   .kb-stappen li.kb-stap--met-tekening {
-    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
     gap: 1rem;
   }
   .kb-stap-tekening img { max-width: none; }
 }
 .stektips-page .stektips-artikel-body > .kb-stappen--met-tekening {
-  max-width: 56rem;
+  max-width: 64rem;
 }
 
 .kb-vergelijk { display: grid; gap: .9rem; margin: 1rem 0 1.5rem; }
