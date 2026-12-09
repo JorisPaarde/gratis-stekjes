@@ -535,6 +535,36 @@
 .kb-stappen p { margin: 0; }
 .kb-stap-titel { font-weight: 700; }
 
+/* Stap + tekening: onder elkaar op mobiel, naast elkaar vanaf tablet. */
+.kb-stappen li.kb-stap--met-tekening {
+  display: grid;
+  gap: .75rem;
+  align-items: start;
+}
+.kb-stap-tekst { min-width: 0; }
+.kb-stap-tekening {
+  margin: 0;
+  max-width: 100%;
+}
+.kb-stap-tekening img {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  border-radius: .75rem;
+  background: #eef6ea;
+}
+@media (min-width: 760px) {
+  .kb-stappen li.kb-stap--met-tekening {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: 1rem;
+  }
+  .kb-stap-tekening img { max-width: none; }
+}
+.stektips-page .stektips-artikel-body > .kb-stappen--met-tekening {
+  max-width: 56rem;
+}
+
 .kb-vergelijk { display: grid; gap: .9rem; margin: 1rem 0 1.5rem; }
 @media (min-width: 640px) { .kb-vergelijk { grid-template-columns: 1fr 1fr; } }
 .kb-vergelijk-kolom { background: #fff; border: 1px solid var(--line, rgba(26,18,16,.12)); border-radius: 1.1rem; padding: 1.1rem; }
