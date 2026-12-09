@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Plakenten stap 5: vastbinden met entfolie en afdekken met entwas</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="36" height="90" x="142" y="90" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="3"/><rect width="36" height="62" x="142" y="30" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="3"/><path fill="#e8833a" d="M160 49c-4-4-3-12 0-14 3 2 4 10 0 14M160 72c-4-4-3-12 0-14 3 2 4 10 0 14"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M138 95q22-7 44 0-22 7-44 0"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M138 108q22-7 44 0-22 7-44 0"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M138 121q22-7 44 0-22 7-44 0"/><ellipse cx="160" cy="88" fill="#f2c9a5" stroke="#8a5a3b" rx="10" ry="6"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Entfolie + entwas</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Van onder naar boven omwikkelen</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Plakenten stap 5: omwikkelen met overlappende banden, ent zichtbaar</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Entfolie + entwas</text>
+<polygon points="132.0,78.0 168.0,168.0 168.0,192 132.0,192" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<polygon points="132.0,54 168.0,54 168.0,168.0 132.0,78.0" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<path d="M136.0 81.0 L164.0 165.0" fill="none" stroke="#f3e2c4" stroke-width="6" stroke-linecap="round"/>
+<path d="M133.0 78.0 L167.0 168.0" fill="none" stroke="#163820" stroke-width="1.4"/>
+<path d="M134.4 57 L134.4 189" fill="none" stroke="#3d9e4a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M165.6 57 L165.6 189" fill="none" stroke="#3d9e4a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M135.0 79.0 L165.0 167.0" fill="none" stroke="#3d9e4a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M152 81.5 C147 78 148 70 152 63 C156 70 157 78 152 81.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M152 105.5 C147 102 148 94 152 87 C156 94 157 102 152 105.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<ellipse cx="150" cy="128.5" rx="27.0" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="150" cy="138.22" rx="27.0" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="150" cy="147.94" rx="27.0" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="150" cy="157.66" rx="27.0" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="150" cy="167.38" rx="27.0" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="150" cy="62" rx="11" ry="7" fill="#f2c9a5" stroke="#8a5a3b" stroke-width="1"/>
+<path d="M181.0 154 L215.0 151" fill="none" stroke="#163820" stroke-width="1.2" stroke-linecap="round"/>
+<text x="219.0" y="154" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#163820">Banden</text>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Overlappende banden van onder naar boven</text>
+</svg>

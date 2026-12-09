@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Zoogenten stap 4: na vergroeiing onderstam toppen en moederplant onderaan doorknippen</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="36" height="150" x="130" y="30" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="3"/><rect width="36" height="150" x="160" y="30" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="3"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M120 85q43-10 86 0M120 105q43-10 86 0"/><path stroke="#e8833a" stroke-dasharray="4 3" stroke-width="2" d="M130 55h36M160 145h36"/><text x="70" y="50" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Af</text><text x="210" y="150" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Af</text><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Na vergroeiing losknippen</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Onderstam boven · moederplant onder</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Zoogenten stap 4: na vergroeiing onderstam toppen en moederplant onderaan doorknippen</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Na vergroeiing losknippen</text>
+<rect x="140" y="44" width="36" height="145" rx="2.5" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<rect x="141.5" y="46" width="2.8" height="141" rx="1" fill="#3d9e4a"/>
+<rect x="171.7" y="46" width="2.8" height="141" rx="1" fill="#3d9e4a"/>
+<rect x="174" y="44" width="36" height="145" rx="2.5" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<rect x="175.5" y="46" width="2.8" height="141" rx="1" fill="#3d9e4a"/>
+<rect x="205.7" y="46" width="2.8" height="141" rx="1" fill="#3d9e4a"/>
+<ellipse cx="175" cy="101.5" rx="40" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="175" cy="113.02" rx="40" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="175" cy="124.53999999999999" rx="40" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<path d="M140 60 L176 60" stroke="#e8833a" stroke-width="2.2" stroke-dasharray="4 3"/>
+<path d="M174 165 L210 165" stroke="#e8833a" stroke-width="2.2" stroke-dasharray="4 3"/>
+<path d="M140 60 L56 55" fill="none" stroke="#163820" stroke-width="1.2" stroke-linecap="round"/>
+<text x="60" y="58" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#163820">Af</text>
+<path d="M210 165 L246 165" fill="none" stroke="#163820" stroke-width="1.2" stroke-linecap="round"/>
+<text x="250" y="168" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#163820">Af</text>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Onderstam boven de ent · moederplant eronder</text>
+</svg>

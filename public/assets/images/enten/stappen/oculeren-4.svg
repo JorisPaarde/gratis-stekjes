@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Oculeren stap 4: omwikkelen met oog en bladsteeltje vrij</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="40" height="160" x="140" y="20" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="4"/><path fill="#e8c48a" stroke="#163820" stroke-width="1.5" d="M155 75c7-3 13 7 10 25-5 2-13-2-10-25Z"/><path fill="#e8833a" d="M162 86c-4-4-3-12 0-14 3 2 4 10 0 14"/><path stroke="#1f4d2b" stroke-width="2" d="m164 80 14-12"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M136 105q24-7 48 0M136 118q24-7 48 0"/><path fill="none" stroke="#e8833a" stroke-width="3" d="M136 68q14-6 19 2"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Oog vrij houden</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Van onder naar boven omwikkelen</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Oculeren stap 4: omwikkelen met oog en bladsteeltje vrij</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Oog vrij houden</text>
+<rect x="160" y="39" width="42" height="155" rx="2.5" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<rect x="161.5" y="41" width="2.8" height="151" rx="1" fill="#3d9e4a"/>
+<rect x="197.7" y="41" width="2.8" height="151" rx="1" fill="#3d9e4a"/>
+<path d="M174 80 C186 74 196 92 190 118 C182 122 170 114 174 80Z" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<path d="M184 97.5 C179 94 180 86 184 79 C188 86 189 94 184 97.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M188 88 L208 74" stroke="#1f4d2b" stroke-width="2"/>
+<ellipse cx="181" cy="121.5" rx="28" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="181" cy="129.42000000000002" rx="28" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="181" cy="137.34" rx="28" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<path d="M156 72 Q170 64 176 78" fill="none" stroke="#e8833a" stroke-width="3.2"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Van onder naar boven omwikkelen · oog vrij</text>
+</svg>

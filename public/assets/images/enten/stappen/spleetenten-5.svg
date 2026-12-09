@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Spleetenten stap 5: wig weg, omwikkelen en volledig afdichten</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="120" height="80" x="100" y="100" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="4"/><ellipse cx="160" cy="100" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="60" ry="16"/><rect width="20" height="70" x="110" y="40" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><rect width="20" height="70" x="190" y="40" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><path fill="#e8833a" d="M120 59c-4-4-3-12 0-14 3 2 4 10 0 14M200 59c-4-4-3-12 0-14 3 2 4 10 0 14"/><ellipse cx="160" cy="100" fill="#f2c9a5" stroke="#8a5a3b" opacity=".85" rx="62" ry="18"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M100 115q60 10 120 0"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Alles luchtdicht afdekken</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Geen water in de spleet</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Spleetenten stap 5: wig weg, omwikkelen en volledig afdichten</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Klemming + was</text>
+<rect x="100" y="125" width="160" height="65" rx="5" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<ellipse cx="180" cy="125" rx="80" ry="18" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<ellipse cx="180" cy="125" rx="75" ry="15" fill="none" stroke="#3d9e4a" stroke-width="3"/>
+<ellipse cx="180" cy="125" rx="36.0" ry="7.2" fill="none" stroke="#8a5a3b" stroke-width="1"/>
+<rect x="114" y="50" width="20" height="82" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<rect x="226" y="50" width="20" height="82" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<path d="M124 70.5 C119 67 120 59 124 52 C128 59 129 67 124 70.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M236 70.5 C231 67 232 59 236 52 C240 59 241 67 236 70.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<ellipse cx="180" cy="124.5" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="133.14" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="141.78" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="125" rx="78" ry="16" fill="#f2c9a5" fill-opacity="0.9" stroke="#8a5a3b" stroke-width="1"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Alles luchtdicht · geen water in de spleet</text>
+</svg>
