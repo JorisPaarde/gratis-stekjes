@@ -3,6 +3,13 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.26] - 2026-12-09
+
+### Fixed
+
+- Onderstammen-boomgrootte: leesbare legenda onder de plaat, «Bekijk groot»
+  naar de volle webp, alt-tekst met alle zeven onderstammen.
+
 ## [0.90.25] - 2026-12-09
 
 ### Fixed

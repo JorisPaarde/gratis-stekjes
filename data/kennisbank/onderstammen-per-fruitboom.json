@@ -59,8 +59,18 @@
       "type": "tekening",
       "id": "onderstammen-boomgrootte",
       "src": "/assets/images/enten/onderstammen-boomgrootte.webp",
-      "alt": "Appelbomen naast elkaar van klein naar groot: M27 (zeer zwak) tot zaailing (sterk).",
-      "bijschrift": "Richtwaarden voor boomgrootte: M27 (zeer zwak) tot zaailing (sterk). Exacte percentages verschillen per bron."
+      "vergroot": true,
+      "alt": "Zeven appelbomen naast elkaar, van klein naar groot: M27, M9, M26, M7, MM106, MM111/M25 en zaailing, als richtwaarden voor boomgrootte.",
+      "bijschrift": "Richtwaarden voor boomgrootte: M27 (zeer zwak) tot zaailing (sterk). Exacte percentages verschillen per bron.",
+      "legenda": [
+        {"naam": "M27", "detail": "zeer zwak ≈ 30%"},
+        {"naam": "M9", "detail": "zwak ≈ 40%"},
+        {"naam": "M26", "detail": "zwak tot halfzwak ≈ 50%"},
+        {"naam": "M7", "detail": "halfsterk ≈ 60%"},
+        {"naam": "MM106", "detail": "halfsterk ≈ 70%"},
+        {"naam": "MM111/M25", "detail": "sterk tot zeer sterk"},
+        {"naam": "zaailing", "detail": "sterk (maatstaf voor de %)"}
+      ]
     },
     {
       "type": "h2",
