@@ -24,7 +24,7 @@
       'zaaien' => 'Voorzaaien, buiten zaaien en zelf zaad oogsten en bewaren.',
       'afleggen' => 'Een tak laten wortelen aan de moederplant, en marcotteren.',
       'uitlopers' => 'Aardbei, graslelie, aloë en bollen maken zelf jonge plantjes.',
-      'fruitbomen-enten' => 'Fruitbomen van een vast ras: enten en oculeren.',
+      'fruitbomen-enten' => 'Fruitbomen van een vast ras: plakenten, spleetenten, oculeren en meer.',
     ];
   @endphp
 
