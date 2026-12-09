@@ -100,7 +100,7 @@
   @case('uitklap')
     {{-- Uitklapbaar kader met korte lijst (veelgemaakte fouten, nazorg). «open» => standaard open. --}}
     @if(!empty($block['items']) && is_array($block['items']))
-      <details @class(['kb-uitklap', 'kb-uitklap--'.($block['variant'] ?? 'neutraal')]) @if(!empty($block['open'])) open @endif>
+      <details @class(['kb-uitklap', 'kb-uitklap--'.($block['variant'] ?? 'neutraal')]) @if(!empty($block['dicht_mobiel'])) data-open-mobiel="0" @endif @if(!empty($block['open'])) open @endif>
         <summary>{{ $block['titel'] ?? 'Meer' }}</summary>
         <ul>
           @foreach($block['items'] as $uitItem)

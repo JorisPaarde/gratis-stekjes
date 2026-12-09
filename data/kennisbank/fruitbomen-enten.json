@@ -99,16 +99,16 @@
       ],
       "rijen": [
         [
+          "Engelse plakenting",
+          "maart–april",
+          "ent en onderstam ongeveer even dik",
+          "standaard voor fruitbomen; beste keuze voor beginners"
+        ],
+        [
           "Plakenten (kopuleren)",
           "maart–april",
           "ent en onderstam ongeveer even dik",
           "jonge onderstammen, appel, peer"
-        ],
-        [
-          "Engelse plakenting",
-          "maart–april",
-          "ent en onderstam ongeveer even dik",
-          "standaard voor fruitbomen"
         ],
         [
           "Spleetenten",
@@ -244,84 +244,11 @@
     },
     {
       "type": "h2",
-      "tekst": "Plakenten (kopuleren)"
-    },
-    {
-      "type": "p",
-      "tekst": "Je snijdt ent en onderstam allebei heel schuin af en legt de twee snijvlakken tegen elkaar."
-    },
-    {
-      "type": "feiten",
-      "items": [
-        {
-          "label": "Wanneer",
-          "tekst": "maart–april, als de sapstroom van de onderstam op gang komt"
-        },
-        {
-          "label": "Dikte",
-          "tekst": "ent en onderstam ongeveer even dik"
-        },
-        {
-          "label": "Past bij",
-          "tekst": "fruitbomen zoals appel en peer"
-        }
-      ]
-    },
-    {
-      "type": "stappen",
-      "items": [
-        {
-          "titel": "Snijd het enthout schuin",
-          "tekst": "Snijd de onderkant van het enthout heel schuin af.",
-          "svg": "/assets/images/enten/stappen/plakenten-1.webp",
-          "alt": "Enthout met een lange schuine snede aan de onderkant; groene cambiumlijn langs het snijvlak; knoppen wijzen omhoog."
-        },
-        {
-          "titel": "Snijd de onderstam hetzelfde",
-          "tekst": "Snijd de onderstam op 15–30 cm hoogte ook heel schuin af, in dezelfde hoek en lengte.",
-          "svg": "/assets/images/enten/stappen/plakenten-2.webp",
-          "alt": "Onderstam met dezelfde schuine snede bovenop; groene cambiumlijn langs het snijvlak."
-        },
-        {
-          "titel": "Leg de snijvlakken tegen elkaar",
-          "tekst": "Zorg dat de cambiumlagen elkaar raken, liefst aan twee kanten, anders aan één kant.",
-          "svg": "/assets/images/enten/stappen/plakenten-3.webp",
-          "alt": "Ent en onderstam met snijvlakken tegen elkaar; groene cambiumlagen links en rechts raken elkaar."
-        },
-        {
-          "titel": "Kort in op 2 of 3 ogen",
-          "tekst": "Laat twee of drie knoppen op het enthout staan.",
-          "svg": "/assets/images/enten/stappen/plakenten-4.webp",
-          "alt": "Ent op de onderstam, ingekort tot twee of drie ogen; de afgeknipte top gestippeld."
-        },
-        {
-          "titel": "Bind vast en dek af",
-          "tekst": "Bind stevig vast met raffia, elastiek of tape. Wikkel van onder naar boven om met rekbaar entfolie, als dakpannen, en dek open wonden af met entwas.",
-          "svg": "/assets/images/enten/stappen/plakenten-5.webp",
-          "alt": "Entplek omwikkeld met oranje entfolie en afgedekt met entwas; knoppen vrij."
-        }
-      ],
-      "inklap": true,
-      "inklap_titel": "Stappen met tekeningen"
-    },
-    {
-      "type": "uitklap",
-      "titel": "Veelgemaakte fouten",
-      "variant": "fouten",
-      "open": true,
-      "items": [
-        "De sneden zijn niet even lang of niet vlak, waardoor er een kier blijft.",
-        "De cambiumlagen liggen niet tegen elkaar.",
-        "De ent staat ondersteboven."
-      ]
-    },
-    {
-      "type": "h2",
       "tekst": "Engelse plakenting"
     },
     {
       "type": "p",
-      "tekst": "Net als plakenten, maar met een extra inkeping («tong») in beide snijvlakken. De twee tongen schuiven in elkaar, zodat de ent vastzit terwijl je bindt en de verbinding steviger is. Dit is de meest gebruikte ent voor fruitbomen."
+      "tekst": "Je snijdt ent en onderstam schuin af en maakt in beide snijvlakken een inkeping («tong»). De twee tongen schuiven in elkaar, zodat de ent vastzit terwijl je bindt en de verbinding steviger is. Dit is de meest gebruikte ent voor fruitbomen en de beste keuze als je net begint."
     },
     {
       "type": "feiten",
@@ -398,8 +325,80 @@
         "Soms zie je dat al na 3–4 weken; wondweefsel (callus) kan ongeveer 8 weken duren.",
         "Knip scheuten op de onderstam, onder de ent, altijd weg.",
         "Snijd in het najaar of de winter het bindmateriaal weg, zodat het niet ingroeit.",
-        "Is de voorjaarsenting mislukt?",
-        "Probeer in de zomer alsnog te oculeren."
+        "Is de voorjaarsenting mislukt? Probeer in de zomer alsnog te oculeren."
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Plakenten (kopuleren)"
+    },
+    {
+      "type": "p",
+      "tekst": "De eenvoudiger variant van de Engelse plakenting, zonder tong. Je snijdt ent en onderstam allebei heel schuin af en legt de twee snijvlakken tegen elkaar."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "maart–april, als de sapstroom van de onderstam op gang komt"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "ent en onderstam ongeveer even dik"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "fruitbomen zoals appel en peer"
+        }
+      ]
+    },
+    {
+      "type": "stappen",
+      "items": [
+        {
+          "titel": "Snijd het enthout schuin",
+          "tekst": "Snijd de onderkant van het enthout heel schuin af.",
+          "svg": "/assets/images/enten/stappen/plakenten-1.webp",
+          "alt": "Enthout met een lange schuine snede aan de onderkant; groene cambiumlijn langs het snijvlak; knoppen wijzen omhoog."
+        },
+        {
+          "titel": "Snijd de onderstam hetzelfde",
+          "tekst": "Snijd de onderstam op 15–30 cm hoogte ook heel schuin af, in dezelfde hoek en lengte.",
+          "svg": "/assets/images/enten/stappen/plakenten-2.webp",
+          "alt": "Onderstam met dezelfde schuine snede bovenop; groene cambiumlijn langs het snijvlak."
+        },
+        {
+          "titel": "Leg de snijvlakken tegen elkaar",
+          "tekst": "Zorg dat de cambiumlagen elkaar raken, liefst aan twee kanten, anders aan één kant.",
+          "svg": "/assets/images/enten/stappen/plakenten-3.webp",
+          "alt": "Ent en onderstam met snijvlakken tegen elkaar; groene cambiumlagen links en rechts raken elkaar."
+        },
+        {
+          "titel": "Kort in op 2 of 3 ogen",
+          "tekst": "Laat twee of drie knoppen op het enthout staan.",
+          "svg": "/assets/images/enten/stappen/plakenten-4.webp",
+          "alt": "Ent op de onderstam, ingekort tot twee of drie ogen; de afgeknipte top gestippeld."
+        },
+        {
+          "titel": "Bind vast en dek af",
+          "tekst": "Bind stevig vast met raffia, elastiek of tape. Wikkel van onder naar boven om met rekbaar entfolie, als dakpannen, en dek open wonden af met entwas.",
+          "svg": "/assets/images/enten/stappen/plakenten-5.webp",
+          "alt": "Entplek omwikkeld met oranje entfolie en afgedekt met entwas; knoppen vrij."
+        }
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
+    },
+    {
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De sneden zijn niet even lang of niet vlak, waardoor er een kier blijft.",
+        "De cambiumlagen liggen niet tegen elkaar.",
+        "De ent staat ondersteboven."
       ]
     },
     {
