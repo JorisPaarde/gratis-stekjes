@@ -9,6 +9,10 @@
     <h2 id="{{ \Illuminate\Support\Str::slug($block['tekst'] ?? '') }}">{{ $block['tekst'] ?? '' }}</h2>
     @break
 
+  @case('h3')
+    <h3 id="{{ \Illuminate\Support\Str::slug($block['tekst'] ?? '') }}">{{ $block['tekst'] ?? '' }}</h3>
+    @break
+
   @case('p')
     {{-- [[slug|tekst]] wordt een link naar dat artikel; [[@stektips|tekst]] naar het overzicht per plant. --}}
     @if(!empty($block['foto']))
@@ -252,5 +256,69 @@
       @endforeach
     </div>
     <p class="kb-credits">Video’s laden pas als je op afspelen klikt. Dan maak je verbinding met YouTube (Google), zonder cookies voor advertenties (youtube-nocookie.com).</p>
+    @break
+
+  @case('tabel')
+    @php
+      $koppen = is_array($block['koppen'] ?? null) ? $block['koppen'] : [];
+      $rijen = is_array($block['rijen'] ?? null) ? $block['rijen'] : [];
+    @endphp
+    @if($koppen !== [] && $rijen !== [])
+      <div class="table-scroll" role="region" aria-label="{{ $block['aria'] ?? ($block['titel'] ?? 'Tabel') }}" tabindex="0">
+        <table class="table stektips-table kb-tabel">
+          <thead>
+            <tr>
+              @foreach($koppen as $kop)
+                <th scope="col">{{ $kop }}</th>
+              @endforeach
+            </tr>
+          </thead>
+          <tbody>
+            @foreach($rijen as $rij)
+              @if(is_array($rij))
+                <tr>
+                  @foreach($rij as $i => $cel)
+                    @if($i === 0)
+                      <th scope="row">{{ $cel }}</th>
+                    @else
+                      <td>{{ $cel }}</td>
+                    @endif
+                  @endforeach
+                </tr>
+              @endif
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+      @if(!empty($block['noot']))
+        <p class="kb-tabel-noot">{{ $block['noot'] }}</p>
+      @endif
+    @endif
+    @break
+
+  @case('tekening')
+    {{-- Placeholder tot er een echte tekening is: zet «foto» (artikel-foto-id) of «src» om te wisselen. --}}
+    @php
+      $bijschrift = (string) ($block['bijschrift'] ?? $block['alt'] ?? '');
+      $alt = (string) ($block['alt'] ?? $bijschrift);
+      $tekeningId = preg_replace('/[^a-z0-9-]+/', '', strtolower((string) ($block['id'] ?? 'tekening'))) ?: 'tekening';
+    @endphp
+    <figure class="kb-tekening" data-tekening="{{ $tekeningId }}">
+      @if(!empty($block['foto']))
+        <x-artikel-picture :id="$block['foto']" sizes="(max-width: 760px) 100vw, 42rem" />
+      @elseif(!empty($block['src']) && is_string($block['src']) && str_starts_with($block['src'], '/assets/'))
+        <img src="{{ $block['src'] }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+      @else
+        <div class="kb-tekening-placeholder" role="img" aria-label="{{ $alt !== '' ? $alt : 'Tekening volgt later' }}">
+          <span class="kb-tekening-label">Tekening volgt</span>
+          @if($alt !== '')
+            <span class="kb-tekening-beschrijving">{{ $alt }}</span>
+          @endif
+        </div>
+      @endif
+      @if($bijschrift !== '')
+        <figcaption>{{ $bijschrift }}</figcaption>
+      @endif
+    </figure>
     @break
 @endswitch

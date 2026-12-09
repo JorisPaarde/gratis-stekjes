@@ -3,6 +3,22 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.20] - 2026-12-09
+
+### Added
+
+- Kennisbank-blokken `tabel` en `tekening` (scrollbare tabel + tekening-placeholder
+  die later met `foto` of `src` te wisselen is).
+- FAQ + FAQPage-schema op kennisbankartikelen met een `faq`-veld.
+
+### Changed
+
+- Artikel Fruitbomen enten uitgebreid met enttechnieken (stappen, fouten,
+  tekening-placeholders), overzichtstabel en FAQ; links naar onderstammen en
+  /vermeerderen.
+- Artikel Onderstammen per fruitboom uitgebreid met naslagtabel, eerlijke
+  meidoorn-passage en sectie «Onderstammen zelf kweken».
+
 ## [0.90.19] - 2026-12-06
 
 ### Added
