@@ -193,11 +193,11 @@
       "tekst": "Per fruit in detail"
     },
     {
-      "type": "h3",
-      "tekst": "Appel"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Appel",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "M27 ≈ 30% — zeer zwak; blijvende paal.",
         "M9 ≈ 40% — zwak; blijvende paal; gevoelig voor bodemmoeheid en woelmuis; typische levensduur vaak 15–20 jaar.",
@@ -208,11 +208,11 @@
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Peer"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Peer",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "Zaailing geeft hoogstam.",
         "Kwee A ≈ 60%, Adams ≈ 55%, Kwee C ≈ 50%.",
@@ -221,11 +221,11 @@
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Pruim"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Pruim",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "Myrobalan en Brompton: sterk.",
         "St. Julien A: halfsterk.",
@@ -234,11 +234,11 @@
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Kers"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Kers",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "F12/1: sterk.",
         "Colt ≈ 80%.",
@@ -247,11 +247,11 @@
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Perzik, abrikoos en walnoot"
-    },
-    {
-      "type": "ul",
+      "type": "uitklap",
+      "titel": "Perzik, abrikoos en walnoot",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "Perzik en abrikoos: vaak St. Julien A.",
         "Walnoot: in de praktijk op een zaailing van walnoot; andere onderstammen zijn voor hobbyisten zelden beschikbaar."
