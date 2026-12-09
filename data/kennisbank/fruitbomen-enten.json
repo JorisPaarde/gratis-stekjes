@@ -53,92 +53,40 @@
   "locatie": "buiten",
   "inhoud": [
     {
-      "type": "p",
-      "tekst": "Eén plant wordt twee, tien of honderd. Bij bessen, druiven, vijgen en veel sierstruiken knip je een takje, zet je het in de grond en maakt het zelf wortels. Dat is stekken. Bij fruitbomen van een bepaald ras lukt dat meestal niet. Zie ook [[@vermeerderen|planten vermeerderen]] voor het overzicht van alle manieren."
-    },
-    {
-      "type": "p",
-      "tekst": "Uit een pit of zaad komt bijna nooit hetzelfde ras: rassen zijn niet zaadvast. Een pit van een «Elstar» geeft een andere appel. En een stek van appel of peer wortelt zelden. Zelfs als het lukt, krijg je een boom die heel sterk groeit of op eigen wortel niet goed gedijt."
-    },
-    {
-      "type": "p",
-      "tekst": "Daarom zet je bij fruitbomen een takje van het gewenste ras (het enthout of de ent, ook wel griffel) op een andere plant met wortels (de onderstam). Dat heet enten. De onderstam bepaalt hoe groot en sterk de boom wordt; de ent bepaalt welk fruit eraan komt. Welke onderstam bij welk fruit past, staat in [[onderstammen-per-fruitboom|onderstammen per fruitboom]]."
-    },
-    {
       "type": "tip",
       "titel": "Kort gezegd",
-      "tekst": "Wortelt de plant makkelijk uit een takje? Dan stekken. Wil je een fruitboom van een vast ras? Dan enten op een passende onderstam."
-    },
-    {
-      "type": "h2",
-      "tekst": "Wat wortelt goed uit stek, en wat ent je meestal?"
+      "items": [
+        "Wortelt de plant makkelijk uit een takje? Dan stekken.",
+        "Wil je een fruitboom van een vast ras? Dan enten op een passende onderstam.",
+        "Beginnen? De Engelse plakenting in maart is de meest gebruikte ent voor fruitbomen."
+      ]
     },
     {
       "type": "p",
-      "tekst": "Makkelijk te stekken als winterhoutstek: wilg, zwarte en rode bes, jostabes, druif, vijg, kweepeer, zwarte vlier, liguster, forsythia en meidoorn. Perzik en nectarine kunnen als zomerstek, maar kwekers enten of oculeren meestal. Pruim kan soms als zomerstek; op eigen wortel kan de boom uitlopers maken."
+      "tekst": "Eén plant wordt twee, tien of honderd. Bij bessen, druiven, vijgen en veel sierstruiken knip je een takje, zet je het in de grond en maakt het zelf wortels. Dat is stekken. Zie ook [[@vermeerderen|planten vermeerderen]] voor het overzicht van alle manieren."
     },
     {
       "type": "p",
-      "tekst": "Meestal geënt of geoculeerd: appel, peer, kers en morel, perzik, abrikoos, mispel en walnoot. Dat een appelstek makkelijk wortelt, wordt door de bronnen niet bevestigd. Appel blijft lastig uit stek."
-    },
-    {
-      "type": "h2",
-      "tekst": "Voordat je gaat enten"
-    },
-    {
-      "type": "h3",
-      "tekst": "Drie woorden om te kennen"
+      "tekst": "Bij fruitbomen van een bepaald ras lukt dat meestal niet:"
     },
     {
       "type": "ul",
       "items": [
-        "Onderstam: de plant met wortels, onderaan.",
-        "Enthout of ent (griffel): een eenjarig takje van het ras dat je wilt, meestal met 2–3 knoppen (ogen).",
-        "Cambium: het dunne, levende laagje net onder de schors. Hier groeien de twee delen aan elkaar. De cambiumlagen van ent en onderstam moeten elkaar raken, liefst aan beide kanten, maar één kant is genoeg."
+        "Uit een pit of zaad komt bijna nooit hetzelfde ras: rassen zijn niet zaadvast. Een pit van een «Elstar» geeft een andere appel.",
+        "Een stek van appel of peer wortelt zelden. Zelfs als het lukt, krijg je een boom die heel sterk groeit of op eigen wortel niet goed gedijt."
       ]
     },
     {
-      "type": "h3",
-      "tekst": "Enthout knippen en bewaren"
-    },
-    {
-      "type": "ul",
-      "items": [
-        "Knip in december–januari rechte, eenjarige takken met bladknoppen (geen dikke bloemknoppen).",
-        "Dikte: ongeveer als een potlood. Bronnen noemen ongeveer 6–15 mm. Ongeveer even dik als de onderstam is ideaal.",
-        "Bewaar het enthout met een etiket koud en vochtig: ingegraven of ingekuild buiten, of in een plastic zak in de koelkast.",
-        "Bij het enten moet het enthout nog in winterrust zijn, terwijl de onderstam al aan de groei mag zijn."
-      ]
-    },
-    {
-      "type": "h3",
-      "tekst": "Wat heb je nodig?"
-    },
-    {
-      "type": "ul",
-      "items": [
-        "Een scherp entmes (eenzijdig geslepen) of een scherp, schoon zakmes",
-        "Entband, raffia, rekbaar entfolie (parafilm) of enttape",
-        "Entwas of wondbalsem tegen uitdroging",
-        "Etiketten en potlood"
-      ]
-    },
-    {
-      "type": "h3",
-      "tekst": "De vier gouden regels"
-    },
-    {
-      "type": "ol",
-      "items": [
-        "Schone, scherpe sneden. Bot gereedschap kneust het weefsel.",
-        "Cambium op cambium.",
-        "Luchtdicht afdekken, zodat niets uitdroogt.",
-        "Verwante planten: liefst dezelfde soort, anders hetzelfde geslacht of dezelfde familie. Verschillende families lukken niet."
-      ]
+      "type": "p",
+      "tekst": "Daarom zet je een takje van het gewenste ras (het enthout of de ent, ook wel griffel) op een andere plant met wortels (de onderstam). Dat heet enten. De onderstam bepaalt hoe groot en sterk de boom wordt; de ent bepaalt welk fruit eraan komt. Zoek je een onderstam? Zie [[onderstammen-per-fruitboom|onderstammen per fruitboom]]."
     },
     {
       "type": "h2",
       "tekst": "Welke techniek wanneer?"
+    },
+    {
+      "type": "p",
+      "tekst": "Tik op een techniek voor de stappen met tekeningen."
     },
     {
       "type": "tabel",
@@ -204,6 +152,94 @@
           "twee planten naast elkaar",
           "lastige combinaties"
         ]
+      ],
+      "kaarten": true,
+      "ankers": [
+        "plakenten-kopuleren",
+        "engelse-plakenting",
+        "spleetenten",
+        "driehoeksenten",
+        "zijenten",
+        "schorsenten-kroonenten",
+        "oculeren-t-oculatie",
+        "chipbudden",
+        "zoogenten"
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Wat wortelt goed uit stek, en wat ent je meestal?"
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wortelt makkelijk (winterhoutstek)",
+          "tekst": "wilg, zwarte en rode bes, jostabes, druif, vijg, kweepeer, zwarte vlier, liguster, forsythia en meidoorn"
+        },
+        {
+          "label": "Kan, maar lastiger",
+          "tekst": "perzik en nectarine als zomerstek (kwekers enten of oculeren meestal); pruim soms als zomerstek, maar op eigen wortel kan de boom uitlopers maken"
+        },
+        {
+          "label": "Meestal geënt of geoculeerd",
+          "tekst": "appel, peer, kers en morel, perzik, abrikoos, mispel en walnoot. Dat een appelstek makkelijk wortelt, wordt door de bronnen niet bevestigd; appel blijft lastig uit stek"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Voordat je gaat enten"
+    },
+    {
+      "type": "h3",
+      "tekst": "Drie woorden om te kennen"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Onderstam: de plant met wortels, onderaan.",
+        "Enthout of ent (griffel): een eenjarig takje van het ras dat je wilt, meestal met 2–3 knoppen (ogen).",
+        "Cambium: het dunne, levende laagje net onder de schors. Hier groeien de twee delen aan elkaar. De cambiumlagen van ent en onderstam moeten elkaar raken, liefst aan beide kanten, maar één kant is genoeg."
+      ]
+    },
+    {
+      "type": "h3",
+      "tekst": "Enthout knippen en bewaren"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Knip in december–januari rechte, eenjarige takken met bladknoppen (geen dikke bloemknoppen).",
+        "Dikte: ongeveer als een potlood. Bronnen noemen ongeveer 6–15 mm. Ongeveer even dik als de onderstam is ideaal.",
+        "Bewaar het enthout met een etiket koud en vochtig: ingegraven of ingekuild buiten, of in een plastic zak in de koelkast.",
+        "Bij het enten moet het enthout nog in winterrust zijn, terwijl de onderstam al aan de groei mag zijn."
+      ]
+    },
+    {
+      "type": "h3",
+      "tekst": "Wat heb je nodig?"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Een scherp entmes (eenzijdig geslepen) of een scherp, schoon zakmes",
+        "Entband, raffia, rekbaar entfolie (parafilm) of enttape",
+        "Entwas of wondbalsem tegen uitdroging",
+        "Etiketten en potlood"
+      ]
+    },
+    {
+      "type": "h3",
+      "tekst": "De vier gouden regels"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Schone, scherpe sneden. Bot gereedschap kneust het weefsel.",
+        "Cambium op cambium.",
+        "Luchtdicht afdekken, zodat niets uitdroogt.",
+        "Verwante planten: liefst dezelfde soort, anders hetzelfde geslacht of dezelfde familie. Verschillende families lukken niet."
       ]
     },
     {
@@ -212,7 +248,24 @@
     },
     {
       "type": "p",
-      "tekst": "Je snijdt ent en onderstam allebei heel schuin af en legt de twee snijvlakken tegen elkaar. Doe dit in maart–april, als de sapstroom van de onderstam op gang komt. Geschikt voor fruitbomen zoals appel en peer, als ent en onderstam ongeveer even dik zijn."
+      "tekst": "Je snijdt ent en onderstam allebei heel schuin af en legt de twee snijvlakken tegen elkaar."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "maart–april, als de sapstroom van de onderstam op gang komt"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "ent en onderstam ongeveer even dik"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "fruitbomen zoals appel en peer"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -247,11 +300,20 @@
           "svg": "/assets/images/enten/stappen/plakenten-5.webp",
           "alt": "Entplek omwikkeld met oranje entfolie en afgedekt met entwas; knoppen vrij."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: de sneden zijn niet even lang of niet vlak, waardoor er een kier blijft; de cambiumlagen liggen niet tegen elkaar; de ent staat ondersteboven."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De sneden zijn niet even lang of niet vlak, waardoor er een kier blijft.",
+        "De cambiumlagen liggen niet tegen elkaar.",
+        "De ent staat ondersteboven."
+      ]
     },
     {
       "type": "h2",
@@ -259,7 +321,24 @@
     },
     {
       "type": "p",
-      "tekst": "Net als plakenten, maar met een extra inkeping («tong») in beide snijvlakken. De twee tongen schuiven in elkaar, zodat de ent vastzit terwijl je bindt en de verbinding steviger is. Doe dit in maart of begin april, op onderstammen die een jaar eerder geplant zijn. Dit is de meest gebruikte ent voor fruitbomen."
+      "tekst": "Net als plakenten, maar met een extra inkeping («tong») in beide snijvlakken. De twee tongen schuiven in elkaar, zodat de ent vastzit terwijl je bindt en de verbinding steviger is. Dit is de meest gebruikte ent voor fruitbomen."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "maart of begin april"
+        },
+        {
+          "label": "Onderstam",
+          "tekst": "een jaar eerder geplant"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "ent en onderstam ongeveer even dik"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -294,15 +373,34 @@
           "svg": "/assets/images/enten/stappen/engelse-5.webp",
           "alt": "Omwikkelde Engelse plakenting met entwas op de verbinding en twee of drie ogen vrij."
         }
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen",
+      "open_mobiel": true
+    },
+    {
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De tongen zijn te ondiep of te diep.",
+        "Het enthout was al uitgelopen.",
+        "Het bindmateriaal blijft te lang zitten."
       ]
     },
     {
-      "type": "p",
-      "tekst": "Nazorg: de ent is gelukt als de knoppen uitlopen. Soms zie je dat al na 3–4 weken; wondweefsel (callus) kan ongeveer 8 weken duren. Knip scheuten op de onderstam, onder de ent, altijd weg. Snijd in het najaar of de winter het bindmateriaal weg, zodat het niet ingroeit. Is de voorjaarsenting mislukt? Probeer in de zomer alsnog te oculeren."
-    },
-    {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: de tongen zijn te ondiep of te diep; het enthout was al uitgelopen; het bindmateriaal blijft te lang zitten."
+      "type": "uitklap",
+      "titel": "Nazorg",
+      "variant": "nazorg",
+      "items": [
+        "De ent is gelukt als de knoppen uitlopen.",
+        "Soms zie je dat al na 3–4 weken; wondweefsel (callus) kan ongeveer 8 weken duren.",
+        "Knip scheuten op de onderstam, onder de ent, altijd weg.",
+        "Snijd in het najaar of de winter het bindmateriaal weg, zodat het niet ingroeit.",
+        "Is de voorjaarsenting mislukt?",
+        "Probeer in de zomer alsnog te oculeren."
+      ]
     },
     {
       "type": "h2",
@@ -310,7 +408,24 @@
     },
     {
       "type": "p",
-      "tekst": "Je zaagt de onderstam of een dikke tak af, maakt een spleet in het vlak en zet daar één of twee wigvormige enten in. Geschikt als de onderstam veel dikker is dan het enthout, of om een bestaande boom om te zetten naar een ander ras. Timing: maart–april, net voordat of zodra de groei begint."
+      "tekst": "Je zaagt de onderstam of een dikke tak af, maakt een spleet in het vlak en zet daar één of twee wigvormige enten in."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "maart–april, net voordat of zodra de groei begint"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "onderstam veel dikker dan het enthout"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "een bestaande boom omzetten naar een ander ras"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -345,15 +460,30 @@
           "svg": "/assets/images/enten/stappen/spleetenten-5.webp",
           "alt": "Spleetenten afgedekt met entwas en omwikkeld; open plekken dicht."
         }
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
+    },
+    {
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De buitenkanten van de schors gelijk leggen in plaats van het cambium (de schors van een dikke onderstam is dikker).",
+        "De spleet niet afdichten.",
+        "De enten losraken door wind of vogels."
       ]
     },
     {
-      "type": "p",
-      "tekst": "Nazorg: zes tot acht weken nadat de enten uitlopen, snijd je het bindmateriaal aan twee kanten in, zodat het later vanzelf loslaat. Groeien beide enten? Houd dan later de sterkste over."
-    },
-    {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: de buitenkanten van de schors gelijk leggen in plaats van het cambium (de schors van een dikke onderstam is dikker); de spleet niet afdichten; de enten losraken door wind of vogels."
+      "type": "uitklap",
+      "titel": "Nazorg",
+      "variant": "nazorg",
+      "items": [
+        "Zes tot acht weken nadat de enten uitlopen, snijd je het bindmateriaal aan twee kanten in, zodat het later vanzelf loslaat.",
+        "Groeien beide enten?",
+        "Houd dan later de sterkste over."
+      ]
     },
     {
       "type": "h2",
@@ -361,7 +491,28 @@
     },
     {
       "type": "p",
-      "tekst": "Voor een dunnere ent op een dikkere onderstam. Je snijdt de ent onderaan driehoekig aan en snijdt uit de afgezaagde onderstam een passende driehoek. Zo raken de cambiumlagen elkaar op twee vlakken. Timing: maart. Genoemd voor appel, peer en abrikoos. De precieze snijhoeken verschillen per bron; dit volgt Nederlandse en Belgische naslagwerken, niet een officiële bron zoals de RHS. Niet geverifieerd bij de RHS."
+      "tekst": "Voor een dunnere ent op een dikkere onderstam. Je snijdt de ent onderaan driehoekig aan en snijdt uit de afgezaagde onderstam een passende driehoek. Zo raken de cambiumlagen elkaar op twee vlakken."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "maart"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "dunnere ent op een dikkere onderstam"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "genoemd voor appel, peer en abrikoos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "tekst": "Let op: de precieze snijhoeken verschillen per bron. Deze beschrijving volgt Nederlandse en Belgische naslagwerken, niet een officiële bron zoals de RHS (niet geverifieerd bij de RHS)."
     },
     {
       "type": "stappen",
@@ -390,11 +541,19 @@
           "svg": "/assets/images/enten/stappen/driehoek-4.webp",
           "alt": "Ent in de driehoekige uitsparing gezet, omwikkeld en met entwas afgedekt."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: de driehoek van de ent past niet precies; alleen de schorsvlakken raken elkaar, niet het cambium."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De driehoek van de ent past niet precies.",
+        "Alleen de schorsvlakken raken elkaar, niet het cambium."
+      ]
     },
     {
       "type": "h2",
@@ -402,7 +561,20 @@
     },
     {
       "type": "p",
-      "tekst": "Je zet de ent aan de zijkant van de onderstam, zonder de onderstam eerst af te zagen. In de onderstam maak je een schuine snede naar beneden; de ent snijd je heel schuin aan en schuif je erin. Handig voor onderstammen die te dik zijn voor plakenten, maar te dun voor spleet- of schorsenten (ongeveer 2,5–5 cm). Timing: in het voorjaar, als de groei begint."
+      "tekst": "Je zet de ent aan de zijkant van de onderstam, zonder de onderstam eerst af te zagen. In de onderstam maak je een schuine snede naar beneden; de ent snijd je heel schuin aan en schuif je erin."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "in het voorjaar, als de groei begint"
+        },
+        {
+          "label": "Dikte",
+          "tekst": "onderstam te dik voor plakenten, maar te dun voor spleet- of schorsenten (ongeveer 2,5–5 cm)"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -437,11 +609,19 @@
           "svg": "/assets/images/enten/stappen/zijenten-5.webp",
           "alt": "Entplek afgedekt met entwas; stippellijn waar de onderstam later dichter bij de ent wordt afgeknipt."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: de onderstam te vroeg boven de ent afknippen; de ent te diep of te recht insteken, zodat de cambiumlagen elkaar niet raken."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "De onderstam te vroeg boven de ent afknippen.",
+        "De ent te diep of te recht insteken, zodat de cambiumlagen elkaar niet raken."
+      ]
     },
     {
       "type": "h2",
@@ -449,7 +629,24 @@
     },
     {
       "type": "p",
-      "tekst": "Je zet één of meer enten tussen de schors en het hout van een afgezaagde, dikke tak of stam. Timing: april–mei, als de schors makkelijk van het hout loslaat («de schors laat los»). Het enthout moet dus langer in rust blijven dan bij plak- of spleetenten. Geschikt om een oudere fruitboom om te zetten naar een beter ras."
+      "tekst": "Je zet één of meer enten tussen de schors en het hout van een afgezaagde, dikke tak of stam."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "april–mei, als de schors makkelijk van het hout loslaat («de schors laat los»)"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "een oudere fruitboom omzetten naar een beter ras"
+        },
+        {
+          "label": "Let op",
+          "tekst": "het enthout moet langer in rust blijven dan bij plak- of spleetenten"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -484,11 +681,20 @@
           "svg": "/assets/images/enten/stappen/schorsenten-5.webp",
           "alt": "Schorsenten omwikkeld en volledig afgedekt met entwas."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: te vroeg in het jaar enten, als de schors nog vastzit; de ent schuiven zonder dat het cambium goed raakt; open plekken niet afdichten."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "Te vroeg in het jaar enten, als de schors nog vastzit.",
+        "De ent schuiven zonder dat het cambium goed raakt.",
+        "Open plekken niet afdichten."
+      ]
     },
     {
       "type": "h2",
@@ -496,11 +702,24 @@
     },
     {
       "type": "p",
-      "tekst": "Je zet geen takje, maar één knop (oog) van het ras op de onderstam. Het oog zit op een klein schildje bast. In de onderstam maak je een T-vormige snede en schuif je het schildje achter de schorsflappen. Timing: juli–augustus, als de schors van de onderstam loslaat. Bij steenfruit (kers, pruim, perzik, abrikoos) lukt oculeren vaak beter dan plakenten."
+      "tekst": "Je zet geen takje, maar één knop (oog) van het ras op de onderstam. Het oog zit op een klein schildje bast. In de onderstam maak je een T-vormige snede en schuif je het schildje achter de schorsflappen."
     },
     {
-      "type": "p",
-      "tekst": "Oculatiehout voorbereiden: knip een eenjarige tak met bladeren, vers. Knip alle bladeren af, maar laat het bladsteeltje staan (3–4 mm)."
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "juli–augustus, als de schors van de onderstam loslaat"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "steenfruit (kers, pruim, perzik, abrikoos): oculeren lukt daar vaak beter dan plakenten"
+        },
+        {
+          "label": "Oculatiehout",
+          "tekst": "verse, eenjarige tak met bladeren; knip alle bladeren af, maar laat het bladsteeltje (3–4 mm) staan"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -529,15 +748,31 @@
           "svg": "/assets/images/enten/stappen/oculeren-4.webp",
           "alt": "Oculatie omwikkeld met entfolie; oog en bladsteeltje blijven vrij."
         }
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
+    },
+    {
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "Het schildje is te dik of beschadigd.",
+        "Het oog zit ondersteboven.",
+        "Oculeren als de schors niet loslaat."
       ]
     },
     {
-      "type": "p",
-      "tekst": "Nazorg: valt het bladsteeltje na een paar weken af, dan is de oculatie gelukt. Verwijder het bindmateriaal na ongeveer anderhalve maand, zodat het niet insnoert. Het oog loopt meestal het volgende voorjaar uit. Dan snoei je de onderstam vlak boven het oog weg."
-    },
-    {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: het schildje is te dik of beschadigd; het oog zit ondersteboven; oculeren als de schors niet loslaat."
+      "type": "uitklap",
+      "titel": "Nazorg",
+      "variant": "nazorg",
+      "items": [
+        "Valt het bladsteeltje na een paar weken af, dan is de oculatie gelukt.",
+        "Verwijder het bindmateriaal na ongeveer anderhalve maand, zodat het niet insnoert.",
+        "Het oog loopt meestal het volgende voorjaar uit.",
+        "Dan snoei je de onderstam vlak boven het oog weg."
+      ]
     },
     {
       "type": "h2",
@@ -545,7 +780,24 @@
     },
     {
       "type": "p",
-      "tekst": "Een variant van oculeren. Je snijdt uit de onderstam een klein stukje schors en hout, en vervangt dat door een passend stukje enthout met één oog. Timing: van halverwege de zomer tot vroege herfst. Voordeel: het kan langer dan T-oculeren, dat alleen midden in de zomer kan als de schors loslaat. Vooral voor bomen uit de rozenfamilie: appel, peer, kers, pruim, meidoorn, lijsterbes."
+      "tekst": "Een variant van oculeren. Je snijdt uit de onderstam een klein stukje schors en hout, en vervangt dat door een passend stukje enthout met één oog."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "van halverwege de zomer tot vroege herfst"
+        },
+        {
+          "label": "Voordeel",
+          "tekst": "het kan langer dan T-oculeren, dat alleen midden in de zomer kan als de schors loslaat"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "bomen uit de rozenfamilie: appel, peer, kers, pruim, meidoorn, lijsterbes"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -580,11 +832,18 @@
           "svg": "/assets/images/enten/stappen/chipbudden-5.webp",
           "alt": "Chip op zijn plek in de onderstam, omwikkeld; oog en bladsteeltje vrij."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: niet nauwkeurig genoeg snijden, zodat het cambium niet past. Oefen eerst op losse takjes."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "Niet nauwkeurig genoeg snijden, zodat het cambium niet past. Oefen eerst op losse takjes."
+      ]
     },
     {
       "type": "h2",
@@ -592,7 +851,20 @@
     },
     {
       "type": "p",
-      "tekst": "Je zet twee planten naast elkaar die allebei nog hun eigen wortels hebben. Van beide haal je een reep schors af en je bindt de twee wonden tegen elkaar. Als ze vergroeid zijn, knip je de onderstam boven de entplek af en de ent onder de entplek door. Timing: in het groeiseizoen. Voor planten die met andere entmethoden moeilijk lukken. Ook gebruikt bij groenten zoals komkommer en tomaat. Het woord «aanschuinen» als entterm is niet teruggevonden; waarschijnlijk is zoogenten bedoeld. Niet geverifieerd."
+      "tekst": "Je zet twee planten naast elkaar die allebei nog hun eigen wortels hebben. Van beide haal je een reep schors af en je bindt de twee wonden tegen elkaar. Als ze vergroeid zijn, knip je de onderstam boven de entplek af en de ent onder de entplek door."
+    },
+    {
+      "type": "feiten",
+      "items": [
+        {
+          "label": "Wanneer",
+          "tekst": "in het groeiseizoen"
+        },
+        {
+          "label": "Past bij",
+          "tekst": "planten waarbij andere entmethoden moeilijk lukken; ook gebruikt bij groenten zoals komkommer en tomaat"
+        }
+      ]
     },
     {
       "type": "stappen",
@@ -621,11 +893,19 @@
           "svg": "/assets/images/enten/stappen/zoogenten-4.webp",
           "alt": "Na vergroeiing: stippellijn om de onderstam erboven en de moederplant eronder af te knippen."
         }
-      ]
+      ],
+      "inklap": true,
+      "inklap_titel": "Stappen met tekeningen"
     },
     {
-      "type": "p",
-      "tekst": "Veelgemaakte fouten: te vroeg losknippen; de wonden zijn niet even groot."
+      "type": "uitklap",
+      "titel": "Veelgemaakte fouten",
+      "variant": "fouten",
+      "open": true,
+      "items": [
+        "Te vroeg losknippen.",
+        "De wonden zijn niet even groot."
+      ]
     },
     {
       "type": "h2",
@@ -763,5 +1043,6 @@
   "child_slugs": [
     "onderstammen-per-fruitboom",
     "fruitboom-uit-pit-of-zaad"
-  ]
+  ],
+  "inhoud_inklap": true
 }
