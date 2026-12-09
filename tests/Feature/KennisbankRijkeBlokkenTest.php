@@ -88,6 +88,8 @@ test('onderstammen-artikel toont naslagtabel, boomgrootte-illustratie en zelf kw
         ->and($html)->toContain('Onderstammen zelf kweken')
         ->and($html)->toContain('Appel op meidoorn')
         ->and($html)->toContain('/assets/images/enten/onderstammen-boomgrootte.webp')
+        ->and($html)->toContain('M27 (zeer zwak) tot zaailing (sterk)')
+        ->and($html)->not->toContain('M9 (zwak) tot zaailing (sterk)')
         ->and($html)->toContain(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))
         ->and($html)->toContain(route('vermeerderen'))
         ->and($html)->toContain('table-scroll');
