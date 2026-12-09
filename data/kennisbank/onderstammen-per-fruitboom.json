@@ -1,8 +1,8 @@
 {
   "slug": "onderstammen-per-fruitboom",
   "titel": "Onderstammen per fruitboom",
-  "samenvatting": "Naslagtabel: groeikracht van appelonderstammen (M9, M26, MM106…), peer op kwee, pruim, kers, perzik en walnoot. Percentages verschillen per bron.",
-  "meta_description": "Onderstammen voor appel, peer, pruim, kers, perzik en walnoot. M9, M26, MM106, kwee, St. Julien A, Gisela 5 — met bronnen voor NL/BE.",
+  "samenvatting": "Naslagtabel: welke onderstam past bij appel, peer, pruim, kers en meer. Plus groeikracht (M9, M26, MM106…) en onderstammen zelf kweken uit stek of zaad.",
+  "meta_description": "Onderstammen voor appel, peer, pruim, kers, perzik en walnoot. Tabel op een rij, meidoorn eerlijk besproken, en zelf kweken uit stek of zaad.",
   "zoekwoorden": [
     "onderstammen",
     "onderstam",
@@ -10,7 +10,9 @@
     "M9",
     "M26",
     "MM106",
-    "onderstammen fruitbomen"
+    "onderstammen fruitbomen",
+    "onderstammen kweken",
+    "meidoorn onderstam"
   ],
   "categorieen": [
     "enten"
@@ -25,7 +27,9 @@
     "perzik",
     "abrikoos",
     "kweepeer",
-    "walnoot"
+    "mispel",
+    "walnoot",
+    "meidoorn"
   ],
   "seizoenen": [
     "lente",
@@ -36,14 +40,83 @@
     2,
     3,
     4,
-    11
+    11,
+    12
   ],
   "niveau": "gevorderd",
   "locatie": "buiten",
   "inhoud": [
     {
       "type": "p",
-      "tekst": "De onderstam bepaalt groeikracht, paalbehoefte en soms standplaatstolerantie. Percentages hieronder zijn richtwaarden ten opzichte van een zaailing; bronnen spreken elkaar soms tegen. Dit artikel volgt gangbare NL-naslagen (van Diepen, permacultuur.nu, WUR) en noemt die spreiding."
+      "tekst": "De onderstam bepaalt groeikracht, paalbehoefte en soms standplaatstolerantie. Percentages hieronder zijn richtwaarden ten opzichte van een zaailing; bronnen spreken elkaar soms tegen. Dit artikel volgt gangbare NL-naslagen en noemt die spreiding. Hoe je ent of oculatie zet: zie [[fruitbomen-enten|fruitbomen enten]]. Het overzicht van alle vermeerderingsmanieren staat op [[@vermeerderen|vermeerderen]]."
+    },
+    {
+      "type": "tip",
+      "titel": "Vuistregel",
+      "tekst": "Ent en onderstam zijn liefst van dezelfde soort, anders moet er een nauwe verwantschap zijn."
+    },
+    {
+      "type": "h2",
+      "tekst": "Alles op een rij"
+    },
+    {
+      "type": "tabel",
+      "aria": "Onderstammen per fruitsoort",
+      "koppen": [
+        "Fruit (ent)",
+        "Geschikte onderstammen",
+        "Let op"
+      ],
+      "rijen": [
+        [
+          "Appel",
+          "Appelzaailing (sterk, hoogstam); M9, M26 (zwak, laagstam, paal nodig); MM106 (halfsterk); MM111 (sterk)",
+          "Appel op meidoorn: onderzoeksresultaten verschillen. Voor appel blijft een appelonderstam de veilige keuze."
+        ],
+        [
+          "Peer",
+          "Perenzaailing (hoogstam); kwee (Kwee A, Kwee C, Kwee Adams) voor laagstam",
+          "Sommige perenrassen vergroeien niet goed met kwee; dan is een tussenstam nodig, vaak «Beurré Hardy». Kwee C is vorstgevoeliger. Meidoorn wordt genoemd, maar is niet algemeen betrouwbaar."
+        ],
+        [
+          "Kweepeer",
+          "Kwee, kweezaailing, meidoorn",
+          "—"
+        ],
+        [
+          "Mispel",
+          "Meidoorn, kwee, peer",
+          "—"
+        ],
+        [
+          "Pruim",
+          "St. Julien A (halfsterk); Myrobalan, Brompton (sterk); VVA-1, Pixy (zwak)",
+          "—"
+        ],
+        [
+          "Perzik, abrikoos, nectarine",
+          "St. Julien A; zaailing van perzik of abrikoos",
+          "—"
+        ],
+        [
+          "Kers en morel",
+          "Colt, Gisela 5 (zwakker, boom vaak 2–3 m); F12/1 (sterk)",
+          "—"
+        ],
+        [
+          "Walnoot",
+          "Walnootzaailing",
+          "Andere onderstammen zijn voor hobbyisten zelden beschikbaar"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "tekst": "Meidoorn hoort bij de rozenfamilie, net als appel, peer, kwee en mispel. Voor mispel en kweepeer wordt meidoorn als onderstam genoemd. Voor peer wordt het genoemd, maar met wisselende resultaten. Voor appel is het onzeker: één studie (1993) vond meidoorn verenigbaar met «Golden Delicious» over 4 jaar, maar noemde nader onderzoek nodig; een andere studie (2022) vond in de omgekeerde richting (meidoorn op appelonderstam) juist onverenigbaarheid. Enten op wilg werkt niet voor appel of peer; wilg hoort niet bij de rozenfamilie."
+    },
+    {
+      "type": "p",
+      "tekst": "Let op kwekersrecht: sommige onderstammen zijn beschermd en mag je niet vrij vermeerderen."
     },
     {
       "type": "h2",
@@ -93,8 +166,44 @@
       "tekst": "Perzik en abrikoos: vaak St. Julien A. Walnoot: in de praktijk op een zaailing van walnoot — andere onderstammen zijn voor hobbyisten zelden beschikbaar."
     },
     {
+      "type": "h2",
+      "tekst": "Onderstammen zelf kweken"
+    },
+    {
       "type": "p",
-      "tekst": "Hoe je ent of oculatie zet: zie Fruitbomen enten."
+      "tekst": "Je kunt onderstammen zelf opkweken en ze daarna gebruiken of weggeven."
+    },
+    {
+      "type": "h3",
+      "tekst": "Uit winterstek"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Kan voor onderstammen als kwee, Colt (kers), St. Julien A, Brompton en Myrobalan (pruim).",
+        "Knip in november–december stevige eenjarige twijgen.",
+        "Hielstekken (met een stukje ouder hout onderaan) wortelen meestal beter dan gewone stekken.",
+        "Bundel en label ze, kuil ze in op een schaduwrijke plek. Plant ze in maart uit, ruim de helft diep, goed aandrukken.",
+        "Winterstek van fruitonderstammen wortelt moeilijker dan die van bessenstruiken. Vroeg knippen helpt.",
+        "Vanaf augustus van hetzelfde jaar kun je erop oculeren; het volgende voorjaar enten."
+      ]
+    },
+    {
+      "type": "h3",
+      "tekst": "Uit zaad"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Zaad van appel, peer en perzik heeft een koudeperiode nodig (stratificeren). In de koelkast of buiten in het najaar zaaien.",
+        "Een zaailing is meestal na ongeveer een jaar dik genoeg om op te enten.",
+        "Nadeel: zaailingen groeien ongelijk en vaak sterk. Voor hoogstammen is dat geen probleem.",
+        "Meidoorn: zaad kiemt traag. Winterhoutstek (nov–feb) werkt ook."
+      ]
+    },
+    {
+      "type": "p",
+      "tekst": "Terug naar de technieken: [[fruitbomen-enten|fruitbomen enten]]. Of naar [[@vermeerderen|vermeerderen]] voor het grotere plaatje."
     }
   ],
   "bronnen": [
@@ -109,6 +218,34 @@
     {
       "titel": "WUR — edepot 417145",
       "url": "https://edepot.wur.nl/417145"
+    },
+    {
+      "titel": "WUR eDepot — onderstammen appel en peer",
+      "url": "https://edepot.wur.nl/309149"
+    },
+    {
+      "titel": "Boomgaardenstichting — Vermeerdering",
+      "url": "https://www.boomgaardenstichting.be/advies/uweigenboomgaard/vermeerdering"
+    },
+    {
+      "titel": "fruitabc.be — Winterstekken van onderstammen",
+      "url": "https://www.fruitabc.be/teeltbeschrijvingen/vermeerdering/stekken/winterstekken/winterstekken-onderstammen"
+    },
+    {
+      "titel": "fruitabc.be — Onderstamsoorten",
+      "url": "https://www.fruitabc.be/teeltbeschrijvingen/vermeerdering/veredelen/onderstamsoorten"
+    },
+    {
+      "titel": "Landbouwleven — Het belang van de onderstam",
+      "url": "https://www.landbouwleven.be/23222/article/2025-09-01/het-belang-van-de-onderstam-bij-het-kiezen-van-de-juiste-fruitboom"
+    },
+    {
+      "titel": "Qrunfleh (1993) — Hawthorn as potential rootstock",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/00221589.1993.11516439"
+    },
+    {
+      "titel": "Kacal e.a. (2022) — Graft-incompatibility hawthorn",
+      "url": "https://doi.org/10.5424/sjar/2022204-19567"
     },
     {
       "titel": "Fruitpluktuin — Fruitbomen vermeerderen",

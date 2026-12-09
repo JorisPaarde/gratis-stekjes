@@ -363,8 +363,7 @@ final class Kennisbank
             ];
         }
 
-        $schema = [
-            '@context' => 'https://schema.org',
+        $article = [
             '@type' => 'Article',
             'headline' => (string) ($artikel['titel'] ?? ''),
             'description' => (string) ($artikel['samenvatting'] ?? ''),
@@ -382,8 +381,10 @@ final class Kennisbank
         ];
 
         if ($bronnen !== []) {
-            $schema['citation'] = $bronnen;
+            $article['citation'] = $bronnen;
         }
+
+        $graph = [$article];
 
         if (! empty($artikel['howto'])) {
             $steps = [];
@@ -403,23 +404,38 @@ final class Kennisbank
                 }
             }
             if ($steps !== []) {
-                $schema = [
-                    '@context' => 'https://schema.org',
-                    '@graph' => [
-                        $schema,
-                        [
-                            '@type' => 'HowTo',
-                            'name' => (string) ($artikel['titel'] ?? ''),
-                            'description' => (string) ($artikel['samenvatting'] ?? ''),
-                            'step' => $steps,
-                            'url' => $url,
-                        ],
-                    ],
+                $graph[] = [
+                    '@type' => 'HowTo',
+                    'name' => (string) ($artikel['titel'] ?? ''),
+                    'description' => (string) ($artikel['samenvatting'] ?? ''),
+                    'step' => $steps,
+                    'url' => $url,
                 ];
             }
         }
 
-        return $schema;
+        $faq = [];
+        foreach ($artikel['faq'] ?? [] as $row) {
+            if (! is_array($row) || empty($row['vraag']) || empty($row['antwoord'])) {
+                continue;
+            }
+            $faq[] = [
+                'vraag' => (string) $row['vraag'],
+                'antwoord' => (string) $row['antwoord'],
+            ];
+        }
+        if ($faq !== []) {
+            $graph[] = \App\Support\Faq::schema($url.'#veelgestelde-vragen', $faq);
+        }
+
+        if (count($graph) === 1) {
+            return ['@context' => 'https://schema.org'] + $article;
+        }
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => $graph,
+        ];
     }
 
     /**

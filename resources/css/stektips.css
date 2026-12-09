@@ -395,11 +395,91 @@
 .stektips-page .stektips-artikel-body > ul:not([class]),
 .stektips-page .stektips-artikel-body > ol:not([class]),
 .stektips-page .stektips-artikel-body > h2,
+.stektips-page .stektips-artikel-body > h3,
 .stektips-page .stektips-artikel-body > .kb-tip,
 .stektips-page .stektips-artikel-body > .kb-stappen,
+.stektips-page .stektips-artikel-body > .kb-tekening,
+.stektips-page .stektips-artikel-body > .kb-tabel-noot,
 .stektips-page .stektips-stappen,
 .stektips-artikel > .section-intro {
   max-width: 42rem;
+}
+
+/* Tabellen in artikelen: scrollen op smal scherm, volle breedte op desktop. */
+.stektips-page .stektips-artikel-body > .table-scroll {
+  max-width: 100%;
+}
+.kb-tabel {
+  min-width: 36rem;
+}
+.kb-tabel th[scope="col"] {
+  width: auto;
+  min-width: 6.5rem;
+  white-space: nowrap;
+}
+.kb-tabel th[scope="row"] {
+  width: auto;
+  min-width: 7rem;
+  font-weight: 700;
+  color: var(--leaf-deep, #163820);
+}
+.kb-tabel-noot {
+  font-size: .9rem;
+  color: var(--muted, #5b5550);
+  margin: -.25rem 0 1.25rem;
+}
+
+/* Tekening-placeholder: later te wisselen voor foto/src op hetzelfde figure-blok. */
+.kb-tekening {
+  margin: 1rem 0 1.5rem;
+  max-width: 42rem;
+}
+.kb-tekening img,
+.kb-tekening .kb-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.kb-tekening-placeholder {
+  display: grid;
+  gap: .55rem;
+  place-content: center;
+  min-height: 12rem;
+  padding: 1.25rem 1.1rem;
+  border-radius: 1rem;
+  border: 2px dashed rgba(31, 77, 43, .35);
+  background:
+    linear-gradient(135deg, rgba(230, 242, 225, .85), rgba(255, 247, 239, .9)),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent .55rem,
+      rgba(31, 77, 43, .04) .55rem,
+      rgba(31, 77, 43, .04) 1.1rem
+    );
+  text-align: center;
+}
+.kb-tekening-label {
+  font-weight: 700;
+  color: var(--forest-deep, #163820);
+  letter-spacing: .02em;
+}
+.kb-tekening-beschrijving {
+  max-width: 28rem;
+  margin: 0 auto;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #4a433e);
+}
+.kb-tekening figcaption {
+  margin-top: .55rem;
+  font-size: .9rem;
+  color: var(--muted, #5b5550);
+}
+
+.stektips-artikel .stektips-faq {
+  margin-top: 2rem;
 }
 
 /* ——— Kennisbank: rijke blokken (kaarten, stappen, kalender, video's) ——— */
