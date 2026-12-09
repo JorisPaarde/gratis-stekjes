@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Chipbudden stap 2: oculatiehout voorbereiden, bladsteeltjes laten staan</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="28" height="140" x="140" y="30" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><path fill="#e8833a" d="M154 64c-4-4-3-12 0-14 3 2 4 10 0 14M154 99c-4-4-3-12 0-14 3 2 4 10 0 14M154 134c-4-4-3-12 0-14 3 2 4 10 0 14"/><path stroke="#1f4d2b" stroke-width="2" d="m154 58 21-13M154 93l21-13M154 128l21-13"/><path fill="none" stroke="#5b5550" stroke-dasharray="3 3" d="M140 20h28v10h-28Z"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Bladeren eraf, steeltjes blijven</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Zachte top eraf</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Chipbudden stap 2: oculatiehout voorbereiden, bladsteeltjes laten staan</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Bladeren eraf, steeltjes blijven</text>
+<rect x="160" y="45" width="30" height="140" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<path d="M175 80.5 C170 77 171 69 175 62 C179 69 180 77 175 80.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M175 115.5 C170 112 171 104 175 97 C179 104 180 112 175 115.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M175 150.5 C170 147 171 139 175 132 C179 139 180 147 175 150.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M175 72 L200 55" stroke="#1f4d2b" stroke-width="2"/>
+<path d="M175 107 L200 90" stroke="#1f4d2b" stroke-width="2"/>
+<path d="M175 142 L200 125" stroke="#1f4d2b" stroke-width="2"/>
+<path d="M160 28 L190 28 L190 42 L160 42Z" fill="none" stroke="#5b5550" stroke-dasharray="3 3"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Zachte top eraf</text>
+</svg>

@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.23] - 2026-12-09
+
+### Fixed
+
+- Stap-SVG’s enten: vaste bijschriftstrook, labels met lijntje, anatomie
+  (lange schuine overlap, tong, spleet/wig, T-oculatie, chip, zoogenten) en
+  boomgrootte zonder stam door de kroon.
+
 ## [0.90.22] - 2026-12-09
 
 ### Added

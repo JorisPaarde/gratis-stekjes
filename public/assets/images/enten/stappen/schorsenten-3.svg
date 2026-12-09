@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Schorsenten stap 3: enthout aan één kant lang schuin aansnijden</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="30" height="100" x="145" y="25" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><path fill="#e8c48a" stroke="#163820" stroke-width="1.5" d="M145 125h30v40l-30-25z"/><path stroke="#3d9e4a" stroke-width="3" d="m148 128 24 32"/><path fill="#e8833a" d="M160 49c-4-4-3-12 0-14 3 2 4 10 0 14M160 74c-4-4-3-12 0-14 3 2 4 10 0 14M160 99c-4-4-3-12 0-14 3 2 4 10 0 14"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Eén lange schuine snede</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Tot ongeveer halverwege de dikte</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Schorsenten stap 3: enthout aan één kant lang schuin aansnijden</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Eén lange schuine snede</text>
+<rect x="165" y="44" width="30" height="100" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<polygon points="165,145 195,145 195,185 165,160" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<polygon points="168,148 192,148 192,178 168,158" fill="#f3e2c4"/>
+<path d="M168 150 L190 176" fill="none" stroke="#3d9e4a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M180 69.5 C175 66 176 58 180 51 C184 58 185 66 180 69.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M180 94.5 C175 91 176 83 180 76 C184 83 185 91 180 94.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M180 119.5 C175 116 176 108 180 101 C184 108 185 116 180 119.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Tot ongeveer halverwege de dikte</text>
+</svg>
