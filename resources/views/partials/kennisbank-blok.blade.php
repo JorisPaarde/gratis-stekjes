@@ -69,9 +69,46 @@
       <span class="kb-tip-icoon" aria-hidden="true">💡</span>
       <div>
         @if(!empty($block['titel']))<p class="kb-tip-titel">{{ $block['titel'] }}</p>@endif
-        <p>{{ $block['tekst'] ?? '' }}</p>
+        @if(!empty($block['tekst']))<p>{{ $block['tekst'] }}</p>@endif
+        @if(!empty($block['items']) && is_array($block['items']))
+          <ul class="kb-tip-lijst">
+            @foreach($block['items'] as $tipItem)
+              <li>{{ $tipItem }}</li>
+            @endforeach
+          </ul>
+        @endif
       </div>
     </aside>
+    @break
+
+  @case('feiten')
+    {{-- Korte feitenregel (Wanneer / Dikte / Past bij): label + waarde, goed scanbaar op mobiel. --}}
+    @if(!empty($block['items']) && is_array($block['items']))
+      <dl class="kb-feiten">
+        @foreach($block['items'] as $feit)
+          @if(is_array($feit) && !empty($feit['label']) && !empty($feit['tekst']))
+            <div class="kb-feit">
+              <dt>{{ $feit['label'] }}</dt>
+              <dd>{{ $feit['tekst'] }}</dd>
+            </div>
+          @endif
+        @endforeach
+      </dl>
+    @endif
+    @break
+
+  @case('uitklap')
+    {{-- Uitklapbaar kader met korte lijst (veelgemaakte fouten, nazorg). «open» => standaard open. --}}
+    @if(!empty($block['items']) && is_array($block['items']))
+      <details @class(['kb-uitklap', 'kb-uitklap--'.($block['variant'] ?? 'neutraal')]) @if(!empty($block['dicht_mobiel'])) data-open-mobiel="0" @endif @if(!empty($block['open'])) open @endif>
+        <summary>{{ $block['titel'] ?? 'Meer' }}</summary>
+        <ul>
+          @foreach($block['items'] as $uitItem)
+            <li>{{ $uitItem }}</li>
+          @endforeach
+        </ul>
+      </details>
+    @endif
     @break
 
   @case('nu')
@@ -142,6 +179,11 @@
     @if(!empty($block['illustratie']))
       <div class="kb-stappen-illu">@include('partials.illustraties.stek', ['naam' => $block['illustratie']])</div>
     @endif
+    @php $stappenInklap = !empty($block['inklap']); @endphp
+    @if($stappenInklap)
+      <details class="kb-stappen-inklap" data-open-mobiel="{{ !empty($block['open_mobiel']) ? '1' : '0' }}" open>
+        <summary>{{ $block['inklap_titel'] ?? 'Stappen met tekeningen' }} <span class="kb-stappen-aantal">({{ count($block['items'] ?? []) }})</span></summary>
+    @endif
     <ol @class(['kb-stappen', 'kb-stappen--met-tekening' => collect($block['items'] ?? [])->contains(fn ($s) => is_array($s) && (!empty($s['svg']) || !empty($s['src'])))])>
       @foreach($block['items'] ?? [] as $stap)
         @php
@@ -169,6 +211,9 @@
         </li>
       @endforeach
     </ol>
+    @if($stappenInklap)
+      </details>
+    @endif
     @break
 
   @case('vergelijk')
@@ -283,8 +328,9 @@
       $rijen = is_array($block['rijen'] ?? null) ? $block['rijen'] : [];
     @endphp
     @if($koppen !== [] && $rijen !== [])
-      <div class="table-scroll" role="region" aria-label="{{ $block['aria'] ?? ($block['titel'] ?? 'Tabel') }}" tabindex="0">
-        <table class="table stektips-table kb-tabel">
+      @php $tabelAnkers = is_array($block['ankers'] ?? null) ? $block['ankers'] : []; $tabelKaarten = !empty($block['kaarten']); @endphp
+      <div @class(['table-scroll', 'table-scroll--kaarten' => $tabelKaarten]) role="region" aria-label="{{ $block['aria'] ?? ($block['titel'] ?? 'Tabel') }}" tabindex="0">
+        <table @class(['table', 'stektips-table', 'kb-tabel', 'kb-tabel--kaarten' => $tabelKaarten])>
           <thead>
             <tr>
               @foreach($koppen as $kop)
@@ -293,14 +339,22 @@
             </tr>
           </thead>
           <tbody>
-            @foreach($rijen as $rij)
+            @foreach($rijen as $rijNr => $rij)
               @if(is_array($rij))
                 <tr>
                   @foreach($rij as $i => $cel)
                     @if($i === 0)
-                      <th scope="row">{{ $cel }}</th>
+                      <th scope="row">
+                        @if(!empty($tabelAnkers[$rijNr]) && preg_match('/^[a-z0-9-]+$/', (string) $tabelAnkers[$rijNr]))
+                          <a href="#{{ $tabelAnkers[$rijNr] }}">{{ $cel }}</a>
+                        @else
+                          {{ $cel }}
+                        @endif
+                      </th>
+                    @elseif($cel === '—' || $cel === '')
+                      <td class="kb-cel-leeg" data-label="{{ $koppen[$i] ?? '' }}">—</td>
                     @else
-                      <td>{{ $cel }}</td>
+                      <td data-label="{{ $koppen[$i] ?? '' }}">{{ $cel }}</td>
                     @endif
                   @endforeach
                 </tr>

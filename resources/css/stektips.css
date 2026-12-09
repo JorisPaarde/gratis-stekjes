@@ -719,3 +719,86 @@
 .kb-nu-kop { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .kb-nu-kop .badge { text-decoration: none; }
 .kb-nu-planten { font-size: .88rem !important; color: var(--muted, #5b5550); }
+
+/* ---------------------------------------------------------------------------
+   Leesbaarheid artikelen (enten / onderstammen): rustiger, korter, scanbaar.
+   --------------------------------------------------------------------------- */
+.stektips-artikel .stektips-artikel-body { font-size: 1.0625rem; line-height: 1.65; }
+.stektips-artikel .stektips-artikel-body p,
+.stektips-artikel .stektips-artikel-body li { color: #1f1b18; }
+.stektips-artikel .stektips-artikel-body h2 { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 2px solid var(--bg-mint, #e6f2e1); line-height: 1.2; }
+.stektips-artikel .stektips-artikel-body h3 { margin-top: 1.75rem; line-height: 1.25; }
+.stektips-artikel .stektips-artikel-body ul,
+.stektips-artikel .stektips-artikel-body ol:not(.kb-stappen) { padding-left: 1.25rem; }
+.stektips-artikel .stektips-artikel-body li { margin: .35rem 0; }
+
+/* Tip met lijst */
+.kb-tip-lijst { margin: .35rem 0 0; padding-left: 1.1rem; }
+.kb-tip-lijst li { margin: .3rem 0; }
+.stektips-page .stektips-artikel-body > .kb-feiten,
+.stektips-page .stektips-artikel-body > .kb-uitklap,
+.stektips-page .stektips-artikel-body > .kb-stappen-inklap,
+.stektips-page .stektips-artikel-body > .table-scroll--kaarten { max-width: 64rem; }
+
+/* Feitenregel: Wanneer / Dikte / Past bij */
+.kb-feiten { display: grid; gap: .5rem; margin: 1rem 0 1.25rem; max-width: 42rem; }
+.kb-feit { display: grid; grid-template-columns: 7.5rem 1fr; gap: .25rem .9rem; padding: .7rem .9rem; background: var(--bg-mint, #e6f2e1); border-radius: .8rem; }
+.kb-feit dt { font-weight: 800; color: var(--forest-deep, #163820); font-size: .95rem; }
+.kb-feit dd { margin: 0; }
+@media (max-width: 520px) { .kb-feit { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Uitklapkaders (fouten, nazorg) */
+.kb-uitklap { margin: .75rem 0; max-width: 42rem; border: 1px solid var(--line, rgba(26,18,16,.18)); border-radius: .9rem; background: #fff; }
+.kb-uitklap > summary { cursor: pointer; padding: .8rem 1rem; font-weight: 800; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; }
+.kb-uitklap > summary::-webkit-details-marker { display: none; }
+.kb-uitklap > summary::after { content: "▾"; font-size: 1.1rem; transition: transform .15s; }
+.kb-uitklap[open] > summary::after { transform: rotate(180deg); }
+.kb-uitklap > ul { margin: 0; padding: 0 1rem 1rem 2.25rem; }
+.kb-uitklap--fouten { border-color: #f2c9a5; background: #fff7ef; }
+.kb-uitklap--fouten > summary::before { content: "⚠"; margin-right: .1rem; }
+.kb-uitklap--fouten > summary { justify-content: flex-start; }
+.kb-uitklap--fouten > summary::after { margin-left: auto; }
+
+/* Stappen inklapbaar */
+.kb-stappen-inklap { margin: 1rem 0 1.25rem; }
+.kb-stappen-inklap > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .85rem 1.1rem; min-height: 3rem; border-radius: .9rem; background: var(--forest, #1f4d2b); color: #fff; font-weight: 800; font-size: 1.05rem; }
+.kb-stappen-inklap > summary::-webkit-details-marker { display: none; }
+.kb-stappen-inklap > summary::after { content: "▾"; font-size: 1.2rem; transition: transform .15s; }
+.kb-stappen-inklap[open] > summary::after { transform: rotate(180deg); }
+.kb-stappen-inklap > summary:focus-visible { outline: 3px solid #e8833a; outline-offset: 2px; }
+.kb-stappen-aantal { font-weight: 600; opacity: .85; margin-right: auto; margin-left: .35rem; }
+.kb-stappen-inklap > .kb-stappen { margin-top: .75rem; }
+.kb-stap-titel { font-size: 1.05rem; }
+.kb-stappen li { font-size: 1rem; }
+
+/* Inhoudsopgave inklapbaar op mobiel */
+.kb-inhoud--inklap { display: block; }
+.kb-inhoud-details > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .4rem .9rem; border-radius: 999px; background: var(--bg-mint, #e6f2e1); margin: 0; }
+.kb-inhoud-details > summary::-webkit-details-marker { display: none; }
+.kb-inhoud-details > summary::after { content: "▾"; }
+.kb-inhoud-details[open] > summary::after { transform: rotate(180deg); }
+.kb-inhoud-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.kb-inhoud a { font-size: 1rem; padding: .4rem .85rem; }
+
+/* Tabel als kaarten op mobiel */
+@media (max-width: 640px) {
+  .stektips-page .table-scroll--kaarten { overflow-x: visible; }
+  .kb-tabel--kaarten { min-width: 0; display: block; }
+  .kb-tabel--kaarten thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kb-tabel--kaarten tbody { display: grid; gap: .7rem; }
+  .kb-tabel--kaarten tr { display: block; padding: .8rem 1rem; background: #fff; border: 1px solid var(--line, rgba(26,18,16,.15)); border-radius: 1rem; }
+  .kb-tabel--kaarten th[scope="row"] { display: block; width: auto; min-width: 0; padding: 0 0 .4rem; border: 0; font-size: 1.15rem; color: var(--forest-deep, #163820); }
+  .kb-tabel--kaarten th[scope="row"] a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .kb-tabel--kaarten td { display: grid; grid-template-columns: 7.6rem 1fr; column-gap: .6rem; align-items: baseline; padding: .25rem 0; border: 0; }
+  .kb-tabel--kaarten td::before { content: attr(data-label); font-size: .75rem; overflow-wrap: normal; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #5b5550); }
+  .kb-tabel--kaarten tr { padding: .7rem .9rem; }
+  .kb-tabel--kaarten td.kb-cel-leeg { display: none; }
+}
+@media (min-width: 641px) {
+  .kb-tabel--kaarten { min-width: 0; font-size: 1rem; }
+  .kb-tabel--kaarten th[scope="row"] a { color: inherit; }
+  .kb-tabel--kaarten td.kb-cel-leeg { color: var(--muted, #5b5550); }
+}
+
+.kb-uitklap--bronnen { max-width: none; background: transparent; }
+.kb-uitklap--bronnen > .stektips-bronnen { margin: 0; padding: 0 1rem 1rem 2rem; }

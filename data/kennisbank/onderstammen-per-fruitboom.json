@@ -47,34 +47,21 @@
   "locatie": "buiten",
   "inhoud": [
     {
-      "type": "p",
-      "tekst": "De onderstam bepaalt groeikracht, paalbehoefte en soms standplaatstolerantie. Percentages hieronder zijn richtwaarden ten opzichte van een zaailing; bronnen spreken elkaar soms tegen. Dit artikel volgt gangbare NL-naslagen en noemt die spreiding. Hoe je ent of oculatie zet: zie [[fruitbomen-enten|fruitbomen enten]]. Het overzicht van alle vermeerderingsmanieren staat op [[@vermeerderen|vermeerderen]]."
-    },
-    {
       "type": "tip",
-      "titel": "Vuistregel",
-      "tekst": "Ent en onderstam zijn liefst van dezelfde soort, anders moet er een nauwe verwantschap zijn."
-    },
-    {
-      "type": "tekening",
-      "id": "onderstammen-boomgrootte",
-      "src": "/assets/images/enten/onderstammen-boomgrootte.webp",
-      "vergroot": true,
-      "alt": "Zeven appelbomen naast elkaar, van klein naar groot: M27, M9, M26, M7, MM106, MM111/M25 en zaailing, als richtwaarden voor boomgrootte.",
-      "bijschrift": "Richtwaarden voor boomgrootte: M27 (zeer zwak) tot zaailing (sterk). Exacte percentages verschillen per bron.",
-      "legenda": [
-        {"naam": "M27", "detail": "zeer zwak ≈ 30%"},
-        {"naam": "M9", "detail": "zwak ≈ 40%"},
-        {"naam": "M26", "detail": "zwak tot halfzwak ≈ 50%"},
-        {"naam": "M7", "detail": "halfsterk ≈ 60%"},
-        {"naam": "MM106", "detail": "halfsterk ≈ 70%"},
-        {"naam": "MM111/M25", "detail": "sterk tot zeer sterk"},
-        {"naam": "zaailing", "detail": "sterk (maatstaf voor de %)"}
+      "titel": "Kort gezegd",
+      "items": [
+        "De onderstam bepaalt hoe groot de boom wordt, of hij een paal nodig heeft en soms of hij tegen jouw grond kan.",
+        "Vuistregel: ent en onderstam zijn liefst van dezelfde soort, anders moet er een nauwe verwantschap zijn.",
+        "Zoek je snel een antwoord? Kijk in de tabel hieronder en tik op je fruit."
       ]
     },
     {
+      "type": "p",
+      "tekst": "Percentages zijn richtwaarden ten opzichte van een zaailing; bronnen spreken elkaar soms tegen. Dit artikel volgt gangbare NL-naslagen en noemt die spreiding. Hoe je ent of oculeert: zie [[fruitbomen-enten|fruitbomen enten]]. Alle vermeerderingsmanieren staan op [[@vermeerderen|vermeerderen]]."
+    },
+    {
       "type": "h2",
-      "tekst": "Alles op een rij"
+      "tekst": "Welke onderstam past bij mijn fruit?"
     },
     {
       "type": "tabel",
@@ -88,12 +75,12 @@
         [
           "Appel",
           "Appelzaailing (sterk, hoogstam); M9, M26 (zwak, laagstam, paal nodig); MM106 (halfsterk); MM111 (sterk)",
-          "Appel op meidoorn: onderzoeksresultaten verschillen. Voor appel blijft een appelonderstam de veilige keuze."
+          "Appel op meidoorn: onderzoeksresultaten verschillen (zie «Kan het op meidoorn?»). Een appelonderstam is de veilige keuze."
         ],
         [
           "Peer",
           "Perenzaailing (hoogstam); kwee (Kwee A, Kwee C, Kwee Adams) voor laagstam",
-          "Sommige perenrassen vergroeien niet goed met kwee; dan is een tussenstam nodig, vaak «Beurré Hardy». Kwee C is vorstgevoeliger. Meidoorn wordt genoemd, maar is niet algemeen betrouwbaar."
+          "Sommige perenrassen vergroeien niet goed met kwee; dan is een tussenstam nodig, vaak «Beurré Hardy». Kwee C is vorstgevoeliger. Meidoorn: wisselende resultaten."
         ],
         [
           "Kweepeer",
@@ -125,11 +112,18 @@
           "Walnootzaailing",
           "Andere onderstammen zijn voor hobbyisten zelden beschikbaar"
         ]
+      ],
+      "kaarten": true,
+      "ankers": [
+        "appel",
+        "peer",
+        "",
+        "",
+        "pruim",
+        "perzik-abrikoos-en-walnoot",
+        "kers",
+        "perzik-abrikoos-en-walnoot"
       ]
-    },
-    {
-      "type": "p",
-      "tekst": "Meidoorn hoort bij de rozenfamilie, net als appel, peer, kwee en mispel. Voor mispel en kweepeer wordt meidoorn als onderstam genoemd. Voor peer wordt het genoemd, maar met wisselende resultaten. Voor appel is het onzeker: één studie (1993) vond meidoorn verenigbaar met «Golden Delicious» over 4 jaar, maar noemde nader onderzoek nodig; een andere studie (2022) vond in de omgekeerde richting (meidoorn op appelonderstam) juist onverenigbaarheid. Enten op wilg werkt niet voor appel of peer; wilg hoort niet bij de rozenfamilie."
     },
     {
       "type": "p",
@@ -137,10 +131,73 @@
     },
     {
       "type": "h2",
-      "tekst": "Appel"
+      "tekst": "Kan het op meidoorn?"
+    },
+    {
+      "type": "p",
+      "tekst": "Meidoorn hoort bij de rozenfamilie, net als appel, peer, kwee en mispel."
     },
     {
       "type": "ul",
+      "items": [
+        "Mispel en kweepeer: meidoorn wordt als onderstam genoemd.",
+        "Peer: wordt genoemd, maar met wisselende resultaten.",
+        "Appel: onzeker. Eén studie (1993) vond meidoorn verenigbaar met «Golden Delicious» over 4 jaar, maar noemde nader onderzoek nodig. Een andere studie (2022) vond in de omgekeerde richting (meidoorn op appelonderstam) juist onverenigbaarheid.",
+        "Wilg: enten op wilg werkt niet voor appel of peer; wilg hoort niet bij de rozenfamilie."
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Hoe groot wordt een appelboom?"
+    },
+    {
+      "type": "tekening",
+      "id": "onderstammen-boomgrootte",
+      "src": "/assets/images/enten/onderstammen-boomgrootte.webp",
+      "vergroot": true,
+      "alt": "Zeven appelbomen naast elkaar, van klein naar groot: M27, M9, M26, M7, MM106, MM111/M25 en zaailing, als richtwaarden voor boomgrootte.",
+      "bijschrift": "Richtwaarden voor boomgrootte: M27 (zeer zwak) tot zaailing (sterk). Exacte percentages verschillen per bron.",
+      "legenda": [
+        {
+          "naam": "M27",
+          "detail": "zeer zwak ≈ 30%"
+        },
+        {
+          "naam": "M9",
+          "detail": "zwak ≈ 40%"
+        },
+        {
+          "naam": "M26",
+          "detail": "zwak tot halfzwak ≈ 50%"
+        },
+        {
+          "naam": "M7",
+          "detail": "halfsterk ≈ 60%"
+        },
+        {
+          "naam": "MM106",
+          "detail": "halfsterk ≈ 70%"
+        },
+        {
+          "naam": "MM111/M25",
+          "detail": "sterk tot zeer sterk"
+        },
+        {
+          "naam": "zaailing",
+          "detail": "sterk (maatstaf voor de %)"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "tekst": "Per fruit in detail"
+    },
+    {
+      "type": "uitklap",
+      "titel": "Appel",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
       "items": [
         "M27 ≈ 30% — zeer zwak; blijvende paal.",
         "M9 ≈ 40% — zwak; blijvende paal; gevoelig voor bodemmoeheid en woelmuis; typische levensduur vaak 15–20 jaar.",
@@ -151,36 +208,54 @@
       ]
     },
     {
-      "type": "h2",
-      "tekst": "Peer"
+      "type": "uitklap",
+      "titel": "Peer",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
+      "items": [
+        "Zaailing geeft hoogstam.",
+        "Kwee A ≈ 60%, Adams ≈ 55%, Kwee C ≈ 50%.",
+        "Kwee C is vorstgevoeliger; kwee MC vroor in strenge winters (o.a. 2013) massaal terug.",
+        "Sommige perenrassen hebben een tussenstam nodig op kwee."
+      ]
     },
     {
-      "type": "p",
-      "tekst": "Zaailing geeft hoogstam. Kwee A ≈ 60%, Adams ≈ 55%, Kwee C ≈ 50%. Kwee C is vorstgevoeliger; kwee MC vroor in strenge winters (o.a. 2013) massaal terug. Sommige perenrassen hebben een tussenstam nodig op kwee."
+      "type": "uitklap",
+      "titel": "Pruim",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
+      "items": [
+        "Myrobalan en Brompton: sterk.",
+        "St. Julien A: halfsterk.",
+        "VVA-1 en Pixy: zwak.",
+        "Voor Nederlandse omstandigheden noemt WUR-onderzoek VVA-1 als sterke kandidaat onder de zwakkere typen."
+      ]
     },
     {
-      "type": "h2",
-      "tekst": "Pruim"
+      "type": "uitklap",
+      "titel": "Kers",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
+      "items": [
+        "F12/1: sterk.",
+        "Colt ≈ 80%.",
+        "Gisela 5 ≈ 50% (boom vaak 2–3 m).",
+        "Zwakkere onderstammen vragen meer steun en zorgvuldig waterbeheer."
+      ]
     },
     {
-      "type": "p",
-      "tekst": "Myrobalan en Brompton sterk; St. Julien A halfsterk; VVA-1 en Pixy zwak. Voor Nederlandse omstandigheden noemt WUR-onderzoek VVA-1 als sterke kandidaat onder de zwakkere typen."
-    },
-    {
-      "type": "h2",
-      "tekst": "Kers"
-    },
-    {
-      "type": "p",
-      "tekst": "F12/1 sterk; Colt ≈ 80%; Gisela 5 ≈ 50% (boom vaak 2–3 m). Zwakkere onderstammen vragen meer steun en zorgvuldig waterbeheer."
-    },
-    {
-      "type": "h2",
-      "tekst": "Perzik, abrikoos en walnoot"
-    },
-    {
-      "type": "p",
-      "tekst": "Perzik en abrikoos: vaak St. Julien A. Walnoot: in de praktijk op een zaailing van walnoot — andere onderstammen zijn voor hobbyisten zelden beschikbaar."
+      "type": "uitklap",
+      "titel": "Perzik, abrikoos en walnoot",
+      "variant": "neutraal",
+      "open": true,
+      "dicht_mobiel": true,
+      "items": [
+        "Perzik en abrikoos: vaak St. Julien A.",
+        "Walnoot: in de praktijk op een zaailing van walnoot; andere onderstammen zijn voor hobbyisten zelden beschikbaar."
+      ]
     },
     {
       "type": "h2",
@@ -278,5 +353,6 @@
     }
   ],
   "duurzamer_alternatief": null,
-  "howto": false
+  "howto": false,
+  "inhoud_inklap": true
 }

@@ -84,12 +84,25 @@
     }
   @endphp
   @if($kopjes->count() >= 3)
-    <nav class="kb-inhoud" aria-label="Op deze pagina">
-      <span class="kb-inhoud-label">Op deze pagina</span>
-      @foreach($kopjes as $kop)
-        <a href="#{{ \Illuminate\Support\Str::slug($kop) }}">{{ $kop }}</a>
-      @endforeach
-    </nav>
+    @if(!empty($artikel['inhoud_inklap']))
+      <nav class="kb-inhoud kb-inhoud--inklap" aria-label="Op deze pagina">
+        <details class="kb-inhoud-details" data-open-mobiel="0" open>
+          <summary class="kb-inhoud-label">Op deze pagina</summary>
+          <div class="kb-inhoud-links">
+            @foreach($kopjes as $kop)
+              <a href="#{{ \Illuminate\Support\Str::slug($kop) }}">{{ $kop }}</a>
+            @endforeach
+          </div>
+        </details>
+      </nav>
+    @else
+      <nav class="kb-inhoud" aria-label="Op deze pagina">
+        <span class="kb-inhoud-label">Op deze pagina</span>
+        @foreach($kopjes as $kop)
+          <a href="#{{ \Illuminate\Support\Str::slug($kop) }}">{{ $kop }}</a>
+        @endforeach
+      </nav>
+    @endif
   @endif
 
   <div class="stektips-artikel-body">
@@ -160,15 +173,18 @@
 
   @if(!empty($artikel['bronnen']))
     <h2 class="stektips-related-title">Bronnen</h2>
-    <ul class="stektips-bronnen">
-      @foreach($artikel['bronnen'] as $bron)
-        @if(!empty($bron['url']))
-          <li>
-            <a href="{{ $bron['url'] }}" rel="noopener noreferrer" target="_blank">{{ $bron['titel'] ?? $bron['url'] }}</a>
-          </li>
-        @endif
-      @endforeach
-    </ul>
+    <details class="kb-uitklap kb-uitklap--bronnen" data-open-mobiel="0" open>
+      <summary>Toon de bronnen</summary>
+      <ul class="stektips-bronnen">
+        @foreach($artikel['bronnen'] as $bron)
+          @if(!empty($bron['url']))
+            <li>
+              <a href="{{ $bron['url'] }}" rel="noopener noreferrer" target="_blank">{{ $bron['titel'] ?? $bron['url'] }}</a>
+            </li>
+          @endif
+        @endforeach
+      </ul>
+    </details>
   @endif
 
   @if(!empty($gerelateerdeSoorten))
@@ -211,6 +227,29 @@
 
 @push('scripts')
 <script>
+  (function () {
+    // Op mobiel starten uitklappers dicht (korte pagina); vanaf tablet staan ze open.
+    var mobiel = window.matchMedia('(max-width: 759px)').matches;
+    document.querySelectorAll('details[data-open-mobiel]').forEach(function (d) {
+      if (mobiel && d.getAttribute('data-open-mobiel') !== '1') d.open = false;
+    });
+    function openDoel() {
+      var id = decodeURIComponent((location.hash || '').slice(1));
+      var doel = id ? document.getElementById(id) : null;
+      if (!doel) return;
+      var ouder = doel.closest('details');
+      if (ouder) ouder.open = true;
+      // Kop van een techniek: klap de bijbehorende stappen open.
+      var el = doel.nextElementSibling;
+      while (el && !/^H[12]$/.test(el.tagName)) {
+        if (el.matches && el.matches('details.kb-stappen-inklap')) { el.open = true; break; }
+        el = el.nextElementSibling;
+      }
+      doel.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openDoel);
+    openDoel();
+  })();
   document.querySelectorAll('[data-video-id]').forEach(function (frame) {
     var start = frame.querySelector('.kb-video-start');
     if (!start) return;

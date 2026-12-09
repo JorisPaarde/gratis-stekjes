@@ -116,3 +116,23 @@ test('CSP staat alleen youtube-nocookie als frame toe', function () {
 test('privacy vermeldt video\'s', function () {
     $this->get(route('privacy'))->assertOk()->assertSee('youtube-nocookie.com', false);
 });
+
+test('entpagina\'s zijn scanbaar: samenvatting, feiten, uitklappers en tabel als kaarten', function () {
+    $enten = $this->get(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))->assertOk()->getContent();
+
+    expect($enten)->toContain('kb-tip-lijst')
+        ->and($enten)->toContain('kb-feiten')
+        ->and($enten)->toContain('kb-stappen-inklap')
+        ->and($enten)->toContain('kb-uitklap--fouten')
+        ->and($enten)->toContain('table-scroll--kaarten')
+        ->and($enten)->toContain('data-label="Wanneer"')
+        ->and($enten)->toContain('href="#engelse-plakenting"')
+        ->and($enten)->toContain('kb-inhoud--inklap')
+        ->and($enten)->not->toContain('aanschuinen');
+
+    $onderstam = $this->get(route('stektips.artikel', ['slug' => 'onderstammen-per-fruitboom']))->assertOk()->getContent();
+
+    expect($onderstam)->toContain('Welke onderstam past bij mijn fruit?')
+        ->and($onderstam)->toContain('Kan het op meidoorn?')
+        ->and($onderstam)->toContain('data-label="Geschikte onderstammen"');
+});

@@ -3,6 +3,21 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.28] - 2026-12-09
+
+### Changed
+
+- Entpagina's (fruitbomen-enten, onderstammen-per-fruitboom) leesbaarder:
+  «Kort gezegd» bovenaan, techniekkeuze als kaarten op mobiel, per techniek een
+  feitenregel (wanneer, dikte, past bij), stappen met tekeningen inklapbaar
+  (op mobiel dicht, behalve de Engelse plakenting), veelgemaakte fouten als
+  kader, nazorg uitklapbaar, inhoudsopgave inklapbaar op mobiel en grotere
+  tekst. Onderstammen: snel antwoord per fruit bovenaan en de meidoorn-vraag
+  als korte lijst.
+- Redactionele noot over «aanschuinen» verwijderd uit de zoogenten-sectie.
+- Ronde 2: Engelse plakenting (standaard, beste keuze voor beginners) staat nu vóór plakenten; kaarten op mobiel compacter (label naast waarde); onderstam «per fruit in detail» en bronnen inklapbaar op mobiel; losse nazorg-regel samengevoegd.
+- Ronde 3: labelkolom in de mobiele kaarten breder (geen afgebroken «ONDERSTAMMEN»); in «Voordat je gaat enten» zijn «Drie woorden» en «Enthout knippen» inklapbaar op mobiel.
+
 ## [0.90.27] - 2026-12-09
 
 ### Changed
