@@ -321,12 +321,24 @@
       $bijschrift = (string) ($block['bijschrift'] ?? $block['alt'] ?? '');
       $alt = (string) ($block['alt'] ?? $bijschrift);
       $tekeningId = preg_replace('/[^a-z0-9-]+/', '', strtolower((string) ($block['id'] ?? 'tekening'))) ?: 'tekening';
+      $tekeningSrc = (!empty($block['src']) && is_string($block['src']) && str_starts_with($block['src'], '/assets/') && ! str_contains($block['src'], '..'))
+          ? (string) $block['src']
+          : '';
+      $vergroot = !empty($block['vergroot']) && $tekeningSrc !== '';
+      $legenda = is_array($block['legenda'] ?? null) ? $block['legenda'] : [];
     @endphp
     <figure class="kb-tekening" data-tekening="{{ $tekeningId }}">
       @if(!empty($block['foto']))
         <x-artikel-picture :id="$block['foto']" sizes="(max-width: 760px) 100vw, 42rem" />
-      @elseif(!empty($block['src']) && is_string($block['src']) && str_starts_with($block['src'], '/assets/'))
-        <img src="{{ $block['src'] }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+      @elseif($tekeningSrc !== '')
+        @if($vergroot)
+          <a class="kb-tekening-vergroot" href="{{ $tekeningSrc }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ $tekeningSrc }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+            <span class="kb-tekening-vergroot-hint">Bekijk groot</span>
+          </a>
+        @else
+          <img src="{{ $tekeningSrc }}" alt="{{ $alt }}" loading="lazy" decoding="async" width="800" height="450">
+        @endif
       @else
         <div class="kb-tekening-placeholder" role="img" aria-label="{{ $alt !== '' ? $alt : 'Tekening volgt later' }}">
           <span class="kb-tekening-label">Tekening volgt</span>
@@ -334,6 +346,28 @@
             <span class="kb-tekening-beschrijving">{{ $alt }}</span>
           @endif
         </div>
+      @endif
+      @if($legenda !== [])
+        <dl class="kb-tekening-legenda">
+          @foreach($legenda as $rij)
+            @if(!is_array($rij))
+              @continue
+            @endif
+            @php
+              $legendaNaam = trim((string) ($rij['naam'] ?? ''));
+              $legendaDetail = trim((string) ($rij['detail'] ?? ''));
+            @endphp
+            @if($legendaNaam === '')
+              @continue
+            @endif
+            <div class="kb-tekening-legenda-rij">
+              <dt>{{ $legendaNaam }}</dt>
+              @if($legendaDetail !== '')
+                <dd>{{ $legendaDetail }}</dd>
+              @endif
+            </div>
+          @endforeach
+        </dl>
       @endif
       @if($bijschrift !== '')
         <figcaption>{{ $bijschrift }}</figcaption>
