@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Schorsenten stap 5: vastzetten, omwikkelen en alle open plekken afdekken</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="120" height="70" x="100" y="110" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="4"/><ellipse cx="160" cy="110" fill="#f2c9a5" stroke="#8a5a3b" opacity=".9" rx="60" ry="16"/><rect width="22" height="80" x="115" y="40" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><rect width="22" height="80" x="183" y="40" fill="#e8c48a" stroke="#163820" stroke-width="1.5" rx="2"/><path fill="#e8833a" d="M126 59c-4-4-3-12 0-14 3 2 4 10 0 14M194 59c-4-4-3-12 0-14 3 2 4 10 0 14"/><path fill="none" stroke="#e8833a" stroke-width="4" d="M100 125q60 15 120 0"/><circle cx="126" cy="105" r="2" fill="#163820"/><circle cx="194" cy="105" r="2" fill="#163820"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Spijkertjes optioneel</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Was over alle open plekken</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Schorsenten stap 5: vastzetten, omwikkelen en alle open plekken afdekken</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Spijkertjes optioneel</text>
+<rect x="100" y="125" width="160" height="65" rx="5" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<rect x="120" y="48" width="22" height="85" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<rect x="218" y="48" width="22" height="85" rx="2" fill="#e8c48a" stroke="#163820" stroke-width="1.6"/>
+<path d="M131 67.5 C126 64 127 56 131 49 C135 56 136 64 131 67.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<path d="M229 67.5 C224 64 225 56 229 49 C233 56 234 64 229 67.5Z" fill="#e8833a" stroke="#163820" stroke-width="0.8"/>
+<ellipse cx="180" cy="124.5" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="131.34" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="138.18" rx="78" ry="6.5" fill="#e8833a" fill-opacity="0.72" stroke="#163820" stroke-width="1"/>
+<ellipse cx="180" cy="125" rx="78" ry="16" fill="#f2c9a5" fill-opacity="0.9" stroke="#8a5a3b" stroke-width="1"/>
+<circle cx="131" cy="120" r="2.2" fill="#163820"/>
+<circle cx="229" cy="120" r="2.2" fill="#163820"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Was over alle open plekken</text>
+</svg>

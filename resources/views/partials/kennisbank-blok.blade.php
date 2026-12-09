@@ -159,8 +159,8 @@
               <img
                 src="{{ $stapSvg }}"
                 alt="{{ $stapAlt }}"
-                width="320"
-                height="200"
+                width="360"
+                height="240"
                 loading="lazy"
                 decoding="async"
               >

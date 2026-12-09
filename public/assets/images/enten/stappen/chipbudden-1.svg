@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" aria-labelledby="t" viewBox="0 0 320 200"><title>Chipbudden stap 1: onderste 30 cm van de onderstam vrijmaken</title><rect width="320" height="200" fill="#eef6ea" rx="12"/><rect width="36" height="160" x="145" y="20" fill="#c49a6c" stroke="#163820" stroke-width="1.5" rx="4"/><path stroke="#5b5550" stroke-dasharray="3 3" stroke-width="2" d="m145 50-25-10M181 70l24-15M145 100l-30 10"/><path fill="none" stroke="#e8833a" stroke-dasharray="5 3" stroke-width="2" d="M145 130h36v50h-36z"/><text x="16" y="24" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Zijscheuten en bladeren weg</text><text x="16" y="185" fill="#163820" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Onderste ±30 cm vrij</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="t">
+  <title id="t">Chipbudden stap 1: onderste 30 cm van de onderstam vrijmaken</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#e8833a"/>
+    </marker>
+    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#163820"/>
+    </marker>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#eef6ea"/>
+  <rect x="0" y="206" width="360" height="34" fill="#eef6ea"/>
+  <line x1="16" y1="206" x2="344" y2="206" stroke="#1f4d2b" stroke-width="0.6" opacity="0.25"/>
+  <text x="16" y="20" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Zijscheuten en bladeren weg</text>
+<rect x="165" y="39" width="38" height="155" rx="2.5" fill="#c49a6c" stroke="#163820" stroke-width="1.6"/>
+<rect x="166.5" y="41" width="2.8" height="151" rx="1" fill="#3d9e4a"/>
+<rect x="198.7" y="41" width="2.8" height="151" rx="1" fill="#3d9e4a"/>
+<path d="M165 55 L135 42" stroke="#5b5550" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M203 80 L232 62" stroke="#5b5550" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M165 110 L130 122" stroke="#5b5550" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="165" y="135" width="38" height="50" fill="none" stroke="#e8833a" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="16" y="222" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#163820">Onderste ±30 cm vrij</text>
+</svg>
