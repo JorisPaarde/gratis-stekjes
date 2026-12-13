@@ -24,6 +24,8 @@ final class MailLabels
         'DeelplekGoedgekeurd' => 'Deelplek goedgekeurd',
         'VerenigingAangemeld' => 'Nieuwe vereniging (beheer)',
         'VerenigingGoedgekeurd' => 'Vereniging goedgekeurd',
+        'VerenigingVerborgen' => 'Vereniging verborgen',
+        'VerenigingVraag' => 'Vraag over vereniging',
         'AccountBestaatAl' => 'Account bestaat al',
     ];
 

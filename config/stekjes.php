@@ -130,6 +130,13 @@ return [
     'admin_password' => env('ADMIN_PASSWORD', ''),
 
     /**
+     * Optionele webhook voor `php artisan verenigingen:pending --notify-webhook`.
+     * Alleen POST bij count > 0. Secret → header X-Webhook-Secret.
+     */
+    'verenigingen_pending_webhook_url' => env('VERENIGINGEN_PENDING_WEBHOOK_URL', ''),
+    'verenigingen_pending_webhook_secret' => env('VERENIGINGEN_PENDING_WEBHOOK_SECRET', ''),
+
+    /**
      * Beheer-mailbox voor meldingen (o.a. nieuwe deelplek-aanmelding).
      * Leeg = MAIL_FROM_ADDRESS. Geen derden; alleen interne admin-mail.
      */

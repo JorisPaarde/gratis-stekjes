@@ -3,6 +3,22 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.29] - 2026-12-13
+
+### Added
+
+- Beheer `/beheer/verenigingen`: actie «Vraag stellen» aan de aanmaker (standaardtekst
+  aanpasbaar), badge «Vraag verstuurd», optionele reden bij verbergen, en automatische
+  mail bij afwijzen/verbergen (vriendelijke standaardtekst of eigen reden).
+- Herbruikbare `VerenigingModeratie`-service voor goedkeuren/verbergen + mails.
+- Artisan `verenigingen:pending` (`--json`, `--notify-webhook`) en
+  `verenigingen:set-status {id} {goedgekeurd|verborgen}` (`--reden=`).
+
+### Changed
+
+- Goedkeuren/verbergen van verenigingen loopt via dezelfde moderatie-service als de
+  Artisan-commando’s (geen dubbele mail-logica in de controller).
+
 ## [0.90.28] - 2026-12-09
 
 ### Changed

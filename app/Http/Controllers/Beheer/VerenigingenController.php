@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Beheer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Vereniging;
+use App\Services\VerenigingModeratie;
 use App\Services\VerenigingVerwijdering;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,25 @@ use Illuminate\View\View;
 
 class VerenigingenController extends Controller
 {
+    public function stelVraag(Request $request, Vereniging $vereniging, VerenigingModeratie $moderatie): RedirectResponse
+    {
+        $vraag = $request->input('vraag');
+        $result = $moderatie->stelVraag(
+            $vereniging,
+            is_string($vraag) ? $vraag : null
+        );
+
+        if (! $result['ok']) {
+            return redirect()
+                ->route('beheer.verenigingen')
+                ->withErrors(['vereniging' => $result['error'] ?? 'Vraag versturen mislukt.']);
+        }
+
+        return redirect()
+            ->route('beheer.verenigingen')
+            ->with('status', $result['message'] ?? 'Vraag verstuurd.');
+    }
+
     public function updateNaam(Request $request, Vereniging $vereniging): RedirectResponse
     {
         $naam = trim(preg_replace('/\s+/', ' ', (string) $request->input('naam')) ?? '');
