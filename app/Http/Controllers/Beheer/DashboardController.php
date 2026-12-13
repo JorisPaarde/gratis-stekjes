@@ -14,7 +14,6 @@ use App\Models\PartnerMarker;
 use App\Models\Report;
 use App\Models\User;
 use App\Models\Vereniging;
-use App\Notifications\VerenigingGoedgekeurd;
 use App\Notifications\VerifyEmailDutch;
 use App\Services\AvgService;
 use App\Services\DeelplekAanmelding;
@@ -22,6 +21,7 @@ use App\Services\Deelplekken;
 use App\Services\Evenementen;
 use App\Services\MilestoneService;
 use App\Services\PartnerMarkers;
+use App\Services\VerenigingModeratie;
 use App\Services\VerenigingService;
 use App\Support\Country;
 use App\Support\SafeMail;
@@ -79,7 +79,9 @@ class DashboardController extends Controller
     public function verenigingen(): View
     {
         $verenigingen = VerenigingService::beschikbaar()
-            ? Vereniging::query()->withCount(['leden' => fn ($q) => $q->members()])
+            ? Vereniging::query()
+                ->with(['maker:id,name,email'])
+                ->withCount(['leden' => fn ($q) => $q->members()])
                 ->orderByRaw("CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END")
                 ->orderByDesc('created_at')
                 ->limit(300)
@@ -150,32 +152,28 @@ class DashboardController extends Controller
         ]));
     }
 
-    /** Vereniging van leden goedkeuren of verbergen. */
-    public function setVerenigingStatus(Request $request, Vereniging $vereniging): RedirectResponse
+    /** Vereniging van leden goedkeuren of verbergen (via VerenigingModeratie). */
+    public function setVerenigingStatus(Request $request, Vereniging $vereniging, VerenigingModeratie $moderatie): RedirectResponse
     {
         $status = (string) $request->input('status');
         abort_unless(in_array($status, [Vereniging::STATUS_APPROVED, Vereniging::STATUS_HIDDEN], true), 422);
 
-        $wasApproved = $vereniging->status === Vereniging::STATUS_APPROVED;
-        $vereniging->update(['status' => $status]);
+        $reden = $request->input('reden');
+        $result = $moderatie->setStatus(
+            $vereniging,
+            $status,
+            is_string($reden) ? $reden : null
+        );
 
-        if (
-            $status === Vereniging::STATUS_APPROVED
-            && ! $wasApproved
-            && $vereniging->approval_mailed_at === null
-            && $vereniging->created_by !== null
-        ) {
-            $maker = $vereniging->maker;
-            if ($maker !== null && filled($maker->email)) {
-                if (SafeMail::notify($maker, new VerenigingGoedgekeurd($vereniging))) {
-                    $vereniging->forceFill(['approval_mailed_at' => now()])->save();
-                }
-            }
+        if (! $result['ok']) {
+            return redirect()
+                ->route('beheer.verenigingen')
+                ->withErrors(['vereniging' => $result['error'] ?? 'Status wijzigen mislukt.']);
         }
 
         return redirect()
             ->route('beheer.verenigingen')
-            ->with('status', $vereniging->naam.($status === Vereniging::STATUS_APPROVED ? ' staat nu op de site.' : ' is verborgen.'));
+            ->with('status', $result['message'] ?? 'Status opgeslagen.');
     }
 
     /** Exclusieve Pionier-badge naar dit lid verplaatsen (er is er maar één). */

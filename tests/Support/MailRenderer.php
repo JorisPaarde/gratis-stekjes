@@ -19,11 +19,14 @@ use App\Notifications\ResetPasswordDutch;
 use App\Notifications\UnverifiedDeletionNoticeDutch;
 use App\Notifications\VerenigingAangemeld;
 use App\Notifications\VerenigingGoedgekeurd;
+use App\Notifications\VerenigingVerborgen;
+use App\Notifications\VerenigingVraag;
 use App\Notifications\VerifyEmailDutch;
 use App\Notifications\VerifyEmailReminderDay14Dutch;
 use App\Notifications\VerifyEmailReminderDay7Dutch;
 use App\Notifications\VerifyEmailReminderDutch;
 use App\Notifications\VerifyPendingEmailDutch;
+use App\Services\VerenigingModeratie;
 use Illuminate\Mail\Markdown;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\URL;
@@ -73,6 +76,8 @@ final class MailRenderer
             'deelplek-goedgekeurd' => new DeelplekGoedgekeurd($plek),
             'vereniging-aangemeld' => new VerenigingAangemeld($vereniging),
             'vereniging-goedgekeurd' => new VerenigingGoedgekeurd($vereniging),
+            'vereniging-verborgen' => new VerenigingVerborgen($vereniging),
+            'vereniging-vraag' => new VerenigingVraag($vereniging, VerenigingModeratie::DEFAULT_VRAAG),
             'partner-aanvraag' => new PartnerAanvraag('Sam', 'Organisatie Voorbeeld', 'gemeente', 'sam@example.com', "Hoi,\n\nDit is een voorbeeldbericht."),
         ];
 

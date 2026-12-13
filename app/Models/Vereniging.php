@@ -38,13 +38,21 @@ class Vereniging extends Model
         'status',
         'created_by',
         'approval_mailed_at',
+        'vraag_tekst',
+        'vraag_mailed_at',
     ];
 
     protected function casts(): array
     {
         return [
             'approval_mailed_at' => 'datetime',
+            'vraag_mailed_at' => 'datetime',
         ];
+    }
+
+    public function heeftOpenstaandeVraag(): bool
+    {
+        return $this->vraag_mailed_at !== null;
     }
 
     public function leden(): BelongsToMany

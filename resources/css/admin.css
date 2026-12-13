@@ -555,6 +555,59 @@
 .status--wacht { background: #fdf0d9; color: #8a5a12; }
 .status--fout { background: #fbe1dc; color: #a03218; }
 .status--uit { background: #ececec; color: #4a4a4a; }
+.status--vraag { background: #e4eef8; color: #1a4a7a; margin-left: .35rem; white-space: normal; }
+
+.beheer-actie-paneel {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 .75rem .25rem 0;
+  max-width: 22rem;
+}
+.beheer-actie-paneel > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.15rem;
+}
+.beheer-actie-paneel > summary::-webkit-details-marker { display: none; }
+.beheer-inline-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line, rgba(26, 18, 16, 0.14));
+  border-radius: 0.55rem;
+  background: #fff;
+}
+.beheer-inline-form label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--forest-deep, #163820);
+}
+.beheer-inline-form textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line, rgba(26, 18, 16, 0.2));
+  border-radius: 0.45rem;
+  resize: vertical;
+}
+.beheer-inline-form .btn {
+  min-height: 44px;
+  align-self: flex-start;
+}
+.beheer-actie-uit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 .75rem .25rem 0;
+}
 
 .beheer-titelrij { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .beheer-zoek { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 .75rem; }

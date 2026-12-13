@@ -458,6 +458,10 @@ Route::middleware('admin')->prefix('beheer')->group(function () {
         ->middleware('throttle:30,1')
         ->whereNumber('vereniging')
         ->name('beheer.verenigingen.status');
+    Route::post('/verenigingen/{vereniging}/vraag', [BeheerVerenigingenController::class, 'stelVraag'])
+        ->middleware('throttle:30,1')
+        ->whereNumber('vereniging')
+        ->name('beheer.verenigingen.vraag');
     Route::post('/verenigingen/{vereniging}/naam', [BeheerVerenigingenController::class, 'updateNaam'])
         ->middleware('throttle:30,1')
         ->whereNumber('vereniging')

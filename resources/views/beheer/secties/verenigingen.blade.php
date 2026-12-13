@@ -5,6 +5,7 @@
     @php
       $verwijderbaar = fn ($v) => \App\Services\VerenigingVerwijdering::verwijderbaar($v);
       $heeftVerwijderbaar = collect($verenigingen)->contains($verwijderbaar);
+      $standaardVraag = \App\Services\VerenigingModeratie::DEFAULT_VRAAG;
     @endphp
     @if($heeftVerwijderbaar)
       {{-- Eigen formulier buiten de tabel: rijen bevatten al formulieren (geen geneste forms). --}}
@@ -21,6 +22,10 @@
         </thead>
         <tbody>
           @foreach($verenigingen as $v)
+            @php
+              $maker = $v->maker;
+              $kanVragen = $maker !== null && filled($maker->email);
+            @endphp
             <tr>
               @if($heeftVerwijderbaar)
                 <td class="beheer-check-col" data-label="Selecteer">
@@ -51,17 +56,54 @@
               <td data-label="Plaats">{{ $v->plaats }}</td>
               <td data-label="Soort">{{ $v->typeLabel() }}</td>
               <td data-label="Leden">{{ $v->leden_count }}</td>
-              <td data-label="Status"><span class="status {{ ['pending' => 'status--wacht', 'approved' => 'status--ok', 'hidden' => 'status--uit'][$v->status] ?? '' }}">{{ ['pending' => 'Wacht op controle', 'approved' => 'Zichtbaar', 'hidden' => 'Verborgen'][$v->status] ?? $v->status }}</span></td>
+              <td data-label="Status">
+                <span class="status {{ ['pending' => 'status--wacht', 'approved' => 'status--ok', 'hidden' => 'status--uit'][$v->status] ?? '' }}">{{ ['pending' => 'Wacht op controle', 'approved' => 'Zichtbaar', 'hidden' => 'Verborgen'][$v->status] ?? $v->status }}</span>
+                @if($v->heeftOpenstaandeVraag())
+                  @php
+                    $vraagBadge = 'Vraag verstuurd';
+                    if ($v->vraag_mailed_at) {
+                        $vraagBadge .= ' · '.$v->vraag_mailed_at->timezone(config('app.timezone'))->format('d-m-Y');
+                    }
+                  @endphp
+                  <span class="status status--vraag" title="{{ $v->vraag_tekst }}">{{ $vraagBadge }}</span>
+                @endif
+              </td>
               <td class="beheer-actions">
-                @foreach(['approved' => 'Goedkeuren', 'hidden' => 'Verbergen'] as $status => $label)
-                  @if($v->status !== $status && ! ($status === 'approved' && $v->json_slug))
-                    <form method="post" action="{{ route('beheer.verenigingen.status', $v) }}">
+                @if($v->status !== 'approved' && ! $v->json_slug)
+                  <form method="post" action="{{ route('beheer.verenigingen.status', $v) }}">
+                    @csrf
+                    <input type="hidden" name="status" value="approved">
+                    <button type="submit" class="linkish">Goedkeuren</button>
+                  </form>
+                @endif
+
+                @if($v->status !== 'hidden')
+                  <details class="beheer-actie-paneel">
+                    <summary class="linkish">Verbergen</summary>
+                    <form method="post" action="{{ route('beheer.verenigingen.status', $v) }}" class="beheer-inline-form">
                       @csrf
-                      <input type="hidden" name="status" value="{{ $status }}">
-                      <button type="submit" class="linkish">{{ $label }}</button>
+                      <input type="hidden" name="status" value="hidden">
+                      <label for="vereniging-reden-{{ $v->id }}">Reden (optioneel, komt in de mail)</label>
+                      <textarea id="vereniging-reden-{{ $v->id }}" name="reden" rows="3" maxlength="1000" placeholder="Laat leeg voor de standaardtekst"></textarea>
+                      <button type="submit" class="btn btn-klein">Verbergen en mailen</button>
                     </form>
-                  @endif
-                @endforeach
+                  </details>
+                @endif
+
+                @if($kanVragen)
+                  <details class="beheer-actie-paneel">
+                    <summary class="linkish">Vraag stellen</summary>
+                    <form method="post" action="{{ route('beheer.verenigingen.vraag', $v) }}" class="beheer-inline-form">
+                      @csrf
+                      <label for="vereniging-vraag-{{ $v->id }}">Vraag aan de aanmaker</label>
+                      <textarea id="vereniging-vraag-{{ $v->id }}" name="vraag" rows="3" maxlength="1000" required>{{ $standaardVraag }}</textarea>
+                      <button type="submit" class="btn btn-klein">Vraag versturen</button>
+                    </form>
+                  </details>
+                @else
+                  <span class="muted beheer-klein beheer-actie-uit" title="Geen aanmaker met e-mailadres">Vraag stellen niet mogelijk</span>
+                @endif
+
                 @if($verwijderbaar($v))
                   <a class="beheer-link-gevaar" href="{{ route('beheer.verenigingen.destroy.confirm', $v) }}">Verwijderen</a>
                 @elseif($v->status === 'hidden' && $v->json_slug)
