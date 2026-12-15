@@ -74,7 +74,7 @@ test('aanbod, home en gratis-planten hebben gescheiden focus', function () {
 
     $home = $this->get(route('home'))->assertOk()->getContent();
     expect($home)->toContain('>Gratis planten ophalen in jouw stad</a>')
-        ->and($home)->toContain('Gratis planten en stekjes delen in je buurt');
+        ->and($home)->toContain('Gratis planten: vind een plant of stekje in je buurt');
 
     $gp = $this->get(route('gratis-planten.index'))->assertOk()->getContent();
     expect($gp)->toContain('ophalen of afhalen per stad')
@@ -89,8 +89,8 @@ test('stekpoeder en bladstek hebben aangescherpte title, H1 en meta', function (
         ->assertSee('Stekpoeder zelf maken', false)
         ->getContent();
 
-    expect($stekpoeder)->toContain('Stekpoeder gebruiken en zelf maken — wanneer niet nodig')
-        ->and($stekpoeder)->toContain('natuurlijk alternatief maakt (wilgenwater)');
+    expect($stekpoeder)->toContain('Stekpoeder maken of gebruiken? Werking en alternatieven')
+        ->and($stekpoeder)->toContain('Lees wat wilgenwater wel en niet doet');
 
     $bladstek = $this->get(route('stektips.artikel', ['slug' => 'bladstek']))
         ->assertOk()

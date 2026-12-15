@@ -92,6 +92,14 @@
         {
             "type": "p",
             "tekst": "Te nat = rotten. Verwijder bedorven blad. Jonge plantjes zijn ideaal om gratis door te geven."
+        },
+        {
+            "type": "h2",
+            "tekst": "Kan elk blad een nieuwe plant worden?"
+        },
+        {
+            "type": "p",
+            "tekst": "Nee, dat hangt af van de soort. Een [[@soort/begonia|begonia vermeerderen met bladstek]] kan bijvoorbeeld wel. Bij [[@soort/anthurium|anthurium vermeerderen]] gebruik je een deel met wortels; bij [[@soort/monstera|monstera stekken]] is een stengelstuk met een knoop nodig. Zoek daarom eerst de tips voor jouw plant op."
         }
     ],
     "bronnen": [
