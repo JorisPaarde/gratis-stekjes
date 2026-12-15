@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.30] - 2026-12-15
+
+### Added
+
+- Dertien Natuurstad-tuinen in Rotterdam op de deelplekkenkaart, elk met een
+  zadenruilkast, plus de organisatiepagina Stichting Natuurstad Rotterdam
+  (`/organisaties/natuurstad`). Openingstijden staan er alleen bij als
+  Natuurstad ze noemt (Geelkruid en Valkenburgsingel hebben er geen).
+  Bron: https://www.natuurstad.nl/
+
 ## [0.90.29] - 2026-12-13
 
 ### Added
