@@ -532,6 +532,68 @@
         "kopieertekst": "De stekmaand van de STEKchallenge was in november. Lees hoe het werkte en deel je stekken met #STEKchallenge. Meer op gratisplanten.nl/stekchallenge",
         "meta_description": "De stekmaand van de STEKchallenge van Carpe Vitam was in november. Lees hoe het werkte: stekken thuis, op school, in de buurt of op het werk."
       }
+    },
+    {
+      "slug": "natuurstad",
+      "naam": "Stichting Natuurstad Rotterdam",
+      "type": "initiatief",
+      "plaats": "Rotterdam",
+      "website": "https://www.natuurstad.nl/",
+      "bron_url": "https://www.natuurstad.nl/",
+      "kort": "Stichting met educatieve tuinen in Rotterdam. In dertien tuinen staat een zadenruilkast, en die staan op mijn kaart met deelplekken. Openingstijden en tuinpagina’s staan op natuurstad.nl.",
+      "deelplek_slugs": [
+        "natuurstad-botanische-tuin-kralingen",
+        "natuurstad-de-enk",
+        "natuurstad-de-kooi",
+        "natuurstad-de-molenwei",
+        "natuurstad-de-oedenstee",
+        "natuurstad-de-wilgenhof",
+        "natuurstad-essenburgsingel",
+        "natuurstad-geelkruid",
+        "natuurstad-lieven-de-key",
+        "natuurstad-pietersdijk",
+        "natuurstad-tamarinde",
+        "natuurstad-valkenburgsingel",
+        "natuurstad-vreelust"
+      ],
+      "links": [
+        {
+          "label": "Instagram Botanische Tuin Kralingen",
+          "url": "https://www.instagram.com/botanische_tuin_kralingen/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin De Enk",
+          "url": "https://www.instagram.com/educatievetuin.de.enk/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin & Stadsboerderij De Kooi",
+          "url": "https://www.instagram.com/educatievetuin_dekooi/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin & Stadsboerderij De Molenwei",
+          "url": "https://www.instagram.com/de_molenwei/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin & Stadsboerderij De Oedenstee",
+          "url": "https://www.instagram.com/de_oedenstee/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin Essenburgsingel",
+          "url": "https://www.instagram.com/essenburgsingel.natuurstad/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin Geelkruid",
+          "url": "https://www.instagram.com/geelkruid.natuurstad/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin Valkenburgsingel",
+          "url": "https://www.instagram.com/et_valkenburgsingel/"
+        },
+        {
+          "label": "Instagram Educatieve Tuin Vreelust",
+          "url": "https://www.instagram.com/vreelust.natuurstad/"
+        }
+      ]
     }
   ]
 }
