@@ -35,7 +35,7 @@ test('kernroutes hebben unieke title-tags volgens keyword-onderzoek', function (
     $routes = [
         [
             'get' => route('home'),
-            'expect' => 'Gratis planten en stekjes delen in je buurt · Gratis planten',
+            'expect' => 'Gratis planten: vind een plant of stekje in je buurt',
             'h1' => 'Gratis planten, stekjes en zaden bij jou in de buurt',
         ],
         [
@@ -114,7 +114,7 @@ test('kernroutes hebben unieke title-tags volgens keyword-onderzoek', function (
         ],
         [
             'get' => route('stektips.artikel', ['slug' => 'stekpoeder']),
-            'expect' => 'Stekpoeder gebruiken en zelf maken — wanneer niet nodig',
+            'expect' => 'Stekpoeder maken of gebruiken? Werking en alternatieven',
         ],
         [
             'get' => route('stektips.artikel', ['slug' => 'permacultuur-gilde-voedselbos']),

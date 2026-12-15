@@ -13,7 +13,7 @@
   <h1 class="page-title">{{ $title }}</h1>
   <div class="stack">
     <article class="soft-card">
-      <h3><a href="{{ route('stektips.artikel', ['slug' => 'wilgenwater']) }}">Wilgenwater</a></h3>
+      <h3><a href="{{ route('stektips.artikel', ['slug' => 'wilgenwater']) }}">Wilgenwater maken: stappen en beperkingen</a></h3>
       <p>Knip jonge wilgentakjes in stukjes, zet ze 24 tot 48 uur in koud water (liefst regenwater) of laat ze trekken in kokend water. Het bevat IBA (een wortelhormoon) en salicylzuur. De hoeveelheid is laag en niet bekend. Het helpt dus een beetje, maar geeft geen garantie.</p>
     </article>
     <article class="soft-card">

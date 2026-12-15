@@ -28,6 +28,10 @@
     ];
   @endphp
 
+  @if($filters['q'] === '' && ($filters['categorie'] === '' || $filters['categorie'] === 'stekken'))
+    <p>Zoek je een specifieke plant? Lees <a href="{{ route('stektips.show', ['slug' => 'salie']) }}">salie (Salvia officinalis) stekken</a>, <a href="{{ route('stektips.show', ['slug' => 'anthurium']) }}">anthurium (flamingoplant) vermeerderen</a>, <a href="{{ route('stektips.show', ['slug' => 'scindapsus']) }}">scindapsus stekken</a> of <a href="{{ route('stektips.show', ['slug' => 'hosta']) }}">hosta scheuren</a>. De methode verschilt per soort; een los blad is niet altijd geschikt.</p>
+  @endif
+
   <form class="stektips-zoek" method="get" action="{{ route('stektips.index') }}" role="search">
     @include('partials.plant-zoeker', ['zoekId' => 'stektips-q', 'zoekValue' => $filters['q']])
     <details class="stektips-meer-filters" @if($hasExtraFilters) open @endif>

@@ -15,8 +15,8 @@ return [
     ],
 
     'meta' => [
-        'title' => 'Gratis planten en stekjes delen in je buurt', // zoekwoordenonderzoek (UniquePageTitlesTest)
-        'description' => 'Deel gratis planten, stekjes en zaden met mensen bij jou in de buurt in Nederland en België. Zoek op plaats, postcode of plant, haal het zelf op of bied zelf iets aan.',
+        'title' => 'Gratis planten: vind een plant of stekje in je buurt',
+        'description' => 'Een gratis plant of stekje zoeken? Vind wat mensen in je buurt weggeven. Zoek op plaats of plant, spreek af en haal zelf op. Je kunt ook planten aanbieden.',
     ],
 
 ];
