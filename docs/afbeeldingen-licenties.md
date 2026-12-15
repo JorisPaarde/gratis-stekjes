@@ -50,17 +50,19 @@ Geen foto’s van meerbomen.nu. Geen hotlinking. Herdownloaden/verversen: `php s
 ## Social images (`public/assets/og/`)
 
 Open Graph-afbeeldingen (1200×630) voor delen op WhatsApp, LinkedIn, Facebook enz. Gegenereerd met
-`node scripts/og-images.mjs` (Playwright nodig; zie kop van het script).
+`python3 scripts/og-images.py` (of `node scripts/og-images.mjs`); zie [genereren en deployen](og-images.md).
 
 | Bestand | Foto | Licentie |
 |---|---|---|
 | `standaard.jpg`, `home.jpg`, `hoe-werkt-het.jpg`, `stektips.jpg` | home-v2 Pexels-foto's (delen, stekjes, aanmelden) | Pexels License |
 | `aanbod.jpg`, `deelplekken.jpg` | kaartvoorbeeld (home-v2 `kaart`) | ODbL, «© OpenStreetMap-bijdragers» staat in de afbeelding |
-| `gratis-planten.jpg`, `stad/*.jpg` | geen foto (eigen icoon) | eigen werk |
+| `gratis-planten.jpg`, `stad/*.jpg`, `organisatie/*.jpg` en overige titelkaarten | geen foto (eigen logo) | eigen werk |
+| `vermeerderen.jpg` | home-v2 aanmelden | Pexels License |
+| `artikel/*.jpg` | eigen hero- of kaartfoto via `resources/data/artikel-fotos.json`, indien aanwezig | Unsplash License; fotograaf staat zichtbaar op de kaart |
+| `initiatief/*.jpg` | foto uit `data/uitgelichte-initiatieven.json`, indien aanwezig | bestaande toestemming en bronvermelding; maker staat zichtbaar op de kaart |
 | `soort/*.jpg` | soortfoto uit `data/soort-afbeeldingen.json` | licentie van de foto (meestal CC BY-SA); maker + licentie staan zichtbaar in de afbeelding. Als bewerking vallen deze afbeeldingen onder dezelfde licentie. |
 
-Nieuwe soort of stad? Draai `node scripts/og-images.mjs soort` of `… stad`. Een test controleert dat elke stektip en
-elke stad een eigen afbeelding heeft.
+Nieuwe soort, stad, artikel of organisatie? Draai `python3 scripts/og-images.py` en neem de beelden en het manifest mee in de wijziging. Tests controleren dekking, afmetingen en bestandsgrootte.
 
 ## Badges
 

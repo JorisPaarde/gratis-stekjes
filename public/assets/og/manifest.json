@@ -1,0 +1,1082 @@
+{
+  "/": {
+    "alt": "Gratis planten, stekjes en zaden bij jou in de buurt",
+    "path": "/assets/og/home.jpg"
+  },
+  "/aanbod": {
+    "alt": "Gratis planten, stekjes en zaden ophalen",
+    "path": "/assets/og/aanbod.jpg"
+  },
+  "/agenda": {
+    "alt": "Groene activiteiten en uitdeeldagen",
+    "path": "/assets/og/agenda.jpg"
+  },
+  "/deelplekken": {
+    "alt": "Plantenasiels, plantenbiebs en ruilkastjes",
+    "path": "/assets/og/deelplekken.jpg"
+  },
+  "/gratis-planten": {
+    "alt": "Gratis planten in jouw stad",
+    "path": "/assets/og/gratis-planten.jpg"
+  },
+  "/gratis-planten/alkmaar": {
+    "alt": "Gratis planten in Alkmaar",
+    "path": "/assets/og/stad/alkmaar.jpg"
+  },
+  "/gratis-planten/almelo": {
+    "alt": "Gratis planten in Almelo",
+    "path": "/assets/og/stad/almelo.jpg"
+  },
+  "/gratis-planten/almere": {
+    "alt": "Gratis planten in Almere",
+    "path": "/assets/og/stad/almere.jpg"
+  },
+  "/gratis-planten/alphen-aan-den-rijn": {
+    "alt": "Gratis planten in Alphen aan den Rijn",
+    "path": "/assets/og/stad/alphen-aan-den-rijn.jpg"
+  },
+  "/gratis-planten/amersfoort": {
+    "alt": "Gratis planten in Amersfoort",
+    "path": "/assets/og/stad/amersfoort.jpg"
+  },
+  "/gratis-planten/amsterdam": {
+    "alt": "Gratis planten in Amsterdam",
+    "path": "/assets/og/stad/amsterdam.jpg"
+  },
+  "/gratis-planten/antwerpen": {
+    "alt": "Gratis planten in Antwerpen",
+    "path": "/assets/og/stad/antwerpen.jpg"
+  },
+  "/gratis-planten/apeldoorn": {
+    "alt": "Gratis planten in Apeldoorn",
+    "path": "/assets/og/stad/apeldoorn.jpg"
+  },
+  "/gratis-planten/arnhem": {
+    "alt": "Gratis planten in Arnhem",
+    "path": "/assets/og/stad/arnhem.jpg"
+  },
+  "/gratis-planten/breda": {
+    "alt": "Gratis planten in Breda",
+    "path": "/assets/og/stad/breda.jpg"
+  },
+  "/gratis-planten/brussel": {
+    "alt": "Gratis planten in Brussel",
+    "path": "/assets/og/stad/brussel.jpg"
+  },
+  "/gratis-planten/delft": {
+    "alt": "Gratis planten in Delft",
+    "path": "/assets/og/stad/delft.jpg"
+  },
+  "/gratis-planten/den-bosch": {
+    "alt": "Gratis planten in Den Bosch",
+    "path": "/assets/og/stad/den-bosch.jpg"
+  },
+  "/gratis-planten/den-haag": {
+    "alt": "Gratis planten in Den Haag",
+    "path": "/assets/og/stad/den-haag.jpg"
+  },
+  "/gratis-planten/den-helder": {
+    "alt": "Gratis planten in Den Helder",
+    "path": "/assets/og/stad/den-helder.jpg"
+  },
+  "/gratis-planten/deventer": {
+    "alt": "Gratis planten in Deventer",
+    "path": "/assets/og/stad/deventer.jpg"
+  },
+  "/gratis-planten/dordrecht": {
+    "alt": "Gratis planten in Dordrecht",
+    "path": "/assets/og/stad/dordrecht.jpg"
+  },
+  "/gratis-planten/ede": {
+    "alt": "Gratis planten in Ede",
+    "path": "/assets/og/stad/ede.jpg"
+  },
+  "/gratis-planten/eindhoven": {
+    "alt": "Gratis planten in Eindhoven",
+    "path": "/assets/og/stad/eindhoven.jpg"
+  },
+  "/gratis-planten/emmen": {
+    "alt": "Gratis planten in Emmen",
+    "path": "/assets/og/stad/emmen.jpg"
+  },
+  "/gratis-planten/groningen": {
+    "alt": "Gratis planten in Groningen",
+    "path": "/assets/og/stad/groningen.jpg"
+  },
+  "/gratis-planten/haarlem": {
+    "alt": "Gratis planten in Haarlem",
+    "path": "/assets/og/stad/haarlem.jpg"
+  },
+  "/gratis-planten/haarlemmermeer": {
+    "alt": "Gratis planten in Haarlemmermeer",
+    "path": "/assets/og/stad/haarlemmermeer.jpg"
+  },
+  "/gratis-planten/heerlen": {
+    "alt": "Gratis planten in Heerlen",
+    "path": "/assets/og/stad/heerlen.jpg"
+  },
+  "/gratis-planten/helmond": {
+    "alt": "Gratis planten in Helmond",
+    "path": "/assets/og/stad/helmond.jpg"
+  },
+  "/gratis-planten/hengelo": {
+    "alt": "Gratis planten in Hengelo",
+    "path": "/assets/og/stad/hengelo.jpg"
+  },
+  "/gratis-planten/hilversum": {
+    "alt": "Gratis planten in Hilversum",
+    "path": "/assets/og/stad/hilversum.jpg"
+  },
+  "/gratis-planten/leeuwarden": {
+    "alt": "Gratis planten in Leeuwarden",
+    "path": "/assets/og/stad/leeuwarden.jpg"
+  },
+  "/gratis-planten/leiden": {
+    "alt": "Gratis planten in Leiden",
+    "path": "/assets/og/stad/leiden.jpg"
+  },
+  "/gratis-planten/lelystad": {
+    "alt": "Gratis planten in Lelystad",
+    "path": "/assets/og/stad/lelystad.jpg"
+  },
+  "/gratis-planten/lommel": {
+    "alt": "Gratis planten in Lommel",
+    "path": "/assets/og/stad/lommel.jpg"
+  },
+  "/gratis-planten/maastricht": {
+    "alt": "Gratis planten in Maastricht",
+    "path": "/assets/og/stad/maastricht.jpg"
+  },
+  "/gratis-planten/namen": {
+    "alt": "Gratis planten in Namen",
+    "path": "/assets/og/stad/namen.jpg"
+  },
+  "/gratis-planten/nijmegen": {
+    "alt": "Gratis planten in Nijmegen",
+    "path": "/assets/og/stad/nijmegen.jpg"
+  },
+  "/gratis-planten/purmerend": {
+    "alt": "Gratis planten in Purmerend",
+    "path": "/assets/og/stad/purmerend.jpg"
+  },
+  "/gratis-planten/roosendaal": {
+    "alt": "Gratis planten in Roosendaal",
+    "path": "/assets/og/stad/roosendaal.jpg"
+  },
+  "/gratis-planten/rotterdam": {
+    "alt": "Gratis planten in Rotterdam",
+    "path": "/assets/og/stad/rotterdam.jpg"
+  },
+  "/gratis-planten/schiedam": {
+    "alt": "Gratis planten in Schiedam",
+    "path": "/assets/og/stad/schiedam.jpg"
+  },
+  "/gratis-planten/spijkenisse": {
+    "alt": "Gratis planten in Spijkenisse",
+    "path": "/assets/og/stad/spijkenisse.jpg"
+  },
+  "/gratis-planten/tilburg": {
+    "alt": "Gratis planten in Tilburg",
+    "path": "/assets/og/stad/tilburg.jpg"
+  },
+  "/gratis-planten/utrecht": {
+    "alt": "Gratis planten in Utrecht",
+    "path": "/assets/og/stad/utrecht.jpg"
+  },
+  "/gratis-planten/venlo": {
+    "alt": "Gratis planten in Venlo",
+    "path": "/assets/og/stad/venlo.jpg"
+  },
+  "/gratis-planten/vlaardingen": {
+    "alt": "Gratis planten in Vlaardingen",
+    "path": "/assets/og/stad/vlaardingen.jpg"
+  },
+  "/gratis-planten/westland": {
+    "alt": "Gratis planten in Westland",
+    "path": "/assets/og/stad/westland.jpg"
+  },
+  "/gratis-planten/zaanstad": {
+    "alt": "Gratis planten in Zaanstad",
+    "path": "/assets/og/stad/zaanstad.jpg"
+  },
+  "/gratis-planten/zoetermeer": {
+    "alt": "Gratis planten in Zoetermeer",
+    "path": "/assets/og/stad/zoetermeer.jpg"
+  },
+  "/gratis-planten/zwolle": {
+    "alt": "Gratis planten in Zwolle",
+    "path": "/assets/og/stad/zwolle.jpg"
+  },
+  "/gratis-tuinplanten": {
+    "alt": "Gratis tuinplanten delen en ophalen",
+    "path": "/assets/og/gratis-tuinplanten.jpg"
+  },
+  "/gratis-zaden": {
+    "alt": "Gratis zaden delen en zaaien",
+    "path": "/assets/og/gratis-zaden.jpg"
+  },
+  "/help-mee": {
+    "alt": "Help mee: geef groen door",
+    "path": "/assets/og/help-mee.jpg"
+  },
+  "/hoe-werkt-het": {
+    "alt": "Zo werkt gratis planten delen",
+    "path": "/assets/og/hoe-werkt-het.jpg"
+  },
+  "/hulpmiddelen": {
+    "alt": "Hulpmiddelen voor stekken en zaaien",
+    "path": "/assets/og/hulpmiddelen.jpg"
+  },
+  "/initiatieven": {
+    "alt": "Groene initiatieven om aan mee te doen",
+    "path": "/assets/og/initiatieven.jpg"
+  },
+  "/invasieve-soorten": {
+    "alt": "Welke planten kun je beter niet delen?",
+    "path": "/assets/og/invasieve-soorten.jpg"
+  },
+  "/organisaties": {
+    "alt": "Organisaties die groen delen",
+    "path": "/assets/og/organisaties.jpg"
+  },
+  "/organisaties/carpe-vitam": {
+    "alt": "Carpe Vitam",
+    "path": "/assets/og/organisatie/carpe-vitam.jpg"
+  },
+  "/organisaties/eetbaar-fryslan": {
+    "alt": "Eetbaar Fryslân",
+    "path": "/assets/og/organisatie/eetbaar-fryslan.jpg"
+  },
+  "/organisaties/eetbaargoed": {
+    "alt": "Eetbaargoed",
+    "path": "/assets/og/organisatie/eetbaargoed.jpg"
+  },
+  "/organisaties/het-bomenproject": {
+    "alt": "Het Bomenproject",
+    "path": "/assets/og/organisatie/het-bomenproject.jpg"
+  },
+  "/organisaties/meerbomen-nu": {
+    "alt": "MeerBomen Nu",
+    "path": "/assets/og/organisatie/meerbomen-nu.jpg"
+  },
+  "/organisaties/natuurstad": {
+    "alt": "Stichting Natuurstad Rotterdam",
+    "path": "/assets/og/organisatie/natuurstad.jpg"
+  },
+  "/organisaties/netwerk-voedselbosbouw": {
+    "alt": "Netwerk Voedselbosbouw",
+    "path": "/assets/og/organisatie/netwerk-voedselbosbouw.jpg"
+  },
+  "/organisaties/permacultuur-nederland": {
+    "alt": "Permacultuur Nederland",
+    "path": "/assets/og/organisatie/permacultuur-nederland.jpg"
+  },
+  "/organisaties/plantaardig-middelburg": {
+    "alt": "Plantaardig Middelburg",
+    "path": "/assets/og/organisatie/plantaardig-middelburg.jpg"
+  },
+  "/organisaties/plantenasiel-haarlem": {
+    "alt": "Plantenasiel Haarlem",
+    "path": "/assets/og/organisatie/plantenasiel-haarlem.jpg"
+  },
+  "/organisaties/plantenasiel-houten": {
+    "alt": "Plantenasiel Houten",
+    "path": "/assets/og/organisatie/plantenasiel-houten.jpg"
+  },
+  "/organisaties/plantenasiel-leiden": {
+    "alt": "Plantenasiel Leiden",
+    "path": "/assets/og/organisatie/plantenasiel-leiden.jpg"
+  },
+  "/organisaties/plantenasiel-zeist": {
+    "alt": "Plantenasiel Zeist",
+    "path": "/assets/og/organisatie/plantenasiel-zeist.jpg"
+  },
+  "/organisaties/plantenhuis-utrecht": {
+    "alt": "Het Plantenhuis (Plantenasiel Utrecht)",
+    "path": "/assets/og/organisatie/plantenhuis-utrecht.jpg"
+  },
+  "/organisaties/steenbreek": {
+    "alt": "Stichting Steenbreek",
+    "path": "/assets/og/organisatie/steenbreek.jpg"
+  },
+  "/organisaties/stekjesroute": {
+    "alt": "Stekjesroute",
+    "path": "/assets/og/organisatie/stekjesroute.jpg"
+  },
+  "/organisaties/struikroven": {
+    "alt": "Stichting Struikroven",
+    "path": "/assets/og/organisatie/struikroven.jpg"
+  },
+  "/organisaties/velt": {
+    "alt": "Velt Nederland",
+    "path": "/assets/og/organisatie/velt.jpg"
+  },
+  "/organisaties/voedsel-uit-het-bos": {
+    "alt": "Vereniging Voedsel uit het Bos",
+    "path": "/assets/og/organisatie/voedsel-uit-het-bos.jpg"
+  },
+  "/organisaties/voedselbosbouw": {
+    "alt": "Stichting Voedselbosbouw Nederland",
+    "path": "/assets/og/organisatie/voedselbosbouw.jpg"
+  },
+  "/organisaties/zadenbibliotheek-nederland": {
+    "alt": "Zadenbibliotheek Nederland",
+    "path": "/assets/og/organisatie/zadenbibliotheek-nederland.jpg"
+  },
+  "/organisaties/zadenbibliotheek-utrecht": {
+    "alt": "Zadenbibliotheek Utrecht",
+    "path": "/assets/og/organisatie/zadenbibliotheek-utrecht.jpg"
+  },
+  "/stekchallenge": {
+    "alt": "STEKchallenge: de stekmaand van Carpe Vitam",
+    "path": "/assets/og/initiatief/stekchallenge.jpg"
+  },
+  "/stektips": {
+    "alt": "Zelf planten stekken, zaaien en snoeien",
+    "path": "/assets/og/stektips.jpg"
+  },
+  "/stektips/aardbei": {
+    "alt": "Stektip: Aardbei",
+    "path": "/assets/og/soort/aardbei.jpg"
+  },
+  "/stektips/aardpeer": {
+    "alt": "Stektip: Aardpeer",
+    "path": "/assets/og/soort/aardpeer.jpg"
+  },
+  "/stektips/abrikoos": {
+    "alt": "Stektip: Abrikoos",
+    "path": "/assets/og/soort/abrikoos.jpg"
+  },
+  "/stektips/agapanthus": {
+    "alt": "Stektip: Agapanthus",
+    "path": "/assets/og/soort/agapanthus.jpg"
+  },
+  "/stektips/akelei": {
+    "alt": "Stektip: Akelei",
+    "path": "/assets/og/soort/akelei.jpg"
+  },
+  "/stektips/aloe-vera": {
+    "alt": "Stektip: Aloe vera",
+    "path": "/assets/og/soort/aloe-vera.jpg"
+  },
+  "/stektips/anthurium": {
+    "alt": "Stektip: Anthurium",
+    "path": "/assets/og/soort/anthurium.jpg"
+  },
+  "/stektips/appel": {
+    "alt": "Stektip: Appelboom",
+    "path": "/assets/og/soort/appel.jpg"
+  },
+  "/stektips/appelbes": {
+    "alt": "Stektip: Appelbes",
+    "path": "/assets/og/soort/appelbes.jpg"
+  },
+  "/stektips/artikel/afleggen": {
+    "alt": "Afleggen en marcotteren: wortels aan de moederplant",
+    "path": "/assets/og/artikel/afleggen.jpg"
+  },
+  "/stektips/artikel/bladstek": {
+    "alt": "Bladstek: zo stek je uit één blad",
+    "path": "/assets/og/artikel/bladstek.jpg"
+  },
+  "/stektips/artikel/fruitbomen-enten": {
+    "alt": "Fruitbomen enten: plakenten, spleetenten, oculeren",
+    "path": "/assets/og/artikel/fruitbomen-enten.jpg"
+  },
+  "/stektips/artikel/fruitboom-uit-pit-of-zaad": {
+    "alt": "Fruitboom uit pit of zaad: wat kun je verwachten",
+    "path": "/assets/og/artikel/fruitboom-uit-pit-of-zaad.jpg"
+  },
+  "/stektips/artikel/hortensia-snoeien": {
+    "alt": "Hortensia snoeien",
+    "path": "/assets/og/artikel/hortensia-snoeien.jpg"
+  },
+  "/stektips/artikel/kopstek-en-scheutstek": {
+    "alt": "Kopstek en scheutstek: zacht hout in lente en vroege zomer",
+    "path": "/assets/og/artikel/kopstek-en-scheutstek.jpg"
+  },
+  "/stektips/artikel/kruiden-vermeerderen": {
+    "alt": "Kruiden vermeerderen: zaaien, stekken, scheuren",
+    "path": "/assets/og/artikel/kruiden-vermeerderen.jpg"
+  },
+  "/stektips/artikel/lavendel-snoeien": {
+    "alt": "Lavendel snoeien",
+    "path": "/assets/og/artikel/lavendel-snoeien.jpg"
+  },
+  "/stektips/artikel/marcotteren": {
+    "alt": "Marcotteren (luchtafleggen)",
+    "path": "/assets/og/artikel/marcotteren.jpg"
+  },
+  "/stektips/artikel/monstera-stekken-in-water": {
+    "alt": "Monstera stekken in water",
+    "path": "/assets/og/artikel/monstera-stekken-in-water.jpg"
+  },
+  "/stektips/artikel/natuurlijk-bewortelen": {
+    "alt": "Natuurlijk bewortelen",
+    "path": "/assets/og/artikel/natuurlijk-bewortelen.jpg"
+  },
+  "/stektips/artikel/olijfboom-snoeien": {
+    "alt": "Olijfboom snoeien",
+    "path": "/assets/og/artikel/olijfboom-snoeien.jpg"
+  },
+  "/stektips/artikel/olijfboom-stekken": {
+    "alt": "Olijfboom stekken",
+    "path": "/assets/og/artikel/olijfboom-stekken.jpg"
+  },
+  "/stektips/artikel/onderstammen-per-fruitboom": {
+    "alt": "Onderstammen per fruitboom",
+    "path": "/assets/og/artikel/onderstammen-per-fruitboom.jpg"
+  },
+  "/stektips/artikel/permacultuur-gilde-voedselbos": {
+    "alt": "Permacultuur, gilde en voedselbos",
+    "path": "/assets/og/artikel/permacultuur-gilde-voedselbos.jpg"
+  },
+  "/stektips/artikel/rozen-snoeien": {
+    "alt": "Rozen snoeien",
+    "path": "/assets/og/artikel/rozen-snoeien.jpg"
+  },
+  "/stektips/artikel/rozen-stekken": {
+    "alt": "Rozen stekken",
+    "path": "/assets/og/artikel/rozen-stekken.jpg"
+  },
+  "/stektips/artikel/scheuren": {
+    "alt": "Scheuren en delen: van één plant meerdere maken",
+    "path": "/assets/og/artikel/scheuren.jpg"
+  },
+  "/stektips/artikel/scheuren-en-afleggen": {
+    "alt": "Scheuren en afleggen: vermeerderen zonder stekglas",
+    "path": "/assets/og/artikel/scheuren-en-afleggen.jpg"
+  },
+  "/stektips/artikel/snoeiafval-als-stek": {
+    "alt": "Snoeien en snoeiafval als stek",
+    "path": "/assets/og/artikel/snoeiafval-als-stek.jpg"
+  },
+  "/stektips/artikel/snoeien": {
+    "alt": "Snoeien: wanneer en hoe per plant",
+    "path": "/assets/og/artikel/snoeien.jpg"
+  },
+  "/stektips/artikel/stekgrond-zelf-maken": {
+    "alt": "Stekgrond zelf maken (turfarm / peat-free)",
+    "path": "/assets/og/artikel/stekgrond-zelf-maken.jpg"
+  },
+  "/stektips/artikel/stekken": {
+    "alt": "Stekken: zo maak je gratis nieuwe planten",
+    "path": "/assets/og/artikel/stekken.jpg"
+  },
+  "/stektips/artikel/stekken-in-water-of-grond": {
+    "alt": "Stekken in water of in grond?",
+    "path": "/assets/og/artikel/stekken-in-water-of-grond.jpg"
+  },
+  "/stektips/artikel/stekpoeder": {
+    "alt": "Stekpoeder: gebruiken, zelf maken en alternatieven",
+    "path": "/assets/og/artikel/stekpoeder.jpg"
+  },
+  "/stektips/artikel/uitlopers": {
+    "alt": "Uitlopers, kindjes en bollen: planten die zichzelf vermeerderen",
+    "path": "/assets/og/artikel/uitlopers.jpg"
+  },
+  "/stektips/artikel/vermeerderen": {
+    "alt": "Planten vermeerderen: alle manieren op een rij",
+    "path": "/assets/og/artikel/vermeerderen.jpg"
+  },
+  "/stektips/artikel/vijg-snoeien": {
+    "alt": "Vijg snoeien",
+    "path": "/assets/og/artikel/vijg-snoeien.jpg"
+  },
+  "/stektips/artikel/vlinderstruik-snoeien": {
+    "alt": "Vlinderstruik snoeien",
+    "path": "/assets/og/artikel/vlinderstruik-snoeien.jpg"
+  },
+  "/stektips/artikel/vlinderstruik-stekken": {
+    "alt": "Vlinderstruik stekken",
+    "path": "/assets/og/artikel/vlinderstruik-stekken.jpg"
+  },
+  "/stektips/artikel/wanneer-stekken": {
+    "alt": "Wanneer stekken? Seizoenskalender",
+    "path": "/assets/og/artikel/wanneer-stekken.jpg"
+  },
+  "/stektips/artikel/wilgenwater": {
+    "alt": "Wilgenwater maken: natuurlijk stekhormoon",
+    "path": "/assets/og/artikel/wilgenwater.jpg"
+  },
+  "/stektips/artikel/winterhoutstek": {
+    "alt": "Winterhoutstek: stekken in de rustperiode",
+    "path": "/assets/og/artikel/winterhoutstek.jpg"
+  },
+  "/stektips/artikel/wortelstek": {
+    "alt": "Wortelstek: vermeerderen uit wortelstukken",
+    "path": "/assets/og/artikel/wortelstek.jpg"
+  },
+  "/stektips/artikel/zaaien": {
+    "alt": "Zaaien en zaad oogsten: gratis planten uit zaad",
+    "path": "/assets/og/artikel/zaaien.jpg"
+  },
+  "/stektips/artikel/zomerstek-halfhoutstek": {
+    "alt": "Zomerstek en halfhoutstek",
+    "path": "/assets/og/artikel/zomerstek-halfhoutstek.jpg"
+  },
+  "/stektips/artisjok": {
+    "alt": "Stektip: Artisjok",
+    "path": "/assets/og/soort/artisjok.jpg"
+  },
+  "/stektips/basilicum": {
+    "alt": "Stektip: Basilicum",
+    "path": "/assets/og/soort/basilicum.jpg"
+  },
+  "/stektips/begonia": {
+    "alt": "Stektip: Begonia",
+    "path": "/assets/og/soort/begonia.jpg"
+  },
+  "/stektips/bieslook": {
+    "alt": "Stektip: Bieslook",
+    "path": "/assets/og/soort/bieslook.jpg"
+  },
+  "/stektips/blauwe-bes": {
+    "alt": "Stektip: Blauwe bes",
+    "path": "/assets/og/soort/blauwe-bes.jpg"
+  },
+  "/stektips/blauwe-regen": {
+    "alt": "Stektip: Blauwe regen",
+    "path": "/assets/og/soort/blauwe-regen.jpg"
+  },
+  "/stektips/bosaardbei": {
+    "alt": "Stektip: Bosaardbei",
+    "path": "/assets/og/soort/bosaardbei.jpg"
+  },
+  "/stektips/bosbes": {
+    "alt": "Stektip: Bosbes",
+    "path": "/assets/og/soort/bosbes.jpg"
+  },
+  "/stektips/braam": {
+    "alt": "Stektip: Braam",
+    "path": "/assets/og/soort/braam.jpg"
+  },
+  "/stektips/brandnetel": {
+    "alt": "Stektip: Brandnetel",
+    "path": "/assets/og/soort/brandnetel.jpg"
+  },
+  "/stektips/buxus": {
+    "alt": "Stektip: Buxus",
+    "path": "/assets/og/soort/buxus.jpg"
+  },
+  "/stektips/calathea": {
+    "alt": "Stektip: Calathea",
+    "path": "/assets/og/soort/calathea.jpg"
+  },
+  "/stektips/citroenmelisse": {
+    "alt": "Stektip: Citroenmelisse",
+    "path": "/assets/og/soort/citroenmelisse.jpg"
+  },
+  "/stektips/citroenverbena": {
+    "alt": "Stektip: Citroenverbena",
+    "path": "/assets/og/soort/citroenverbena.jpg"
+  },
+  "/stektips/clematis": {
+    "alt": "Stektip: Clematis",
+    "path": "/assets/og/soort/clematis.jpg"
+  },
+  "/stektips/dagkoekoeksbloem": {
+    "alt": "Stektip: Dagkoekoeksbloem",
+    "path": "/assets/og/soort/dagkoekoeksbloem.jpg"
+  },
+  "/stektips/daglelie": {
+    "alt": "Stektip: Daglelie",
+    "path": "/assets/og/soort/daglelie.jpg"
+  },
+  "/stektips/dahlia": {
+    "alt": "Stektip: Dahlia",
+    "path": "/assets/og/soort/dahlia.jpg"
+  },
+  "/stektips/daslook": {
+    "alt": "Stektip: Daslook",
+    "path": "/assets/og/soort/daslook.jpg"
+  },
+  "/stektips/dieffenbachia": {
+    "alt": "Stektip: Dieffenbachia",
+    "path": "/assets/og/soort/dieffenbachia.jpg"
+  },
+  "/stektips/dotterbloem": {
+    "alt": "Stektip: Dotterbloem",
+    "path": "/assets/og/soort/dotterbloem.jpg"
+  },
+  "/stektips/dragon": {
+    "alt": "Stektip: Dragon",
+    "path": "/assets/og/soort/dragon.jpg"
+  },
+  "/stektips/druif": {
+    "alt": "Stektip: Druif",
+    "path": "/assets/og/soort/druif.jpg"
+  },
+  "/stektips/duindoorn": {
+    "alt": "Stektip: Duindoorn",
+    "path": "/assets/og/soort/duindoorn.jpg"
+  },
+  "/stektips/duizendblad": {
+    "alt": "Stektip: Duizendblad",
+    "path": "/assets/og/soort/duizendblad.jpg"
+  },
+  "/stektips/echeveria": {
+    "alt": "Stektip: Echeveria",
+    "path": "/assets/og/soort/echeveria.jpg"
+  },
+  "/stektips/echt-ijzerhard": {
+    "alt": "Stektip: Echt ijzerhard",
+    "path": "/assets/og/soort/echt-ijzerhard.jpg"
+  },
+  "/stektips/eeuwig-moes": {
+    "alt": "Stektip: Eeuwig moes",
+    "path": "/assets/og/soort/eeuwig-moes.jpg"
+  },
+  "/stektips/eucalyptus": {
+    "alt": "Stektip: Eucalyptus",
+    "path": "/assets/og/soort/eucalyptus.jpg"
+  },
+  "/stektips/forsythia": {
+    "alt": "Stektip: Forsythia",
+    "path": "/assets/og/soort/forsythia.jpg"
+  },
+  "/stektips/framboos": {
+    "alt": "Stektip: Framboos",
+    "path": "/assets/og/soort/framboos.jpg"
+  },
+  "/stektips/fuchsia": {
+    "alt": "Stektip: Fuchsia",
+    "path": "/assets/og/soort/fuchsia.jpg"
+  },
+  "/stektips/gele-kornoelje": {
+    "alt": "Stektip: Gele kornoelje",
+    "path": "/assets/og/soort/gele-kornoelje.jpg"
+  },
+  "/stektips/gele-lis": {
+    "alt": "Stektip: Gele lis",
+    "path": "/assets/og/soort/gele-lis.jpg"
+  },
+  "/stektips/gevlekt-longkruid": {
+    "alt": "Stektip: Gevlekt longkruid",
+    "path": "/assets/og/soort/gevlekt-longkruid.jpg"
+  },
+  "/stektips/gewone-brunel": {
+    "alt": "Stektip: Gewone brunel",
+    "path": "/assets/og/soort/gewone-brunel.jpg"
+  },
+  "/stektips/gewone-margriet": {
+    "alt": "Stektip: Gewone margriet",
+    "path": "/assets/og/soort/gewone-margriet.jpg"
+  },
+  "/stektips/goede-hendrik": {
+    "alt": "Stektip: Goede Hendrik",
+    "path": "/assets/og/soort/goede-hendrik.jpg"
+  },
+  "/stektips/gojibes": {
+    "alt": "Stektip: Gojibes",
+    "path": "/assets/og/soort/gojibes.jpg"
+  },
+  "/stektips/graslelie": {
+    "alt": "Stektip: Graslelie",
+    "path": "/assets/og/soort/graslelie.jpg"
+  },
+  "/stektips/grote-kattenstaart": {
+    "alt": "Stektip: Kattestaart",
+    "path": "/assets/og/soort/grote-kattenstaart.jpg"
+  },
+  "/stektips/gulden-sleutelbloem": {
+    "alt": "Stektip: Gulden sleutelbloem",
+    "path": "/assets/og/soort/gulden-sleutelbloem.jpg"
+  },
+  "/stektips/hazelaar": {
+    "alt": "Stektip: Hazelaar",
+    "path": "/assets/og/soort/hazelaar.jpg"
+  },
+  "/stektips/heemst": {
+    "alt": "Stektip: Heemst",
+    "path": "/assets/og/soort/heemst.jpg"
+  },
+  "/stektips/herfstaster": {
+    "alt": "Stektip: Herfstaster",
+    "path": "/assets/og/soort/herfstaster.jpg"
+  },
+  "/stektips/herfstolijfwilg": {
+    "alt": "Stektip: Herfstolijfwilg",
+    "path": "/assets/og/soort/herfstolijfwilg.jpg"
+  },
+  "/stektips/heuchera": {
+    "alt": "Stektip: Heuchera",
+    "path": "/assets/og/soort/heuchera.jpg"
+  },
+  "/stektips/hondsroos": {
+    "alt": "Stektip: Hondsroos",
+    "path": "/assets/og/soort/hondsroos.jpg"
+  },
+  "/stektips/honingbes": {
+    "alt": "Stektip: Honingbes",
+    "path": "/assets/og/soort/honingbes.jpg"
+  },
+  "/stektips/hortensia": {
+    "alt": "Stektip: Hortensia",
+    "path": "/assets/og/soort/hortensia.jpg"
+  },
+  "/stektips/hosta": {
+    "alt": "Stektip: Hosta",
+    "path": "/assets/og/soort/hosta.jpg"
+  },
+  "/stektips/huislook": {
+    "alt": "Stektip: Huislook",
+    "path": "/assets/og/soort/huislook.jpg"
+  },
+  "/stektips/iris": {
+    "alt": "Stektip: Iris",
+    "path": "/assets/og/soort/iris.jpg"
+  },
+  "/stektips/jadeplant": {
+    "alt": "Stektip: Jadeplant",
+    "path": "/assets/og/soort/jadeplant.jpg"
+  },
+  "/stektips/japanse-wijnbes": {
+    "alt": "Stektip: Japanse wijnbes",
+    "path": "/assets/og/soort/japanse-wijnbes.jpg"
+  },
+  "/stektips/jostabes": {
+    "alt": "Stektip: Jostabes",
+    "path": "/assets/og/soort/jostabes.jpg"
+  },
+  "/stektips/kaaps-viooltje": {
+    "alt": "Stektip: Kaaps viooltje",
+    "path": "/assets/og/soort/kaaps-viooltje.jpg"
+  },
+  "/stektips/kaasjeskruid": {
+    "alt": "Stektip: Kaasjeskruid",
+    "path": "/assets/og/soort/kaasjeskruid.jpg"
+  },
+  "/stektips/kalanchoe": {
+    "alt": "Stektip: Kalanchoë",
+    "path": "/assets/og/soort/kalanchoe.jpg"
+  },
+  "/stektips/kamperfoelie": {
+    "alt": "Stektip: Kamperfoelie",
+    "path": "/assets/og/soort/kamperfoelie.jpg"
+  },
+  "/stektips/kardoen": {
+    "alt": "Stektip: Kardoen",
+    "path": "/assets/og/soort/kardoen.jpg"
+  },
+  "/stektips/kattenkruid": {
+    "alt": "Stektip: Kattenkruid",
+    "path": "/assets/og/soort/kattenkruid.jpg"
+  },
+  "/stektips/kers": {
+    "alt": "Stektip: Kersenboom",
+    "path": "/assets/og/soort/kers.jpg"
+  },
+  "/stektips/kerstcactus": {
+    "alt": "Stektip: Kerstcactus",
+    "path": "/assets/og/soort/kerstcactus.jpg"
+  },
+  "/stektips/kerstroos": {
+    "alt": "Stektip: Kerstroos",
+    "path": "/assets/og/soort/kerstroos.jpg"
+  },
+  "/stektips/kettinghart": {
+    "alt": "Stektip: Kettinghart",
+    "path": "/assets/og/soort/kettinghart.jpg"
+  },
+  "/stektips/kiwi": {
+    "alt": "Stektip: Kiwi",
+    "path": "/assets/og/soort/kiwi.jpg"
+  },
+  "/stektips/kiwibes": {
+    "alt": "Stektip: Kiwibes",
+    "path": "/assets/og/soort/kiwibes.jpg"
+  },
+  "/stektips/klimop": {
+    "alt": "Stektip: Klimop",
+    "path": "/assets/og/soort/klimop.jpg"
+  },
+  "/stektips/knoopkruid": {
+    "alt": "Stektip: Knoopkruid",
+    "path": "/assets/og/soort/knoopkruid.jpg"
+  },
+  "/stektips/koninginnekruid": {
+    "alt": "Stektip: Koninginnekruid",
+    "path": "/assets/og/soort/koninginnekruid.jpg"
+  },
+  "/stektips/kruisbes": {
+    "alt": "Stektip: Kruisbes",
+    "path": "/assets/og/soort/kruisbes.jpg"
+  },
+  "/stektips/kweepeer": {
+    "alt": "Stektip: Kweepeer",
+    "path": "/assets/og/soort/kweepeer.jpg"
+  },
+  "/stektips/laurier": {
+    "alt": "Stektip: Laurier",
+    "path": "/assets/og/soort/laurier.jpg"
+  },
+  "/stektips/laurierkers": {
+    "alt": "Stektip: Laurierkers",
+    "path": "/assets/og/soort/laurierkers.jpg"
+  },
+  "/stektips/lavas": {
+    "alt": "Stektip: Lavas",
+    "path": "/assets/og/soort/lavas.jpg"
+  },
+  "/stektips/lavendel": {
+    "alt": "Stektip: Lavendel",
+    "path": "/assets/og/soort/lavendel.jpg"
+  },
+  "/stektips/lepelplant": {
+    "alt": "Stektip: Lepelplant",
+    "path": "/assets/og/soort/lepelplant.jpg"
+  },
+  "/stektips/liguster": {
+    "alt": "Stektip: Liguster",
+    "path": "/assets/og/soort/liguster.jpg"
+  },
+  "/stektips/lijsterbes": {
+    "alt": "Stektip: Lijsterbes",
+    "path": "/assets/og/soort/lijsterbes.jpg"
+  },
+  "/stektips/look-zonder-look": {
+    "alt": "Stektip: Look-zonder-look",
+    "path": "/assets/og/soort/look-zonder-look.jpg"
+  },
+  "/stektips/meidoorn": {
+    "alt": "Stektip: Meidoorn",
+    "path": "/assets/og/soort/meidoorn.jpg"
+  },
+  "/stektips/mierikswortel": {
+    "alt": "Stektip: Mierikswortel",
+    "path": "/assets/og/soort/mierikswortel.jpg"
+  },
+  "/stektips/mispel": {
+    "alt": "Stektip: Mispel",
+    "path": "/assets/og/soort/mispel.jpg"
+  },
+  "/stektips/moerasspirea": {
+    "alt": "Stektip: Moerasspirea",
+    "path": "/assets/og/soort/moerasspirea.jpg"
+  },
+  "/stektips/moerbei": {
+    "alt": "Stektip: Moerbei",
+    "path": "/assets/og/soort/moerbei.jpg"
+  },
+  "/stektips/monstera": {
+    "alt": "Stektip: Monstera",
+    "path": "/assets/og/soort/monstera.jpg"
+  },
+  "/stektips/munt": {
+    "alt": "Stektip: Munt",
+    "path": "/assets/og/soort/munt.jpg"
+  },
+  "/stektips/oleander": {
+    "alt": "Stektip: Oleander",
+    "path": "/assets/og/soort/oleander.jpg"
+  },
+  "/stektips/ooievaarsbek": {
+    "alt": "Stektip: Ooievaarsbek",
+    "path": "/assets/og/soort/ooievaarsbek.jpg"
+  },
+  "/stektips/oregano": {
+    "alt": "Stektip: Oregano",
+    "path": "/assets/og/soort/oregano.jpg"
+  },
+  "/stektips/palmkool": {
+    "alt": "Stektip: Palmkool",
+    "path": "/assets/og/soort/palmkool.jpg"
+  },
+  "/stektips/passiebloem": {
+    "alt": "Stektip: Passiebloem",
+    "path": "/assets/og/soort/passiebloem.jpg"
+  },
+  "/stektips/peer": {
+    "alt": "Stektip: Perenboom",
+    "path": "/assets/og/soort/peer.jpg"
+  },
+  "/stektips/pelargonium": {
+    "alt": "Stektip: Geranium",
+    "path": "/assets/og/soort/pelargonium.jpg"
+  },
+  "/stektips/peperomia": {
+    "alt": "Stektip: Peperomia",
+    "path": "/assets/og/soort/peperomia.jpg"
+  },
+  "/stektips/perzik": {
+    "alt": "Stektip: Perzikboom",
+    "path": "/assets/og/soort/perzik.jpg"
+  },
+  "/stektips/philodendron": {
+    "alt": "Stektip: Philodendron",
+    "path": "/assets/og/soort/philodendron.jpg"
+  },
+  "/stektips/phlox": {
+    "alt": "Stektip: Phlox",
+    "path": "/assets/og/soort/phlox.jpg"
+  },
+  "/stektips/pilea": {
+    "alt": "Stektip: Pannenkoekplant",
+    "path": "/assets/og/soort/pilea.jpg"
+  },
+  "/stektips/pioenroos": {
+    "alt": "Stektip: Pioenroos",
+    "path": "/assets/og/soort/pioenroos.jpg"
+  },
+  "/stektips/pothos": {
+    "alt": "Stektip: Pothos",
+    "path": "/assets/og/soort/pothos.jpg"
+  },
+  "/stektips/pruim": {
+    "alt": "Stektip: Pruimenboom",
+    "path": "/assets/og/soort/pruim.jpg"
+  },
+  "/stektips/rabarber": {
+    "alt": "Stektip: Rabarber",
+    "path": "/assets/og/soort/rabarber.jpg"
+  },
+  "/stektips/rhododendron": {
+    "alt": "Stektip: Rhododendron",
+    "path": "/assets/og/soort/rhododendron.jpg"
+  },
+  "/stektips/robertskruid": {
+    "alt": "Stektip: Robertskruid",
+    "path": "/assets/og/soort/robertskruid.jpg"
+  },
+  "/stektips/rode-bes": {
+    "alt": "Stektip: Rode bes",
+    "path": "/assets/og/soort/rode-bes.jpg"
+  },
+  "/stektips/rode-kornoelje": {
+    "alt": "Stektip: Rode kornoelje",
+    "path": "/assets/og/soort/rode-kornoelje.jpg"
+  },
+  "/stektips/rozemarijn": {
+    "alt": "Stektip: Rozemarijn",
+    "path": "/assets/og/soort/rozemarijn.jpg"
+  },
+  "/stektips/rubberplant": {
+    "alt": "Stektip: Rubberplant",
+    "path": "/assets/og/soort/rubberplant.jpg"
+  },
+  "/stektips/ruig-klokje": {
+    "alt": "Stektip: Ruig klokje",
+    "path": "/assets/og/soort/ruig-klokje.jpg"
+  },
+  "/stektips/salie": {
+    "alt": "Stektip: Salie",
+    "path": "/assets/og/soort/salie.jpg"
+  },
+  "/stektips/sansevieria": {
+    "alt": "Stektip: Sansevieria",
+    "path": "/assets/og/soort/sansevieria.jpg"
+  },
+  "/stektips/scindapsus": {
+    "alt": "Stektip: Scindapsus",
+    "path": "/assets/og/soort/scindapsus.jpg"
+  },
+  "/stektips/sedum": {
+    "alt": "Stektip: Sedum",
+    "path": "/assets/og/soort/sedum.jpg"
+  },
+  "/stektips/sering": {
+    "alt": "Stektip: Sering",
+    "path": "/assets/og/soort/sering.jpg"
+  },
+  "/stektips/siergras": {
+    "alt": "Stektip: Siergras",
+    "path": "/assets/og/soort/siergras.jpg"
+  },
+  "/stektips/sleedoorn": {
+    "alt": "Stektip: Sleedoorn",
+    "path": "/assets/og/soort/sleedoorn.jpg"
+  },
+  "/stektips/smeerwortel": {
+    "alt": "Stektip: Smeerwortel",
+    "path": "/assets/og/soort/smeerwortel.jpg"
+  },
+  "/stektips/syngonium": {
+    "alt": "Stektip: Syngonium",
+    "path": "/assets/og/soort/syngonium.jpg"
+  },
+  "/stektips/tamme-kastanje": {
+    "alt": "Stektip: Tamme kastanje",
+    "path": "/assets/og/soort/tamme-kastanje.jpg"
+  },
+  "/stektips/tijm": {
+    "alt": "Stektip: Tijm",
+    "path": "/assets/og/soort/tijm.jpg"
+  },
+  "/stektips/toscaanse-jasmijn": {
+    "alt": "Stektip: Toscaanse jasmijn",
+    "path": "/assets/og/soort/toscaanse-jasmijn.jpg"
+  },
+  "/stektips/tradescantia": {
+    "alt": "Stektip: Tradescantia",
+    "path": "/assets/og/soort/tradescantia.jpg"
+  },
+  "/stektips/tuinhibiscus": {
+    "alt": "Stektip: Tuinhibiscus",
+    "path": "/assets/og/soort/tuinhibiscus.jpg"
+  },
+  "/stektips/turkse-rabarber": {
+    "alt": "Stektip: Turkse rabarber",
+    "path": "/assets/og/soort/turkse-rabarber.jpg"
+  },
+  "/stektips/vijg": {
+    "alt": "Stektip: Vijg",
+    "path": "/assets/og/soort/vijg.jpg"
+  },
+  "/stektips/vingerhoedskruid": {
+    "alt": "Stektip: Vingerhoedskruid",
+    "path": "/assets/og/soort/vingerhoedskruid.jpg"
+  },
+  "/stektips/walnoot": {
+    "alt": "Stektip: Walnoot",
+    "path": "/assets/og/soort/walnoot.jpg"
+  },
+  "/stektips/watermunt": {
+    "alt": "Stektip: Watermunt",
+    "path": "/assets/og/soort/watermunt.jpg"
+  },
+  "/stektips/wilde-peen": {
+    "alt": "Stektip: Wilde peen",
+    "path": "/assets/og/soort/wilde-peen.jpg"
+  },
+  "/stektips/wilg": {
+    "alt": "Stektip: Wilg",
+    "path": "/assets/og/soort/wilg.jpg"
+  },
+  "/stektips/zamioculcas": {
+    "alt": "Stektip: Zamioculcas",
+    "path": "/assets/og/soort/zamioculcas.jpg"
+  },
+  "/stektips/zevenblad": {
+    "alt": "Stektip: Zevenblad",
+    "path": "/assets/og/soort/zevenblad.jpg"
+  },
+  "/stektips/zonnehoed": {
+    "alt": "Stektip: Zonnehoed",
+    "path": "/assets/og/soort/zonnehoed.jpg"
+  },
+  "/stektips/zuring": {
+    "alt": "Stektip: Zuring",
+    "path": "/assets/og/soort/zuring.jpg"
+  },
+  "/stektips/zwarte-bes": {
+    "alt": "Stektip: Zwarte bes",
+    "path": "/assets/og/soort/zwarte-bes.jpg"
+  },
+  "/stektips/zwarte-vlier": {
+    "alt": "Stektip: Zwarte vlier",
+    "path": "/assets/og/soort/zwarte-vlier.jpg"
+  },
+  "/struikroven": {
+    "alt": "Struikroven redt planten van de sloop",
+    "path": "/assets/og/initiatief/struikroven.jpg"
+  },
+  "/vermeerderen": {
+    "alt": "Zelf planten vermeerderen",
+    "path": "/assets/og/vermeerderen.jpg"
+  },
+  "/voor-organisaties": {
+    "alt": "Samen planten delen in jouw buurt",
+    "path": "/assets/og/voor-organisaties.jpg"
+  }
+}
