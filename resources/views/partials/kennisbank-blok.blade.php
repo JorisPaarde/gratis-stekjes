@@ -65,7 +65,7 @@
     @break
 
   @case('tip')
-    <aside class="kb-tip" role="note">
+    <aside @if(!empty($block['anker'])) id="{{ $block['anker'] }}" @endif class="kb-tip" role="note">
       <span class="kb-tip-icoon" aria-hidden="true">💡</span>
       <div>
         @if(!empty($block['titel']))<p class="kb-tip-titel">{{ $block['titel'] }}</p>@endif

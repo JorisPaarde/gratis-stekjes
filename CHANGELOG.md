@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.32] - 2026-12-18
+
+### Changed
+
+- Fruitbomen enten: tip bij «Entmes en entwas» over goede enttangen (zoals Scionon
+  GraftingSystems) als veiliger alternatief voor een vlijmscherp entmes. De tip
+  heeft het anker `#enttang`.
+
 ## [0.90.31] - 2026-12-18
 
 ### Changed
