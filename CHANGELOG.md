@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.31] - 2026-12-18
+
+### Changed
+
+- Fruitbomen enten: tip bij «Enthout knippen en bewaren» om enthout niet in een
+  koelkast met fruit te bewaren (fruit geeft ethyleen af). Het blok heeft het
+  anker `#enthout-bewaren`.
+
 ## [0.90.30] - 2026-12-15
 
 ### Added
