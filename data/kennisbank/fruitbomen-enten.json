@@ -206,6 +206,7 @@
     {
       "type": "uitklap",
       "titel": "Enthout knippen en bewaren",
+      "anker": "enthout-bewaren",
       "variant": "neutraal",
       "open": true,
       "dicht_mobiel": true,
@@ -213,6 +214,7 @@
         "Knip in december–januari rechte, eenjarige takken met bladknoppen (geen dikke bloemknoppen).",
         "Dikte: ongeveer als een potlood. Bronnen noemen ongeveer 6–15 mm. Ongeveer even dik als de onderstam is ideaal.",
         "Bewaar het enthout met een etiket koud en vochtig: ingegraven of ingekuild buiten, of in een plastic zak in de koelkast.",
+        "Bewaar enthout nooit in een koelkast waar ook fruit ligt, zoals appels of peren. Fruit geeft het verouderingshormoon ethyleen af, en dat kan het enthout en de knoppen beschadigen.",
         "Bij het enten moet het enthout nog in winterrust zijn, terwijl de onderstam al aan de groei mag zijn."
       ]
     },
