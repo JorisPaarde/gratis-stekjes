@@ -136,3 +136,11 @@ test('entpagina\'s zijn scanbaar: samenvatting, feiten, uitklappers en tabel als
         ->and($onderstam)->toContain('Kan het op meidoorn?')
         ->and($onderstam)->toContain('data-label="Geschikte onderstammen"');
 });
+
+test('fruitbomen-enten toont de ethyleen-tip en het anker enthout-bewaren op het uitklapblok', function () {
+    $html = $this->get(route('stektips.artikel', ['slug' => 'fruitbomen-enten']))->assertOk()->getContent();
+
+    expect($html)->toContain('id="enthout-bewaren"')
+        ->and($html)->toContain('verouderingshormoon ethyleen')
+        ->and($html)->toContain('koelkast waar ook fruit ligt');
+});
