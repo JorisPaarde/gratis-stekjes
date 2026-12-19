@@ -14,6 +14,15 @@ declare(strict_types=1);
 return [
 
     'organisaties' => [
+        'eetbaargoed' => [
+            'seo_title' => 'Eetbaargoed in Vaassen: eetbare planten op afspraak',
+        ],
+        'plantenasiel-zeist' => [
+            'seo_title' => 'Plantenasiel Zeist: tuinplanten brengen en gratis halen',
+        ],
+        'plantenasiel-houten' => [
+            'seo_title' => 'Plantenasiel Houten bij De Krachtfabriek',
+        ],
         'plantenasiel-haarlem' => [
             'seo_title' => 'Plantenasiel Haarlem: dinsdagavond in wijkcentrum Alleman',
             'seo_description' => 'Planten en stekjes brengen of ophalen bij Plantenasiel Haarlem, Jan Sluyterslaan 11. Dinsdag 19.00–21.00 uur. Vrijwillige bijdrage, reserveren kan niet.',

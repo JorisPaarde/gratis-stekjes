@@ -33,6 +33,10 @@
     @endforeach
   @endif
 
+  <h2>Wat controleer je vóór je bezoek?</h2>
+  <p>Bekijk op de website van Plantenasiel Leiden of de openingstijden nog kloppen en welke planten je kunt brengen of ophalen. Het aanbod wisselt. Neem eventueel een tas of doos mee om een plant rechtop te vervoeren.</p>
+  <p>Liever rechtstreeks bij iemand afhalen? Bekijk <a href="{{ route('gratis-planten.show', ['stad' => 'leiden']) }}">gratis planten en stekjes in Leiden</a>.</p>
+
   <h2>Een plant aanbieden</h2>
   <p>Heb je een plant die niet meer in huis past? Breng die tijdens de openingstijden naar Broedplaats Hazewind. Op de site van Goed Leiden staat dat oude planten daar met zorg worden opgevangen. Twijfel je of je plant past? Kijk op hun website of stuur een bericht via Facebook of Instagram.</p>
 

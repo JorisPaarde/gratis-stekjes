@@ -2,9 +2,9 @@
     "slug": "stekpoeder",
     "titel": "Stekpoeder: gebruiken, zelf maken en alternatieven",
     "h1": "Stekpoeder: gebruiken, zelf maken en alternatieven",
-    "seo_title": "Stekpoeder gebruiken en zelf maken — wanneer niet nodig",
+    "seo_title": "Stekpoeder maken of gebruiken? Werking en alternatieven",
     "samenvatting": "Wat stekpoeder doet, hoe je het gebruikt, hoe je een natuurlijk alternatief maakt (wilgenwater) en wanneer timing en stekgrond genoeg zijn.",
-    "meta_description": "Wat stekpoeder doet, hoe je het gebruikt, hoe je een natuurlijk alternatief maakt (wilgenwater) en wanneer timing en stekgrond genoeg zijn.",
+    "meta_description": "Stekpoeder maken? Lees wat wilgenwater wel en niet doet, hoe je stekpoeder gebruikt en wanneer je plant zonder kan. Met links naar werkwijze en stekgrond.",
     "zoekwoorden": [
         "stekpoeder",
         "stekpoeder gebruiken",
@@ -49,7 +49,7 @@
         },
         {
             "type": "p",
-            "tekst": "Gebruik stekpoeder spaarzaam en alleen op verse snijvlakken. Dip het onderste uiteinde licht in het poeder, tik overtollig poeder af en zet de stek meteen in luchtige stekgrond. Te veel poeder helpt niet beter. Bij makkelijke soorten (wilg, munt, veel kamerplanten en bessen) is stekpoeder vaak overbodig: goede timing en stekgrond doen het werk."
+            "tekst": "Volg de verpakking van het stekpoeder: toepassing en dosering kunnen verschillen. Gebruik het op het verse snijvlak, tik overtollig poeder af en zet de stek in luchtige stekgrond. Te veel poeder helpt niet beter. Bij makkelijk wortelende soorten, zoals wilg, is stekpoeder vaak niet nodig."
         },
         {
             "type": "h2",
@@ -57,7 +57,7 @@
         },
         {
             "type": "p",
-            "tekst": "Een huisgemaakt alternatief is wilgenwater: week jonge wilgentwijgen in water en gebruik dat vocht bij het stekken. Wilgen bevatten natuurlijke stoffen die beworteling kunnen stimuleren. Exacte dosering verschilt per plant; zie [[wilgenwater|wilgenwater]] voor de werkwijze. Zelf poeder mengen met chemicaliën thuis is niet nodig en niet aan te raden."
+            "tekst": "Zoek je hoe je stekpoeder zelf maakt? Wilgenwater is een vloeibaar huisgemaakt alternatief, geen poeder met een bekende dosering wortelhormoon. Je maakt het door verse wilgentwijgen in water te laten trekken. Het effect is onzeker en verschilt per plant. Volg de stappen bij [[wilgenwater|wilgenwater maken]]; succes begint met gezond stekmateriaal en passende [[stekgrond-zelf-maken|stekgrond]]."
         },
         {
             "type": "h2",
@@ -77,13 +77,21 @@
                 "Juiste seizoen en methode (kalender).",
                 "Gezond, jong materiaal en schone snede.",
                 "Luchtige, peat-free stekgrond en vochtigheid zonder natte voeten.",
-                "Mild: wilgenwater als huisgemaakte stimulans.",
+                "Wilgenwater eventueel proberen; resultaat is niet gegarandeerd.",
                 "Pas bij hardnekkige soorten: spaarzaam commercieel stekpoeder overwegen."
             ]
         },
         {
             "type": "p",
             "tekst": "Op Gratis planten geef ik de voorkeur aan methoden die je met snoeihout en hergebruikte bakjes kunt delen — zonder afhankelijkheid van wegwerpproducten."
+        },
+        {
+            "type": "h2",
+            "tekst": "Is stekpoeder hetzelfde als stekgrond?"
+        },
+        {
+            "type": "p",
+            "tekst": "Nee. Stekpoeder is een hulpmiddel bij beworteling. Stekgrond is het mengsel waarin de stek staat. Voor thuiskwekers zijn luchtigheid en passende vochtigheid belangrijk."
         }
     ],
     "bronnen": [

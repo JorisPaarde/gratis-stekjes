@@ -23,7 +23,7 @@ class ContentPageController extends Controller
     public function hulpmiddelen(): View
     {
         return view('pages.hulpmiddelen', [
-            'title' => 'Wilgenwater en hulpmiddelen voor stekjes',
+            'title' => 'Hulpmiddelen voor stekken: grond, potten en gereedschap',
             'metaDescription' => 'Wilgenwater, stekpoeder, potten, stekgrond en gereedschap: wat je nodig hebt om stekjes te laten wortelen, en wat je zelf kunt maken.',
             'canonical' => route('hulpmiddelen'),
         ]);

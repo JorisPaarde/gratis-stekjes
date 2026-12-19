@@ -34,6 +34,10 @@
     <p>{{ $alinea }}</p>
   @endforeach
 
+  <h2>Wat controleer je vóór je bezoek?</h2>
+  <p>Bekijk op de website van Plantenasiel Haarlem of de openingstijden nog kloppen en welke planten je kunt brengen of ophalen. Het aanbod wisselt. Neem eventueel een tas of doos mee om een plant rechtop te vervoeren.</p>
+  <p>Liever rechtstreeks bij iemand afhalen? Bekijk <a href="{{ route('gratis-planten.show', ['stad' => 'haarlem']) }}">gratis planten en stekjes in Haarlem</a>.</p>
+
   <h2>Een plant aanbieden</h2>
   <p>Kamerplanten en stekjes zijn welkom, tuinplanten niet. Ook potten, mosstokken en potgrond kunnen ze gebruiken. Breng ze langs tijdens de openingstijden. Bij twijfel kun je het asiel een bericht met een foto sturen; vertel waarom de plant weg mag en of er beestjes op zitten.</p>
 
