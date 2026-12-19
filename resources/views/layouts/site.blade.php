@@ -7,14 +7,16 @@
   @php($noindex = (bool) config('site.noindex') || app()->environment('staging'))
   @php($accountNoindex = request()->is('account', 'account/*', 'berichtmail/*', 'activatieherinnering/*'))
   @php($documentTitle = \App\Support\SeoTitle::document($__env->yieldContent('title')))
-  @php($ogPad = trim($__env->yieldContent('og_image')) ?: (string) config('site.og_image', '/assets/og/standaard.jpg'))
-  @php($ogImage = \App\Support\CanonicalUrl::asset($ogPad))
+  @php($socialImage = \App\Support\SocialImage::resolve(request()->getPathInfo(), $__env->yieldContent('og_image'), $documentTitle))
+  @php($ogImage = $socialImage['url'])
   <title>{{ $documentTitle }}</title>
   <meta name="description" content="@yield('meta_description', config('site.description'))">
   @if($noindex || $accountNoindex)
   <meta name="robots" content="noindex, nofollow">
   @elseif(trim($__env->yieldContent('robots')) !== '')
   <meta name="robots" content="@yield('robots')">
+  @else
+  <meta name="robots" content="max-image-preview:large">
   @endif
   @hasSection('canonical')
   <link rel="canonical" href="@yield('canonical')">
@@ -28,14 +30,13 @@
   <meta property="og:url" content="@yield('canonical')">
   @endif
   <meta property="og:image" content="{{ $ogImage }}">
-  @if(str_starts_with($ogPad, '/assets/og/'))
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/jpeg">
-  @endif
-  <meta property="og:image:alt" content="{{ $documentTitle }}">
+  <meta property="og:image:width" content="{{ $socialImage['width'] }}">
+  <meta property="og:image:height" content="{{ $socialImage['height'] }}">
+  <meta property="og:image:type" content="{{ $socialImage['type'] }}">
+  <meta property="og:image:alt" content="{{ $socialImage['alt'] }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ $ogImage }}">
+  <meta name="twitter:image:alt" content="{{ $socialImage['alt'] }}">
   <meta name="theme-color" content="{{ config('site.theme_color') }}">
   <meta name="application-name" content="{{ $siteName }}">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -48,7 +49,7 @@
   <link rel="icon" type="image/png" href="{{ asset('assets/icons/icon-192.png') }}?v={{ config('site.version') }}" sizes="192x192">
   <link rel="apple-touch-icon" href="{{ asset('assets/icons/apple-touch-icon.png') }}?v={{ config('site.version') }}">
   @isset($schema)
-  <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>
+  <script type="application/ld+json">{!! json_encode(\App\Support\SocialImage::schema($schema, $ogImage), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>
   @endisset
   @stack('head')
 </head>
