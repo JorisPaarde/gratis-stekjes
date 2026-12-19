@@ -3,6 +3,14 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.33] - 2026-12-19
+
+### Changed
+
+- SEO-verbeteringen uit Search Console (posities 4-8 en 9-15, klikratio): betere titels,
+  omschrijvingen, ophaaluitleg en verwijzingen per zoekintentie; besluiten over
+  kannibalisatie vastgelegd in `docs/seo/20261215/`.
+
 ## [0.90.32] - 2026-12-18
 
 ### Changed

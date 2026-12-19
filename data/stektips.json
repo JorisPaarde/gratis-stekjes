@@ -243,8 +243,8 @@
           "tekst": "Als een deel is aangeslagen, kun je het gratis doorgeven via het aanbod in de buurt."
         }
       ],
-      "seo_title": "Anthurium stekken: scheuren of stek met wortel",
-      "h1": "Anthurium stekken: zo doe je het",
+      "seo_title": "Anthurium (flamingoplant) stekken: delen met wortels",
+      "h1": "Anthurium (flamingoplant) stekken en scheuren",
       "meta_description": "Anthurium stekken: scheuren of stek met wortelstuk bij het verpotten. Wat je nodig hebt, wanneer, stappen en veelgemaakte fouten."
     },
     {
@@ -1638,7 +1638,19 @@
       "waarschuwing": "Twee verschillende rassen nodig voor een goede bestuiving en oogst.",
       "ervaringen": "",
       "bronnen": "RHS — Hardwood cuttings — https://www.rhs.org.uk/propagation/hardwood-cuttings",
-      "kort": "Stek of afleggen; twee rassen nodig"
+      "kort": "Stek of afleggen; twee rassen nodig",
+      "seo_title": "Honingbes stekken: zomerstek, winterstek of afleggen",
+      "meta_description": "Honingbes stekken: kies zachthout in mei–juni of winterhout in november–februari. Lees over stekgrond, afleggen en waarom twee rassen belangrijk zijn.",
+      "inhoud": [
+        {
+          "type": "h2",
+          "tekst": "Wanneer kun je honingbes stekken?"
+        },
+        {
+          "type": "p",
+          "tekst": "Neem zachthoutstekken in mei–juni of winterhoutstekken in november–februari. Afleggen is een andere mogelijkheid. Gebruik gezonde scheuten en houd de grond licht vochtig. Een stek vermeerdert je plant; voor een goede bestuiving en oogst blijven twee verschillende rassen nodig."
+        }
+      ]
     },
     {
       "slug": "hortensia",
@@ -1868,7 +1880,19 @@
         "zwarte-bes",
         "rode-bes"
       ],
-      "waarschuwing": ""
+      "waarschuwing": "",
+      "seo_title": "Jostabes stekken: winterstek van november tot februari",
+      "meta_description": "Jostabes stekken met eenjarige takken: lees wanneer je knipt, hoe diep je de stek zet en wanneer je de gewortelde plant kunt delen. Stekpoeder is niet nodig.",
+      "inhoud": [
+        {
+          "type": "h2",
+          "tekst": "Hoe diep zet je een jostabesstek?"
+        },
+        {
+          "type": "p",
+          "tekst": "Steek ongeveer twee derde van de tak in de grond en houd enkele knoppen erboven. Gebruik eenjarige, potlooddikke takken zonder zacht topje. Stekpoeder is niet nodig. Geef de stek tijd: in deze handleiding is het najaar na het stekken het moment om de plant te delen."
+        }
+      ]
     },
     {
       "slug": "kaaps-viooltje",
@@ -2031,7 +2055,19 @@
       "waarschuwing": "",
       "ervaringen": "",
       "bronnen": "RHS — Dividing perennials — https://www.rhs.org.uk/plants/types/perennials/dividing",
-      "kort": "Scheuren of kopstek"
+      "kort": "Scheuren of kopstek",
+      "seo_title": "Kattenkruid stekken of scheuren: wanneer en hoe",
+      "meta_description": "Kattenkruid stekken in mei–juni of scheuren in maart–april? Kies de methode, lees hoe je jonge scheuten gebruikt en houd de luchtige grond niet te nat.",
+      "inhoud": [
+        {
+          "type": "h2",
+          "tekst": "Kattenkruid stekken of scheuren?"
+        },
+        {
+          "type": "p",
+          "tekst": "Scheuren past bij een bestaande pol: deel die in maart–april in stukken met wortels. Voor kopstek gebruik je in mei–juni jonge scheuten van ongeveer 8–10 cm. Zet ze in luchtige grond en houd die niet te nat. Stekpoeder is niet nodig."
+        }
+      ]
     },
     {
       "slug": "kers",
@@ -2186,7 +2222,19 @@
       "verwanten": [
         "druif"
       ],
-      "waarschuwing": ""
+      "waarschuwing": "",
+      "seo_title": "Kiwibes stekken: winterstek of zomerstek kiezen",
+      "meta_description": "Kiwibes stekken: eenjarig hout in november of halfrijpe scheuten in de zomer. Lees over stekgrond, vocht en het herkennen van beworteling en nieuwe groei.",
+      "inhoud": [
+        {
+          "type": "h2",
+          "tekst": "Winterstek of zomerstek bij kiwibes?"
+        },
+        {
+          "type": "p",
+          "tekst": "Gebruik voor winterstek slapend eenjarig hout in november; zet de stek ongeveer twee derde diep in grond of een pot. Neem voor zomerstek halfrijpe gezonde scheuten en houd de luchtvochtigheid hoog met een zak of kweekbak. Wortels en nieuwe groei geven meer houvast dan een vaste wachttijd."
+        }
+      ]
     },
     {
       "slug": "klimop",
@@ -3503,7 +3551,9 @@
           "tekst": "Salie (salvia, Salvia officinalis) stek je in het voorjaar vanaf jonge, niet-bloeiende scheuten. Zachte of halfrijpe stekken van zo’n vijf tot tien centimeter wortelen in stekgrond onder een afdekzak of kweekbak. Zo houd je dezelfde geur en smaak als de moederplant."
         }
       ],
-      "seo_naam": "Salie (salvia)"
+      "seo_naam": "Salie (salvia)",
+      "seo_title": "Salie stekken: Salvia officinalis uit jonge scheuten",
+      "meta_description": "Salie (salvia, Salvia officinalis) stekken: jonge, niet-bloeiende scheuten in stekgrond zetten en afdekken. Lees de stappen, het beste moment en de verzorging."
     },
     {
       "slug": "sansevieria",
@@ -4104,7 +4154,19 @@
       "verwanten": [
         "zwarte-vlier"
       ],
-      "waarschuwing": ""
+      "waarschuwing": "",
+      "seo_title": "Wilg stekken: takken direct in de grond zetten",
+      "meta_description": "Wilg stekken in de winter: kies verse takken en zet ze diep in vochtige grond. Lees de stappen en het verschil met wilgenwater maken voor andere stekken.",
+      "inhoud": [
+        {
+          "type": "h2",
+          "tekst": "Wilg stekken of wilgenwater maken?"
+        },
+        {
+          "type": "p",
+          "tekst": "Voor een nieuwe wilg zet je verse takken diep in vochtige grond. Wilgenwater is iets anders: dat maak je van stukjes twijg om bij andere stekken te proberen. Voor het wortelen van de wilgentak zelf is geen hulpmiddel nodig."
+        }
+      ]
     },
     {
       "slug": "zamioculcas",

@@ -28,7 +28,7 @@ test('homepage is 200 en toont merk Gratis planten', function () {
     $response->assertSee('application/ld+json', false);
     $response->assertSee('"@type":"WebSite"', false);
     $response->assertDontSee('mensen doen al mee', false);
-    $response->assertSee('<title>Gratis planten en stekjes delen in je buurt', false);
+    $response->assertSee('<title>Gratis planten: vind een plant of stekje in je buurt', false);
 });
 
 test('hero heeft één zoekveld voor plaats, postcode of plant dat naar /aanbod?zoek= gaat, met account als tweede actie', function () {

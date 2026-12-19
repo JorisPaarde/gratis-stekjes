@@ -15,6 +15,14 @@
   <h1 class="page-title">{{ $title }}</h1>
   <p class="section-intro">Kies je stad en zie wat buren gratis delen. Je haalt planten, stekjes en zaden op, met een praatje als enige prijs. Op zoek naar <a href="{{ route('gratis-tuinplanten') }}">gratis tuinplanten</a> of <a href="{{ route('gratis-zaden') }}">gratis zaden</a>? Daar staat hoe je die vindt. In België vind je ook een <strong>zadenbib</strong>.</p>
 
+  <h2>Gratis planten ophalen of afhalen: hoe werkt dat?</h2>
+  <ol>
+    <li>Kies hieronder je stad, of zoek op plaats en plant op de <a href="{{ route('aanbod') }}">aanbodkaart</a>. Het aanbod verandert; een plant is niet altijd beschikbaar.</li>
+    <li>Lees de aanbieding en stuur de aanbieder via de site een bericht. Spreek samen af waar en wanneer je kunt ophalen.</li>
+    <li>Vraag of de pot erbij zit. Neem zo nodig een pot of tas mee en houd blootliggende wortels vochtig en uit zon en wind.</li>
+  </ol>
+  <p>Bij particulieren op deze site is het aanbod gratis. Bij een plantenasiel of andere vaste deelplek kunnen eigen afspraken of een vrijwillige bijdrage gelden: controleer vooraf hun website. Planten worden niet opgestuurd.</p>
+
   <div class="gp-zoek" data-gp-zoek>
     <label for="gp-zoek-input">Zoek je plaats</label>
     <input id="gp-zoek-input" type="search" autocomplete="off" placeholder="Bijvoorbeeld Haarlem of Gent" data-gp-zoek-input>

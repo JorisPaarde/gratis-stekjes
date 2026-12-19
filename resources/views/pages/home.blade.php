@@ -49,7 +49,8 @@
 
 {{-- 2. Drie korte stappen, met een foto per stap --}}
 <section class="section wrap home-section" id="hoe-werkt-het" aria-labelledby="hoe-titel">
-  <h2 id="hoe-titel">Zo werkt het</h2>
+  <h2 id="hoe-titel">Zo werkt het: een tweedehands plant gratis een nieuw thuis geven</h2>
+  <p>Een kamerplant die te groot wordt, een gedeelde vaste tuinplant of een zelfgekweekt stekje: kijk wat iemand in jouw buurt aanbiedt. Het aanbod wisselt; er is geen vaste voorraad. Zoek je een <a href="{{ route('deelplekken') }}">plantenasiel of plantenbieb</a>? Daar vind je vaste plekken om planten te delen.</p>
       <p class="section-intro">Alles is gratis en je haalt het zelf op. Er wordt niets verkocht. <a href="{{ route('gratis-planten.index') }}">Gratis planten ophalen in jouw stad</a>, of specifiek <a href="{{ route('gratis-tuinplanten') }}">gratis tuinplanten</a> en <a href="{{ route('gratis-zaden') }}">gratis zaden</a>.</p>
   <ol class="home-stappen">
     <li class="home-stap">
