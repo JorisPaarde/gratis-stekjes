@@ -38,6 +38,8 @@
   <h1 class="deelplekken-titel">Vind een deelplek in de buurt</h1>
   <p class="section-intro">Plekken waar je planten, stekjes of zaden kunt brengen, ruilen of ophalen. Zoek op plaats of kies op de kaart.</p>
 
+  <p>Een plantenbieb of plantenbibliotheek is een plek om planten of stekjes te delen. Wat je kunt meenemen of terugbrengen verschilt per plek. Controleer de website en openingstijden vóór je vertrekt; aanbod is niet gegarandeerd. Voor zaden vind je meer uitleg bij <a href="{{ route('gratis-zaden') }}">gratis zaden ophalen</a>.</p>
+
   <form class="zoekbalk deelplekken-zoek" method="get" action="{{ route('deelplekken') }}" role="search">
     @if($filters['type'] !== '')
       <input type="hidden" name="type" value="{{ $filters['type'] }}">

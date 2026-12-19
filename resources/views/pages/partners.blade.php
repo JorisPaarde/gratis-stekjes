@@ -14,6 +14,8 @@
   <h1 class="page-title">{{ $h1 }}</h1>
   <p class="section-intro">Initiatieven en acties waar je aan mee kunt doen, plus een gids met organisaties rond gratis planten. Het zijn geen officiële partnerschappen, alleen doorverwijzingen naar plekken rond gratis of gedeeld groen. Check altijd de externe link voor actuele informatie.</p>
 
+  <p>Wil je vooral een plant zoeken? Ga naar <a href="{{ route('home') }}">gratis planten en stekjes in je buurt</a> of kies <a href="{{ route('gratis-planten.index') }}">gratis planten ophalen per stad</a>. Deze pagina helpt je een initiatief of organisatie te vinden.</p>
+
   @php
   $uitgelicht = app(\App\Services\UitgelichteInitiatieven::class)->all();
 @endphp

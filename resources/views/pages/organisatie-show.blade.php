@@ -17,6 +17,10 @@
 
   <p>{{ $org['kort'] }}</p>
 
+  <h2>Bezoek en aanbod controleren</h2>
+  <p>Bekijk vóór je bezoek de website van {{ $org['naam'] }}. Controleer daar of je kunt langskomen, of een afspraak nodig is en welke voorwaarden voor het aanbod gelden. Een vermelding in deze gids betekent niet dat alles gratis is.</p>
+  <p>Zoek je iets dat iemand gratis weggeeft? Bekijk <a href="{{ route('gratis-planten.index') }}">gratis planten ophalen per stad</a>.</p>
+
   <p>
     <a href="{{ $org['website'] }}" rel="noopener noreferrer" target="_blank">Website</a>
     ·

@@ -98,11 +98,11 @@ test('Amersfoort-FAQ noemt geen asiel in de stad en linkt naar Zeist met afstand
 test('anthurium, laurier en bladstek hebben term in title en H1', function () {
     $anthurium = $this->get(route('stektips.show', ['slug' => 'anthurium']))
         ->assertOk()
-        ->assertSee('Anthurium stekken: zo doe je het', false)
+        ->assertSee('Anthurium (flamingoplant) stekken en scheuren', false)
         ->assertSee('Veelgemaakte fouten', false)
         ->getContent();
     expect($anthurium)->toContain('Anthurium stekken:')
-        ->and($anthurium)->toContain('<title>'.e(SeoTitle::document('Anthurium stekken: scheuren of stek met wortel')).'</title>');
+        ->and($anthurium)->toContain('<title>'.e(SeoTitle::document('Anthurium (flamingoplant) stekken: delen met wortels')).'</title>');
 
     $laurier = $this->get(route('stektips.show', ['slug' => 'laurier']))
         ->assertOk()

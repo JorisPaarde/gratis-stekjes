@@ -30,6 +30,7 @@
   <p class="gp-breadcrumb"><a href="{{ route('gratis-planten.index') }}">Alle steden</a> · {{ $stad['provincie'] }}</p>
   <h1 class="page-title">{{ $title }}</h1>
   <p class="section-intro">{{ $stad['intro'] }}</p>
+  <p>Lees de aanbieding en spreek via een bericht af waar en wanneer je de plant ophaalt. Vraag of je een pot of tas moet meenemen. Bij vaste deelplekken controleer je eerst de eigen website voor bezoekafspraken en voorwaarden. Wil je buiten {{ $stad['naam'] }} zoeken? Bekijk <a href="{{ route('gratis-planten.index') }}">gratis planten ophalen per stad</a>.</p>
 
   @if(!empty($relatedOrganisatie))
     <aside class="gp-related-org" aria-label="Gerelateerde organisatie">
