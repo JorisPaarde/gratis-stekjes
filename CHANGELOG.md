@@ -3,6 +3,13 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.34] - 2026-12-19
+
+### Added
+
+- Eigen deelbeelden (og:image) voor 290 pagina's, zodat links op sociale media en in
+  chats een passende afbeelding tonen; controle via scripts/check-og-images.php.
+
 ## [0.90.33] - 2026-12-19
 
 ### Changed
