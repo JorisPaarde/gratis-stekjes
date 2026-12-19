@@ -6,7 +6,6 @@
 @if(!empty($robots))
 @section('robots', $robots)
 @endif
-@section('og_image', is_file(public_path('assets/og/stad/'.$stad['slug'].'.jpg')) ? '/assets/og/stad/'.$stad['slug'].'.jpg' : '/assets/og/gratis-planten.jpg')
 @section('body_class', 'page-gratis-planten-stad')
 
 @push('head')
