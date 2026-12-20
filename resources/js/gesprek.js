@@ -18,7 +18,60 @@ function focusComposer(field) {
   if (!field) {
     return;
   }
-  field.focus();
+  try {
+    field.focus({ preventScroll: true });
+  } catch {
+    field.focus();
+  }
+}
+
+async function preparePhoto(file) {
+  if (file.type === 'image/gif') return file;
+
+  let image;
+  let imageUrl;
+  try {
+    if (typeof createImageBitmap === 'function') {
+      try {
+        image = await createImageBitmap(file);
+      } catch {
+        // Safari ondersteunt niet elk formaat via createImageBitmap.
+      }
+    }
+    if (!image) {
+      imageUrl = URL.createObjectURL(file);
+      image = await new Promise((resolve, reject) => {
+        const fallback = new Image();
+        fallback.onload = () => resolve(fallback);
+        fallback.onerror = () => reject(new Error('Deze foto kon niet worden geladen. Kies een andere foto.'));
+        fallback.src = imageUrl;
+      });
+    }
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    if (width <= 1600 && height <= 1600 && file.size <= 1024 * 1024) return file;
+
+    const scale = Math.min(1, 1600 / Math.max(width, height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    try {
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Foto verkleinen mislukt. Kies een andere foto.');
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+      if (!blob) throw new Error('Foto verkleinen mislukt. Kies een andere foto.');
+      return new File([blob], 'foto.jpg', { type: 'image/jpeg' });
+    } finally {
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+  } finally {
+    image?.close?.();
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+  }
 }
 
 function initGesprek() {
@@ -45,7 +98,6 @@ function initGesprek() {
   window.addEventListener('load', pinComposer);
   window.addEventListener('pageshow', pinComposer);
   window.setTimeout(pinComposer, 50);
-  window.setTimeout(pinComposer, 300);
 
   const meer = root.querySelector('[data-gesprek-meer]');
   const syncMeer = () => {
@@ -79,48 +131,74 @@ function initGesprek() {
     const chat = root.querySelector('[data-gesprek-chat]');
     let previewUrl = null;
     let sending = false;
+    let selectedPhoto = null;
+    let preparing = false;
+    let photoRevision = 0;
     const showError = (text = '') => {
       error.textContent = text;
       error.hidden = !text;
     };
     const clearPhoto = () => {
+      photoRevision += 1;
+      selectedPhoto = null;
+      preparing = false;
+      submit.disabled = sending;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       photo.value = '';
       previewImage.removeAttribute('src');
       preview.hidden = true;
     };
-    photo.addEventListener('change', () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = null;
-      preview.hidden = true;
-      showError();
+    previewImage.addEventListener('error', () => {
+      if (!previewImage.hasAttribute('src')) return;
+      clearPhoto();
+      showError('Deze foto kon niet worden geladen. Kies een andere foto.');
+    });
+    photo.addEventListener('change', async () => {
       const file = photo.files[0];
+      clearPhoto();
+      showError();
       if (!file) return;
       if (file.type && !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-        clearPhoto();
         showError('Kies een JPEG-, PNG-, WebP- of GIF-foto.');
         return;
       }
-      if (file.size > Number(photo.dataset.maxBytes)) {
+      const revision = photoRevision;
+      preparing = true;
+      submit.disabled = true;
+      try {
+        const prepared = await preparePhoto(file);
+        if (revision !== photoRevision) return;
+        if (prepared.size > Number(photo.dataset.maxBytes)) {
+          throw new Error('Deze foto is te groot. Kies een kleinere foto.');
+        }
+        selectedPhoto = prepared;
+        previewUrl = URL.createObjectURL(prepared);
+        previewImage.src = previewUrl;
+        preview.hidden = false;
+      } catch (failure) {
+        if (revision !== photoRevision) return;
         clearPhoto();
-        showError('Deze foto is te groot. Kies een kleinere foto.');
-        return;
+        showError(failure.message || 'Foto verkleinen mislukt. Kies een andere foto.');
+      } finally {
+        if (revision === photoRevision) {
+          preparing = false;
+          submit.disabled = sending;
+        }
       }
-      previewUrl = URL.createObjectURL(file);
-      previewImage.src = previewUrl;
-      preview.hidden = false;
     });
     form.querySelector('[data-gesprek-foto-verwijderen]').addEventListener('click', clearPhoto);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (sending) return;
+      if (sending || preparing) return;
       showError();
-      if (!field.value.trim() && !photo.files.length) {
+      if (!field.value.trim() && !selectedPhoto) {
         showError('Schrijf een bericht of kies een foto.');
         return;
       }
       const data = new FormData(form);
+      data.delete('image');
+      if (selectedPhoto) data.set('image', selectedPhoto, selectedPhoto.name || 'foto.jpg');
       sending = true;
       submit.disabled = true;
       submit.textContent = 'Bezig…';
@@ -129,15 +207,35 @@ function initGesprek() {
       photo.disabled = true;
       const removePhoto = form.querySelector('[data-gesprek-foto-verwijderen]');
       removePhoto.disabled = true;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 30000);
       try {
         const actionUrl = form.getAttribute('action') || window.location.href;
         const response = await fetch(actionUrl, {
+          signal: controller.signal,
           method: 'POST', body: data, credentials: 'same-origin', cache: 'no-store',
           headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         });
-        const result = await response.json();
-        if (!response.ok || !result.ok || !result.message) {
-          throw new Error(result.error || 'Versturen mislukt. Probeer het opnieuw.');
+        const serverError = 'De server kon je foto even niet verwerken. Probeer een kleinere foto of probeer het opnieuw.';
+        const fallbackError = 'Versturen mislukt. Probeer het opnieuw.';
+        if (response.status === 413) {
+          throw new Error('Deze foto is te groot. Kies een kleinere foto.');
+        }
+        if (response.status === 401 || response.status === 419) {
+          throw new Error('Je sessie is verlopen. Vernieuw de pagina en probeer het opnieuw.');
+        }
+        if ([500, 502, 503, 504].includes(response.status)) throw new Error(serverError);
+        const contentType = response.headers.get('Content-Type') || '';
+        const isJson = /application\/(?:[\w.-]+\+)?json\b/i.test(contentType);
+        if (!isJson && response.status !== 429) throw new Error(serverError);
+        const result = isJson ? await response.json() : {};
+        const resultError = typeof result?.error === 'string' ? result.error
+          : typeof result?.message === 'string' ? result.message : '';
+        if (response.status === 429) {
+          throw new Error(resultError || 'Te veel berichten. Probeer het zo opnieuw.');
+        }
+        if (!response.ok || !result?.ok || !result.message) {
+          throw new Error(resultError || fallbackError);
         }
         const message = result.message;
         const bubble = document.createElement('div');
@@ -170,9 +268,12 @@ function initGesprek() {
         clearPhoto();
         fitTextarea(field);
       } catch (failure) {
-        showError(failure instanceof SyntaxError || failure instanceof TypeError
-          ? 'Versturen mislukt. Controleer je verbinding en probeer het opnieuw.' : failure.message);
+        showError(failure.name === 'AbortError'
+          ? 'Het versturen duurde te lang. Probeer het opnieuw.'
+          : failure instanceof SyntaxError || failure instanceof TypeError
+            ? 'Versturen mislukt. Probeer het opnieuw.' : failure.message);
       } finally {
+        window.clearTimeout(timeout);
         sending = false;
         submit.disabled = false;
         submit.textContent = 'Verstuur';

@@ -16,6 +16,7 @@ use App\Support\FormGuard;
 use App\Support\SafeMail;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Throwable;
@@ -100,7 +101,9 @@ final class MessagingService
         if ($image !== null) {
             try {
                 $photo = app(BerichtFotoService::class)->store($image);
-            } catch (Throwable) {
+            } catch (Throwable $e) {
+                Log::warning('Berichtfoto verwerken mislukt', ['exception' => $e::class, 'message' => $e->getMessage()]);
+
                 return ['ok' => false, 'error' => 'Kies een geldige JPEG-, PNG-, WebP- of GIF-foto binnen de toegestane grootte.'];
             }
         }

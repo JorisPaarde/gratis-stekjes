@@ -74,7 +74,7 @@ final class ImageProcessor
             throw new RuntimeException('Bestand niet leesbaar.');
         }
 
-        $this->assertSafeImage($realPath, $maxInputDimension);
+        $this->assertSafeMetadata($realPath, $maxInputDimension);
 
         return $this->driver === self::DRIVER_IMAGICK
             ? $this->processWithImagick($realPath, $maxOutputDimension, $thumbDimension)
@@ -92,7 +92,7 @@ final class ImageProcessor
         int $thumbDimension = 400,
         int $maxInputDimension = 10000,
     ): array {
-        $this->assertSafeImage($path, $maxInputDimension);
+        $this->assertSafeMetadata($path, $maxInputDimension);
 
         return $this->driver === self::DRIVER_IMAGICK
             ? $this->processWithImagick($path, $maxOutputDimension, $thumbDimension)
@@ -100,6 +100,20 @@ final class ImageProcessor
     }
 
     public function assertSafeImage(string $path, int $maxInputDimension): void
+    {
+        $this->assertSafeMetadata($path, $maxInputDimension);
+        $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($path);
+        if ($this->driver === self::DRIVER_IMAGICK) {
+            $image = $this->readImagick($path, $mime, 1600);
+            $image->clear();
+            $image->destroy();
+        } else {
+            imagedestroy($this->readGd($path, $mime));
+        }
+    }
+
+    // De volledige decode gebeurt pas in de gekozen driver.
+    private function assertSafeMetadata(string $path, int $maxInputDimension): void
     {
         if (! is_file($path) || ! is_readable($path)) {
             throw new RuntimeException('Bestand niet gevonden.');
@@ -121,37 +135,45 @@ final class ImageProcessor
         if ($w < 1 || $h < 1 || $w > $maxInputDimension || $h > $maxInputDimension) {
             throw new RuntimeException('Afmetingen niet toegestaan.');
         }
+    }
 
-        // Decode echt: polyglots / corrupte blobs falen hier.
-        // Let op: Imagick($path) laadt al; pingImage/readImage daarna stapelen frames
-        // op hetzelfde object en geven valse "meerdere frames"-fouten.
-        if ($this->driver === self::DRIVER_IMAGICK) {
-            try {
-                $im = new \Imagick($path);
-                $im->setIteratorIndex(0);
-                if ($mime !== 'image/gif' && $im->getNumberImages() > 1) {
-                    // GIF wordt als stilstaand eerste frame opnieuw gecodeerd.
-                    $im->clear();
-                    $im->destroy();
-                    throw new RuntimeException('Meerdere frames niet toegestaan.');
-                }
-                // Extra decode-check: blob opnieuw moeten kunnen.
-                $blob = $im->getImageBlob();
-                $im->clear();
-                $im->destroy();
-                if ($blob === '' || $blob === false) {
-                    throw new RuntimeException('Afbeelding kon niet worden gelezen.');
-                }
-            } catch (\Throwable $e) {
-                if ($e instanceof RuntimeException) {
-                    throw $e;
-                }
-                throw new RuntimeException('Afbeelding kon niet worden gelezen.');
+    private function readImagick(string $path, string $mime, int $maxOutput): \Imagick
+    {
+        $image = new \Imagick;
+        try {
+            if (defined('Imagick::RESOURCETYPE_THREAD')) {
+                $image->setResourceLimit(\Imagick::RESOURCETYPE_THREAD, 1);
             }
+            if ($mime === 'image/jpeg') {
+                // Libjpeg verkleint tijdens het lezen, vóór EXIF-rotatie en resize.
+                $image->setOption('jpeg:size', ($maxOutput * 2).'x'.($maxOutput * 2));
+            }
+            $image->readImage($mime === 'image/gif' ? $path.'[0]' : $path);
+            if ($mime !== 'image/gif' && $image->getNumberImages() > 1) {
+                throw new RuntimeException('Meerdere frames niet toegestaan.');
+            }
+            $image->setIteratorIndex(0);
 
-            return;
+            return $image;
+        } catch (\Throwable $e) {
+            $image->clear();
+            $image->destroy();
+            if ($e instanceof RuntimeException) {
+                throw $e;
+            }
+            throw new RuntimeException('Afbeelding kon niet worden gelezen.', 0, $e);
         }
+    }
 
+    private function readGd(string $path, string $mime): \GdImage
+    {
+        $info = @getimagesize($path);
+        if ($info === false) {
+            throw new RuntimeException('Geen geldige afbeelding.');
+        }
+        if ((int) $info[0] * (int) $info[1] > 25_000_000) {
+            throw new RuntimeException('Deze foto heeft te veel pixels (maximaal 25 megapixel). Kies een kleinere foto.');
+        }
         $decoded = match ($mime) {
             'image/jpeg' => @imagecreatefromjpeg($path),
             'image/png' => @imagecreatefrompng($path),
@@ -162,7 +184,8 @@ final class ImageProcessor
         if ($decoded === false) {
             throw new RuntimeException('Afbeelding kon niet worden gelezen.');
         }
-        imagedestroy($decoded);
+
+        return $decoded;
     }
 
     /**
@@ -173,16 +196,7 @@ final class ImageProcessor
         $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mime = (string) $finfo->file($path);
 
-        $src = match ($mime) {
-            'image/jpeg' => @imagecreatefromjpeg($path),
-            'image/png' => @imagecreatefrompng($path),
-            'image/gif' => @imagecreatefromgif($path),
-            'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
-            default => false,
-        };
-        if ($src === false) {
-            throw new RuntimeException('Afbeelding kon niet worden gelezen.');
-        }
+        $src = $this->readGd($path, $mime);
 
         if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
             $orientation = (int) (@exif_read_data($path)['Orientation'] ?? 1);
@@ -228,11 +242,8 @@ final class ImageProcessor
     private function processWithImagick(string $path, int $maxOutput, int $thumbSize): array
     {
         try {
-            $frames = new \Imagick($path);
-            $frames->setIteratorIndex(0);
-            $im = $frames->getImage();
-            $frames->clear();
-            $frames->destroy();
+            $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($path);
+            $im = $this->readImagick($path, $mime, $maxOutput);
             // Oriëntatie toepassen vóór strippen.
             if (method_exists($im, 'autoOrientImage')) {
                 $im->autoOrientImage();
