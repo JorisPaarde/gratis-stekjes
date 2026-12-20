@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Casts\SafeEncrypted;
 use App\Models\Concerns\HasSafeEncryptedAttributes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,13 @@ class Message extends Model
         'conversation_id',
         'sender_id',
         'body',
+        'image_disk',
+        'image_path',
+        'image_thumb_path',
+        'image_mime',
+        'image_width',
+        'image_height',
+        'image_bytes',
         'read_at',
         'created_at',
     ];
@@ -25,7 +33,10 @@ class Message extends Model
     protected function casts(): array
     {
         return [
-            'body' => \App\Casts\SafeEncrypted::class,
+            'body' => SafeEncrypted::class,
+            'image_width' => 'integer',
+            'image_height' => 'integer',
+            'image_bytes' => 'integer',
             'read_at' => 'datetime',
             'created_at' => 'datetime',
         ];

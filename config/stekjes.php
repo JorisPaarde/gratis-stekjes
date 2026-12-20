@@ -37,6 +37,10 @@ return [
         'allowed_mimes' => ['image/jpeg', 'image/png', 'image/webp'],
     ],
 
+    'bericht_fotos' => [
+        'max_bytes' => 8 * 1024 * 1024,
+    ],
+
     /** Herinneringsmail zoveel dagen vóór expires_at. */
     'aanbod_reminder_days' => 7,
 
