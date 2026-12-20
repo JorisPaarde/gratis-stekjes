@@ -19,7 +19,7 @@ final class ImageProcessor
     public const DRIVER_GD = 'gd';
 
     /** @var list<string> */
-    private const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
+    private const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
     private readonly string $driver;
 
@@ -108,11 +108,11 @@ final class ImageProcessor
         $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mime = (string) $finfo->file($path);
         if (! in_array($mime, self::ALLOWED_MIMES, true)) {
-            throw new RuntimeException('Alleen JPEG, PNG of WebP toegestaan.');
+            throw new RuntimeException('Alleen JPEG, PNG, WebP of GIF toegestaan.');
         }
 
         $info = @getimagesize($path);
-        if ($info === false || empty($info[0]) || empty($info[1])) {
+        if ($info === false || ($info['mime'] ?? '') !== $mime || empty($info[0]) || empty($info[1])) {
             throw new RuntimeException('Geen geldige afbeelding.');
         }
 
@@ -129,8 +129,8 @@ final class ImageProcessor
             try {
                 $im = new \Imagick($path);
                 $im->setIteratorIndex(0);
-                if ($im->getNumberImages() > 1) {
-                    // Geen multi-frame (GIF/animatie/webp) — alleen single-frame jpeg/png/webp.
+                if ($mime !== 'image/gif' && $im->getNumberImages() > 1) {
+                    // GIF wordt als stilstaand eerste frame opnieuw gecodeerd.
                     $im->clear();
                     $im->destroy();
                     throw new RuntimeException('Meerdere frames niet toegestaan.');
@@ -155,6 +155,7 @@ final class ImageProcessor
         $decoded = match ($mime) {
             'image/jpeg' => @imagecreatefromjpeg($path),
             'image/png' => @imagecreatefrompng($path),
+            'image/gif' => @imagecreatefromgif($path),
             'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
             default => false,
         };
@@ -175,6 +176,7 @@ final class ImageProcessor
         $src = match ($mime) {
             'image/jpeg' => @imagecreatefromjpeg($path),
             'image/png' => @imagecreatefrompng($path),
+            'image/gif' => @imagecreatefromgif($path),
             'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
             default => false,
         };
@@ -226,8 +228,11 @@ final class ImageProcessor
     private function processWithImagick(string $path, int $maxOutput, int $thumbSize): array
     {
         try {
-            $im = new \Imagick($path);
-            $im->setIteratorIndex(0);
+            $frames = new \Imagick($path);
+            $frames->setIteratorIndex(0);
+            $im = $frames->getImage();
+            $frames->clear();
+            $frames->destroy();
             // Oriëntatie toepassen vóór strippen.
             if (method_exists($im, 'autoOrientImage')) {
                 $im->autoOrientImage();

@@ -14,6 +14,7 @@ use App\Models\Report;
 use App\Models\User;
 use App\Support\FormGuard;
 use App\Support\SafeMail;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
@@ -66,25 +67,22 @@ final class MessagingService
 
     /**
      * @param  array<string, mixed>  $post
-     * @return array{ok: bool, error?: string}
+     * @return array{ok: bool, error?: string, status?: int, message?: array}
      */
-    public function sendMessage(int $senderId, Conversation $conversation, string $body, array $post, string $ip): array
+    public function sendMessage(int $senderId, Conversation $conversation, string $body, array $post, string $ip, ?UploadedFile $image = null): array
     {
         if (FormGuard::honeypotFilledIn($post)) {
-            return ['ok' => true];
-        }
-        if (FormGuard::submittedTooFast($post['form_started'] ?? null)) {
-            return ['ok' => false, 'error' => 'Even geduld, het formulier ging te snel.'];
+            return ['ok' => false, 'error' => 'Bericht versturen mislukt.'];
         }
 
         $key = 'message:'.$ip;
         if (RateLimiter::tooManyAttempts($key, 30)) {
-            return ['ok' => false, 'error' => 'Te veel berichten. Probeer later opnieuw.'];
+            return ['ok' => false, 'status' => 429, 'error' => 'Te veel berichten. Probeer later opnieuw.'];
         }
 
         $body = trim($body);
-        if ($body === '') {
-            return ['ok' => false, 'error' => 'Schrijf een bericht.'];
+        if ($body === '' && $image === null) {
+            return ['ok' => false, 'error' => 'Schrijf een bericht of kies een foto.'];
         }
         if (mb_strlen($body) > 4000) {
             return ['ok' => false, 'error' => 'Bericht is te lang.'];
@@ -98,12 +96,27 @@ final class MessagingService
             return ['ok' => false, 'error' => 'Je kunt deze gebruiker geen bericht sturen.'];
         }
 
-        $message = Message::query()->create([
-            'conversation_id' => $conversation->id,
-            'sender_id' => $senderId,
-            'body' => $body,
-            'created_at' => now(),
-        ]);
+        $photo = [];
+        if ($image !== null) {
+            try {
+                $photo = app(BerichtFotoService::class)->store($image);
+            } catch (Throwable) {
+                return ['ok' => false, 'error' => 'Kies een geldige JPEG-, PNG-, WebP- of GIF-foto binnen de toegestane grootte.'];
+            }
+        }
+
+        try {
+            $message = Message::query()->create([
+                'conversation_id' => $conversation->id,
+                'sender_id' => $senderId,
+                'body' => $body,
+                'created_at' => now(),
+                ...$photo,
+            ]);
+        } catch (Throwable $e) {
+            app(BerichtFotoService::class)->delete(new Message($photo));
+            throw $e;
+        }
         RateLimiter::hit($key, 3600);
 
         try {
@@ -112,7 +125,24 @@ final class MessagingService
             // Melden mislukt mag het bericht zelf niet terugdraaien.
         }
 
-        return ['ok' => true];
+        return ['ok' => true, 'message' => $this->formatMessage($message)];
+    }
+
+    public function formatMessage(Message $message): array
+    {
+        $hasImage = $message->image_disk === 'bericht_fotos' && $message->image_path;
+        $route = ['gesprek' => $message->conversation_id, 'message' => $message->id];
+
+        return [
+            'id' => $message->id,
+            'sender_id' => $message->sender_id,
+            'body' => $message->isUnreadable('body') ? SafeEncrypted::VIEW_FALLBACK : (string) ($message->body ?? ''),
+            'created_at' => $message->created_at?->timezone('Europe/Amsterdam')->format('d-m-Y H:i'),
+            'image_url' => $hasImage ? route('account.gesprek.foto', $route) : null,
+            'image_thumb_url' => $hasImage ? route('account.gesprek.foto', [...$route, 'variant' => 'thumb']) : null,
+            'image_width' => $message->image_width,
+            'image_height' => $message->image_height,
+        ];
     }
 
     /** Na een eerste mail geen nieuwe mail zolang de ontvanger het gesprek niet opende (max. dit aantal uur). */
@@ -344,18 +374,7 @@ final class MessagingService
             'overdracht_afgerond' => $conversation->isOverdrachtAfgerond(),
             'andere' => $andere,
             'veiligheidstips' => 'Spreek af op een plek die voor jou veilig voelt, bijvoorbeeld bij je voordeur of overdag op een openbare plek. Deel geen exact huisadres via de site totdat je elkaar vertrouwt.',
-            'berichten' => $conversation->messages()->reorder()->orderByDesc('created_at')->orderByDesc('id')->get()->map(function (Message $m) {
-                $body = $m->isUnreadable('body')
-                    ? SafeEncrypted::VIEW_FALLBACK
-                    : (string) ($m->body ?? '');
-
-                return [
-                    'id' => $m->id,
-                    'sender_id' => $m->sender_id,
-                    'body' => $body,
-                    'created_at' => $m->created_at?->timezone('Europe/Amsterdam')->format('d-m-Y H:i'),
-                ];
-            })->all(),
+            'berichten' => $conversation->messages()->reorder()->orderByDesc('created_at')->orderByDesc('id')->get()->map(fn (Message $m) => $this->formatMessage($m))->all(),
         ];
     }
 }
