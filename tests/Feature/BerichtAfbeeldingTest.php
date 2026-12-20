@@ -207,3 +207,100 @@ test('gesprek.js gebruikt form.getAttribute(action) omdat input[name=action] for
     expect($js)->toContain("form.getAttribute('action')");
     expect($js)->not->toContain('fetch(form.action');
 });
+
+test('gesprek.js verkleint fotos en handelt uploadfouten en timeouts af', function () {
+    $js = (string) file_get_contents(resource_path('js/gesprek.js'));
+
+    expect($js)->toContain(
+        'createImageBitmap(file)', 'new Image()', "document.createElement('canvas')",
+        "canvas.toBlob(resolve, 'image/jpeg', 0.85)", '1600 / Math.max(width, height)',
+        "new File([blob], 'foto.jpg'", "data.set('image', selectedPhoto",
+        'URL.createObjectURL(prepared)', "previewImage.addEventListener('error'",
+        'new AbortController()', 'controller.abort(), 30000', 'signal: controller.signal',
+        'window.clearTimeout(timeout)', 'response.status === 413', 'response.status === 419',
+        '[500, 502, 503, 504]', "response.headers.get('Content-Type')",
+        "failure.name === 'AbortError'", "form.getAttribute('action') || window.location.href",
+        'field.focus({ preventScroll: true })',
+    )->not->toContain('window.setTimeout(pinComposer, 300)');
+});
+
+// Palette-JPEG houdt ook het genereren van de 48MP-testfoto klein in geheugen.
+function largeChatJpeg(int $width, int $height): UploadedFile
+{
+    $image = imagecreate($width, $height);
+    imagecolorallocate($image, 40, 100, 50);
+    ob_start();
+    imagejpeg($image, null, 85);
+    $bytes = ob_get_clean();
+    imagedestroy($image);
+
+    return UploadedFile::fake()->createWithContent('iphone.jpg', $bytes);
+}
+
+test('grote JPEG wordt veilig verkleind met beide drivers', function (string $driver, int $width, int $height, int $orientation) {
+    if (! extension_loaded($driver)) {
+        $this->markTestSkipped($driver.' is niet beschikbaar.');
+    }
+    $file = largeChatJpeg($width, $height);
+    if ($orientation !== 1) {
+        $jpeg = file_get_contents($file->getPathname());
+        $exif = "Exif\0\0II".pack('vV', 42, 8).pack('v', 1)
+            .pack('vvV', 0x0112, 3, 1).pack('v', $orientation)."\0\0".pack('V', 0);
+        $file = UploadedFile::fake()->createWithContent('iphone.jpg',
+            substr($jpeg, 0, 2)."\xFF\xE1".pack('n', strlen($exif) + 2).$exif.substr($jpeg, 2));
+    }
+    $processor = new ImageProcessor($driver);
+    $result = $processor->processUpload($file, 8 * 1024 * 1024, 10000, 1600, 400);
+    expect($result['width'])->toBe($orientation === 6 ? 1200 : 1600)
+        ->and($result['height'])->toBe($orientation === 6 ? 1600 : 1200)
+        ->and(max(array_slice(getimagesizefromstring($result['full']), 0, 2)))->toBe(1600)
+        ->and(max(array_slice(getimagesizefromstring($result['thumb']), 0, 2)))->toBe(400)
+        ->and($result['mime'])->toBe('image/jpeg');
+})->with([
+    [ImageProcessor::DRIVER_GD, 4032, 3024, 1],
+    [ImageProcessor::DRIVER_IMAGICK, 8064, 6048, 1],
+    [ImageProcessor::DRIVER_IMAGICK, 8064, 6048, 6],
+]);
+
+test('GD weigert 48MP voor de decode via upload pad en publieke validatie', function () {
+    // Alleen de SOF-dimensies veranderen: een decode mag hier nooit worden bereikt.
+    $file = chatImage();
+    $bytes = file_get_contents($file->getPathname());
+    $sof = strpos($bytes, "\xFF\xC0");
+    expect($sof)->not->toBeFalse();
+    $bytes = substr_replace($bytes, pack('nn', 6048, 8064), $sof + 5, 4);
+    $large = UploadedFile::fake()->createWithContent('iphone.jpg', $bytes);
+    $processor = new ImageProcessor(ImageProcessor::DRIVER_GD);
+    expect(fn () => $processor->processUpload($large, 8 * 1024 * 1024, 10000, 1600, 400))
+        ->toThrow(RuntimeException::class, 'maximaal 25 megapixel');
+    expect(fn () => $processor->processPath($large->getPathname()))
+        ->toThrow(RuntimeException::class, 'maximaal 25 megapixel');
+    expect(fn () => $processor->assertSafeImage($large->getPathname(), 10000))
+        ->toThrow(RuntimeException::class, 'maximaal 25 megapixel');
+});
+
+test('publieke beeldvalidatie blijft corrupte JPEG met geldige metadata weigeren', function (string $driver) {
+    if (! extension_loaded($driver)) {
+        $this->markTestSkipped($driver.' is niet beschikbaar.');
+    }
+    $file = chatImage();
+    $processor = new ImageProcessor($driver);
+    $processor->assertSafeImage($file->getPathname(), 10000);
+    $bytes = file_get_contents($file->getPathname());
+    $truncated = UploadedFile::fake()->createWithContent('corrupt.jpg', substr($bytes, 0, strpos($bytes, "\xFF\xDA")));
+    expect(getimagesize($truncated->getPathname()))->not->toBeFalse();
+    expect(fn () => $processor->assertSafeImage($truncated->getPathname(), 10000))
+        ->toThrow(RuntimeException::class);
+})->with([ImageProcessor::DRIVER_GD, ImageProcessor::DRIVER_IMAGICK]);
+
+test('fotoverwerkingsfout wordt zonder berichttekst of persoonsgegevens gelogd', function () {
+    \Illuminate\Support\Facades\Log::shouldReceive('warning')->once()->with(
+        'Berichtfoto verwerken mislukt',
+        ['exception' => RuntimeException::class, 'message' => 'Kies een geldige JPEG-, PNG-, WebP- of GIF-afbeelding.'],
+    );
+    $this->postJson(route('account.gesprek.store', $this->conversation), [
+        'body' => 'Privébericht',
+        'image' => UploadedFile::fake()->createWithContent('foto.jpg', 'ongeldig'),
+    ])->assertUnprocessable();
+    expect(Message::query()->count())->toBe(0);
+});
