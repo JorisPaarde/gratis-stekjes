@@ -200,3 +200,10 @@ test('account wissen verwijdert ook fotos van de gesprekspartner', function () {
     expect(Message::query()->count())->toBe(0)
         ->and(Storage::disk('bericht_fotos')->allFiles())->toBe([]);
 });
+
+test('gesprek.js gebruikt form.getAttribute(action) omdat input[name=action] form.action overschaduwt', function () {
+    $js = (string) file_get_contents(resource_path('js/gesprek.js'));
+
+    expect($js)->toContain("form.getAttribute('action')");
+    expect($js)->not->toContain('fetch(form.action');
+});

@@ -130,7 +130,8 @@ function initGesprek() {
       const removePhoto = form.querySelector('[data-gesprek-foto-verwijderen]');
       removePhoto.disabled = true;
       try {
-        const response = await fetch(form.action, {
+        const actionUrl = form.getAttribute('action') || window.location.href;
+        const response = await fetch(actionUrl, {
           method: 'POST', body: data, credentials: 'same-origin', cache: 'no-store',
           headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         });
