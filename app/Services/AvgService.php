@@ -274,6 +274,9 @@ final class AvgService
                     ->pluck('id')
                     ->all();
                 if ($ids !== [] && Schema::hasTable('messages')) {
+                    Message::query()->whereIn('conversation_id', $ids)->each(function (Message $message) {
+                        app(BerichtFotoService::class)->delete($message);
+                    });
                     DB::table('messages')->whereIn('conversation_id', $ids)->delete();
                 }
                 if ($ids !== []) {

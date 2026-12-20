@@ -139,6 +139,7 @@ body.page-gesprek main#inhoud > .wrap:has(.flash) .flash {
 
 .gesprek-composer {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 0.75rem;
   margin: 0 0 1rem;
@@ -304,4 +305,39 @@ body.page-gesprek main#inhoud > .wrap:has(.flash) .flash {
   .gesprek h1.page-title {
     font-size: 1.6rem;
   }
+}
+
+.gesprek-fotoknop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+[data-gesprek-foto]:focus-visible + .gesprek-fotoknop {
+  outline: 2px solid var(--leaf, #1f4d2b);
+  outline-offset: 2px;
+}
+
+.gesprek-preview {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gesprek-preview[hidden], .gesprek-error[hidden] { display: none; }
+.gesprek-preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 0.5rem; }
+.gesprek-error { flex-basis: 100%; margin: 0; }
+.gesprek-foto { display: block; margin-top: 0.35rem; }
+.gesprek-foto img { display: block; max-width: 100%; width: auto; max-height: 320px; border-radius: 0.5rem; }
+.gesprek-tekst { white-space: pre-wrap; overflow-wrap: anywhere; }
+.gesprek-tijd { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.gesprek-composer .btn:disabled { opacity: 0.65; cursor: wait; }
+
+@media (max-width: 39.99rem) {
+  .gesprek-composer { gap: 0.4rem; }
+  .gesprek-composer textarea { font-size: 16px; }
+  .gesprek-composer .btn { padding-inline: 0.55rem; letter-spacing: normal; }
 }
