@@ -28,7 +28,7 @@
     @endif
   </header>
 
-  <form class="gesprek-composer" method="post" action="{{ route('account.gesprek.store', $view['id']) }}" data-gesprek-composer>
+  <form class="gesprek-composer" method="post" enctype="multipart/form-data" action="{{ route('account.gesprek.store', $view['id']) }}" data-gesprek-composer>
     @csrf
     @include('partials.honeypot')
     <input type="hidden" name="action" value="message">
@@ -36,22 +36,38 @@
     <textarea
       id="gesprek-bericht"
       name="body"
-      required
       maxlength="4000"
       rows="2"
       placeholder="Schrijf een bericht"
       enterkeyhint="send"
       autofocus
       data-gesprek-input
-    ></textarea>
+    >{{ old('body') }}</textarea>
+    <input class="visually-hidden" id="gesprek-foto" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" data-gesprek-foto data-max-bytes="{{ config('stekjes.bericht_fotos.max_bytes', 8 * 1024 * 1024) }}">
+    <label class="btn btn-secondary gesprek-fotoknop" for="gesprek-foto">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h4l2-3h4l2 3h4v15H4z"/><circle cx="12" cy="13" r="4"/></svg>
+      Foto
+    </label>
     <button class="btn" type="submit">Verstuur</button>
+    <div class="gesprek-preview" data-gesprek-preview hidden>
+      <img alt="Gekozen foto" data-gesprek-preview-image>
+      <button class="btn btn-secondary" type="button" aria-label="Foto verwijderen" data-gesprek-foto-verwijderen>×</button>
+    </div>
+    <p class="flash-error gesprek-error" role="alert" data-gesprek-error hidden></p>
   </form>
 
   <div class="chat" data-gesprek-chat>
     @forelse($view['berichten'] as $m)
       <div class="bubble {{ ((int) $m['sender_id'] === $uid) ? 'me' : '' }}">
-        <p>{{ $m['body'] }}</p>
-        <p class="muted" style="margin:.35rem 0 0;font-size:.85rem">{{ $m['created_at'] }}</p>
+        @if($m['body'] !== '')
+          <p class="gesprek-tekst">{{ $m['body'] }}</p>
+        @endif
+        @if($m['image_url'])
+          <a class="gesprek-foto" href="{{ $m['image_url'] }}" target="_blank" rel="noopener">
+            <img src="{{ $m['image_thumb_url'] }}" alt="Foto in het gesprek" loading="lazy">
+          </a>
+        @endif
+        <p class="muted gesprek-tijd">{{ $m['created_at'] }}</p>
       </div>
     @empty
       <p class="muted gesprek-leeg">Nog geen berichten. Zeg hallo.</p>

@@ -351,6 +351,9 @@ Route::middleware(['auth', 'verified:account.bevestiging-nodig'])->group(functio
         ->name('account.bericht-starten');
     Route::get('/account/gesprek/{gesprek}', [ConversationController::class, 'show'])
         ->name('account.gesprek');
+    Route::get('/account/gesprek/{gesprek}/bericht/{message}/foto/{variant?}', [ConversationController::class, 'photo'])
+        ->where('variant', 'full|thumb')
+        ->name('account.gesprek.foto');
     Route::post('/account/gesprek/{gesprek}', [ConversationController::class, 'store'])
         ->name('account.gesprek.store');
 

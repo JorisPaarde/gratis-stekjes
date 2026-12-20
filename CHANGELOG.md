@@ -3,6 +3,19 @@
 Alle noemenswaardige wijzigingen in dit project. Formaat: [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 versies volgens [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.90.35] - 2026-12-20
+
+### Added
+
+- Foto’s versturen in de inbox-chat, met voorbeeld en privéopslag. Afbeeldingen
+  worden gecontroleerd en opnieuw opgeslagen zonder EXIF- of locatiegegevens.
+
+### Fixed
+
+- Verstuurde berichten en foto’s verschijnen direct in het gesprek zonder herladen.
+  Snel achter elkaar antwoorden werkt ook; terugkeren naar het gesprek gebruikt
+  geen oude paginacache en versturen zonder verwijzende pagina komt goed terug.
+
 ## [0.90.34] - 2026-12-19
 
 ### Added
