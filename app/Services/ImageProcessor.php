@@ -145,8 +145,11 @@ final class ImageProcessor
                 $image->setResourceLimit(\Imagick::RESOURCETYPE_THREAD, 1);
             }
             if ($mime === 'image/jpeg') {
-                // Libjpeg verkleint tijdens het lezen, vóór EXIF-rotatie en resize.
-                $image->setOption('jpeg:size', ($maxOutput * 2).'x'.($maxOutput * 2));
+                $info = @getimagesize($path);
+                if ($info !== false && max((int) $info[0], (int) $info[1]) > $maxOutput * 2) {
+                    // Alleen bij grote JPEG's verkleinen tijdens lezen; libjpeg kan kleine JPEG's anders opschalen.
+                    $image->setOption('jpeg:size', ($maxOutput * 2).'x'.($maxOutput * 2));
+                }
             }
             $image->readImage($mime === 'image/gif' ? $path.'[0]' : $path);
             if ($mime !== 'image/gif' && $image->getNumberImages() > 1) {
